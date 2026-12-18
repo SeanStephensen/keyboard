@@ -7,3 +7,4 @@
 | 2026-12-18 | Wired USB-C for Rev A | Wireless | Simpler for screen and trackpoint; revisit later |
 | 2026-12-18 | No .exe tools; config as code or web UI | Desktop app | Works on a managed work laptop |
 | 2026-12-18 | Public repo from day one | Private until presentable | Personal project, no patent planned |
+| 2026-12-18 | No license for now; decide at PDR | Open hardware (CERN-OHL-S + GPL), permissive (MIT + CC BY) | A product is not ruled out; a license can be added later but not withdrawn |
