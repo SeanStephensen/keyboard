@@ -1,25 +1,25 @@
 # Drives docs/timeline.svg. Render with: python3 ~/Documents/Projects/studio/tools/timeline.py docs/status.toml docs/timeline.svg
 # Stages and gates: studio/PROCESS.md. goal = "personal" hides stage 9 (Launch).
 goal = "personal"
-stage = 0
+stage = 1
 skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
-text = "Goal set (personal, product not ruled out)"
+text = "Numbered requirements drafted with priorities"
 done = true
 
 [[criteria]]
-text = "Benchmark report (DIY + COTS costs)"
-done = true
+text = "Open questions answered (screen type, mouse buttons, hand size, data sources)"
+done = false
 
 [[criteria]]
-text = "Budget tiers proposed, owner picked Tier B"
-done = true
+text = "Owner reviewed requirements"
+done = false
 
 [[criteria]]
-text = "Repo set up"
-done = true
+text = "Every must requirement has a way to test it"
+done = false
 
 [[criteria]]
-text = "Owner approves kickoff"
+text = "Owner approves SRR"
 done = false
