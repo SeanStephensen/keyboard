@@ -5,14 +5,14 @@ A split, semi-staggered, low-profile keyboard with a trackpoint, a small screen 
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 0: Kickoff.** Next gate: SRR (System Requirements Review), which signs off the numbered requirements.
+**Stage 1: Requirements.** Next gate: SRR (System Requirements Review), which signs off the numbered requirements. Kickoff approved 2026-12-18 ([review](docs/reviews/KICKOFF.md)).
 
-Kickoff checklist:
-- [x] Goal set (personal, product not ruled out)
-- [x] Benchmark report: [docs/benchmark.md](docs/benchmark.md)
-- [x] Budget tiers proposed, Tier B picked
-- [x] Repo set up
-- [ ] Owner approves kickoff
+Requirements checklist:
+- [x] Numbered requirements drafted with priorities
+- [ ] Open questions answered (screen type, mouse buttons, hand size, data sources)
+- [ ] Owner reviewed requirements
+- [ ] Every must requirement has a way to test it
+- [ ] Owner approves SRR
 
 ## Documents
 | File | What |
