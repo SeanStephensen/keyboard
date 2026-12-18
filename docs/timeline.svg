@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="150" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" fill="#222222" font-weight="bold">Stage 0: Kickoff  ·  9% overall  ·  4 of 5 stage criteria met  ·  next gate SRR</text>
+<rect x="20.0" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<rect x="20.0" y="64" width="78.6" height="14" fill="#222222"/>
+<rect x="20.0" y="64" width="98.2" height="14" fill="none" stroke="#222222" stroke-width="1.5"/>
+<text x="69.1" y="98" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">0</text>
+<text x="69.1" y="114" font-size="11" text-anchor="middle" fill="#222222" font-weight="bold">Kickoff</text>
+<rect x="122.2" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="171.3" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">1</text>
+<text x="171.3" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Requirements</text>
+<rect x="224.4" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="273.6" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">2</text>
+<text x="273.6" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Concept</text>
+<rect x="326.7" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="375.8" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">3</text>
+<text x="375.8" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Risk proto</text>
+<rect x="428.9" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="478.0" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">4</text>
+<text x="478.0" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Detailed design</text>
+<rect x="531.1" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="580.2" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">5</text>
+<text x="580.2" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Build Rev A</text>
+<rect x="633.3" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="682.4" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">6</text>
+<text x="682.4" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Test &amp; revise</text>
+<rect x="735.6" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="784.7" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">7</text>
+<text x="784.7" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Mfg readiness</text>
+<rect x="837.8" y="64" width="98.2" height="14" fill="#e4e4e4"/>
+<text x="886.9" y="98" font-size="12" text-anchor="middle" fill="#8a8a8a" font-weight="normal">8</text>
+<text x="886.9" y="114" font-size="11" text-anchor="middle" fill="#8a8a8a" font-weight="normal">Build final</text>
+<polygon points="222.4,62.0 231.4,71.0 222.4,80.0 213.4,71.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="222.4" y="50" font-size="11" text-anchor="middle" fill="#222222" font-weight="bold">SRR</text>
+<polygon points="324.7,62.0 333.7,71.0 324.7,80.0 315.7,71.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="324.7" y="50" font-size="11" text-anchor="middle" fill="#222222" font-weight="bold">PDR</text>
+<polygon points="529.1,62.0 538.1,71.0 529.1,80.0 520.1,71.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="529.1" y="50" font-size="11" text-anchor="middle" fill="#222222" font-weight="bold">CDR</text>
+<polygon points="631.3,62.0 640.3,71.0 631.3,80.0 622.3,71.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="631.3" y="50" font-size="11" text-anchor="middle" fill="#222222" font-weight="bold">TRR</text>
+<polygon points="835.8,62.0 844.8,71.0 835.8,80.0 826.8,71.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="835.8" y="50" font-size="11" text-anchor="middle" fill="#222222" font-weight="bold">MRR</text>
+<polygon points="25,130 30,135 25,140 20,135" fill="#ffffff" stroke="#222222"/>
+<text x="36" y="140" font-size="11" fill="#8a8a8a">gate (filled when passed)</text>
+<rect x="190" y="130" width="18" height="10" fill="#222222"/>
+<text x="214" y="140" font-size="11" fill="#8a8a8a">done</text>
+<rect x="260" y="130" width="18" height="10" fill="#e4e4e4"/>
+<text x="284" y="140" font-size="11" fill="#8a8a8a">to do</text>
+</svg>
