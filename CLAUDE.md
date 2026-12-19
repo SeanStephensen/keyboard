@@ -9,7 +9,8 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 ## Status
 - Stage: 1 Brief (inspiration + requirements, studio PROCESS.md)
 - Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
-- Next step: owner answers open questions and reviews `docs/requirements.md`, add test methods for every must, then SRR. After that: concept stage with screen trade study (colour LCD / e-ink / memory LCD)
+- Next step (2026-12-19): brief draft 3 has user stories, design-check requirements (R-60s), test methods and a first inspiration board. Owner reacts to feel words and moments, answers mouse buttons (studio #23) and measures hand size (studio #20), then SRR. After that: concept stage with screen trade study (colour LCD / e-ink / memory LCD).
+- Schedule risks (aggressive plan): hand measurement needed by early January for the stagger; Chinese New Year 2027 (holiday 5–13 Feb) stalls Chinese PCB fabs from about late January, so the PCB order should go in by about 20 January or TRR slips to March; order a trackpoint module and switch sampler early as risk-reduction parts
 - Budget: Tier B, CAD 600–900 (own design, one PCB re-spin, 3D-printed case). Wood case revisited after Rev A.
 
 ## Key decisions (details in docs/decisions.md)

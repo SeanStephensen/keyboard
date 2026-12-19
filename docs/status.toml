@@ -6,7 +6,7 @@ skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
 text = "Inspiration board started"
-done = false
+done = true
 
 [[criteria]]
 text = "Feel words and moments the owner says \"yes, that's it\" to"
@@ -21,12 +21,20 @@ text = "Open questions answered (screen type, mouse buttons, hand size, data sou
 done = false
 
 [[criteria]]
+text = "User stories, every requirement traced to one"
+done = true
+
+[[criteria]]
+text = "Requirements from the design checks (repairable, standard cables, buyable in BC)"
+done = true
+
+[[criteria]]
 text = "Owner reviewed requirements"
 done = false
 
 [[criteria]]
 text = "Every must requirement has a way to test it (feel ones: owner tries a sample)"
-done = false
+done = true
 
 [[criteria]]
 text = "Two-way check: features earn their form, form earns its function"

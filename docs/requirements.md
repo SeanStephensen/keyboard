@@ -1,60 +1,113 @@
-# Ergonomic keyboard: requirements (draft for SRR)
+# Keyboard: requirements (draft 3, for SRR)
 
-Draft 2, 2026-12-18. From the owner's kickoff answers. Priorities: **M** must, **S** should, **N** nice to have.
+Stage 1 (Brief). The hard half of the brief; the soft half is `inspiration.md`. Priorities: **M** must, **S** should, **N** could (nice to have).
+Draft 3, 2026-12-19: user stories added and every requirement traced to one; requirements from the studio design checks (R-60s); a test method for every requirement.
 Budget: Tier B (own design, CAD 600–900), starting with a 3D-printed case. A wood case is revisited after the Rev A prototype.
-Goal: perfect fit for personal use. A small batch or product is not ruled out after prototypes, so avoid choices that block it (see R-50s).
+Goal: perfect fit for personal use. A small batch or product is not ruled out after prototypes, so avoid choices that block it.
+Schedule: aggressive (`status.toml`): SRR, PDR and CDR in January 2027, parts ordered by the end of January.
 
-## Feel
-Filled from the feel words and moments in `inspiration.md`. A feel requirement is tested by the owner trying a sample, print or mockup.
+## User stories
+"As the owner, at <moment>, I want <something>, so that <why>." Every requirement traces to at least one story (Story column). A story with no requirement, or a requirement with no story, is a gap to discuss.
 
-| ID | Pri | Requirement |
+| ID | Story | |
 |---|---|---|
-| | | |
+| US-1 | **All-day typing** | As the owner, typing all day at my work laptop, I want my hands apart and relaxed on a layout I already know, so I'm comfortable from the first day without relearning to type. |
+| US-2 | **On a call** | As the owner, on a call or in a quiet room, I want my typing to be near silent, so nobody hears it. |
+| US-3 | **Point without reaching** | As the owner, mid-sentence, I want to move the cursor, click and scroll without lifting my hands from the keys, so I never reach for a mouse. |
+| US-4 | **Glance** | As the owner, deep in work, I want to see what needs me (next meeting, Claude waiting for input, new email, what's playing) on the keyboard, so I don't switch windows to check. |
+| US-5 | **One turn** | As the owner, when music or a call is too loud, I want to turn one knob, so the change is instant and doesn't need a shortcut. |
+| US-6 | **Work laptop** | As the owner, on a managed Windows work laptop, I want to plug in and have everything work with no drivers, installers or admin rights. |
+| US-7 | **Make it mine** | As the owner, when I want a different key, knob or screen setup, I want to change it myself from code or a web page, so the keyboard keeps fitting how I work. |
+| US-8 | **Stretch** | As the owner, after a long stretch of typing, I want a quiet nudge to take a break, so long days don't hurt. |
+| US-9 | **Fix it myself** | As the owner, when a switch, cable or part fails years from now, I want to replace it myself in minutes with parts I can still buy, so the keyboard lasts a decade. |
+| US-10 | **On the desk** | As the owner, at my desk, I want the keyboard to look calm, sit planted on my magnetic stands and belong next to wood and paper, not look like a gadget. |
+| US-11 | **Grows** | As the owner, if I love Rev A, I want a wood case or a small batch to be possible without starting over. |
+| US-12 | **Home Mac** | As the owner, at home, I want the same keyboard to work on my Mac too. |
 
-## Layout and feel
-| ID | Pri | Requirement |
-|---|---|---|
-| R-01 | M | Split keyboard, two halves. |
-| R-02 | M | Semi-staggered layout: column positions between row-stagger and ortholinear, tuned to the owner's hands. Needs a custom PCB. |
-| R-03 | M | Low learning curve: letter keys and common punctuation stay close to a standard keyboard (Nocfree Lite feel is the reference). No unusual Shift or / placement. |
-| R-04 | M | Silent switches, office-quiet. Reference: Nocfree Lite silent linears and the MacBook keyboard. |
-| R-05 | S | Low profile, MacBook as inspiration (scissor switches aren't sold for DIY, so a COTS equivalent). Proposed: Kailh Choc silent linears (Choc v1 Ambients or a Choc v2 silent). |
-| R-06 | S | Custom-shaped keycaps. Rev A: 3D-printed (resin) caps from our own CAD. Moulded caps only if it becomes a product. |
-| R-07 | S | Thumb keys on each half, including mouse buttons on the right (or left) thumb. Exact use decided in the layout study. |
-| R-08 | N | Tenting not required (the owner uses magnetic stands). Keep the base flat and compatible with them. |
+## Test methods
+Every requirement has a test method; every **must** gets a pass/fail test in the test plan before TRR (studio `PROCESS.md`).
+**I** inspection (look at the design, BOM or part), **A** analysis (calculation or datasheet check), **D** demonstration (does it work, yes/no), **T** test (measured against a number), **O** owner trial (the owner tries a sample, print or the prototype and says yes).
 
-## Pointing, screen, knob, lights
-| ID | Pri | Requirement |
-|---|---|---|
-| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. |
-| R-11 | M | Left and right mouse click plus a scroll mode, reachable without leaving home row (thumb keys or a layer). |
-| R-12 | M | Screen on the keyboard, fully driven by firmware and a computer-side app. Content is configurable, not fixed. |
-| R-13 | S | Screen content, first set: notifications (e.g. Claude needs input, new email), Spotify now playing and volume, next 3 calendar meetings, stretch-break reminder, live WPM, layer and modifier status. |
-| R-14 | M | One rotary knob (with push) whose function is set in firmware; different functions per layer or modifier (volume, brightness, scroll). |
-| R-15 | S | A few notification LEDs, controllable from the computer-side app. |
-| R-16 | N | No per-key backlight (saves cost). Optional in a later revision. |
+## Layout
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-01 | M | Split keyboard, two separate halves. | US-1 | I: two halves, joined only by a cable. |
+| R-02 | M | Semi-staggered layout: column positions between row-stagger and ortholinear, tuned to the owner's hands (hand measurement, studio #20). Needs a custom PCB. | US-1 | O: printed paper layout, then a printed plate, typed on for 15 min before PCB order. |
+| R-03 | M | Low learning curve: letter keys and common punctuation stay close to a standard keyboard (Nocfree Lite feel is the reference). No unusual Shift or / placement. | US-1 | O: after one work day on Rev A, typing speed at least 80% of the owner's current keyboard (WPM shown on screen, R-13). |
+| R-04 | M | Silent switches, office-quiet. Reference: Nocfree Lite silent linears and the MacBook keyboard. | US-2 | T: phone sound meter at 50 cm, same typing test: no more than 3 dB above the MacBook keyboard. O: nobody notices on a call. |
+| R-05 | S | Low profile, MacBook as inspiration. Proposed: Kailh Choc silent linears (v1 Ambients or a v2 silent). | US-1, US-10 | I: switch and case height on the CAD. O: switch sampler tried before CDR. |
+| R-06 | S | Custom-shaped keycaps. Rev A: 3D-printed (resin) caps from our own CAD. Moulded caps only if it becomes a product. | US-1, US-10 | O: printed cap samples tried before CDR. |
+| R-07 | S | Thumb keys on each half. Mouse-button placement: studio #23 (decision card). | US-1, US-3 | I: layout drawing. O: paper layout test. |
+| R-08 | N | Tenting not required. Base flat and compatible with the owner's magnetic stands. | US-10 | D: Rev A sits on the stands without rocking. |
+
+## Pointing
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. | US-3 | D: move the cursor across the screen with the hands on home row. |
+| R-11 | M | Left and right click plus a scroll mode, reachable without leaving home row (thumb keys or a layer). | US-3 | D: click, right-click, drag and scroll a long document without lifting the hands. |
+
+## Screen, knob, lights
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-12 | M | Screen on the keyboard, driven by firmware and companion software. Content is configurable, not fixed. Type chosen by trade study at concept (colour LCD, e-ink, memory LCD). | US-4, US-7 | D: change a screen layout from the keymap or web page, see it on Rev A. |
+| R-13 | S | Screen content, first set: notifications (e.g. Claude needs input, new email), now playing and volume, next 3 meetings, stretch reminder (US-8), live WPM, layer and modifier status. | US-4, US-8 | D: each item shown on Rev A with live data. |
+| R-14 | M | One rotary knob (with push) whose function is set in firmware, different per layer or modifier (volume, brightness, scroll). | US-5, US-7 | D: volume, then scroll on another layer, on the work laptop. |
+| R-15 | S | A few notification LEDs, controllable from the companion software. | US-4 | D: LED lights when a test notification is sent. |
+| R-16 | N | No per-key backlight (cost, power, calm look). Optional in a later revision. | US-10 | I. |
 
 ## Connection, firmware, software
-| ID | Pri | Requirement |
-|---|---|---|
-| R-20 | M | Wired USB-C to the computer for Rev A. Halves linked by a cable. |
-| R-21 | N | Wireless considered after Rev A if it doesn't compromise the screen and trackpoint. |
-| R-22 | M | Open firmware (QMK proposed), keymap editable by the owner. |
-| R-23 | M | Works on Windows (primary: work laptop). macOS is a bonus (S). |
-| R-25 | M | Works on a managed work laptop: keyboard and trackpoint need no drivers. |
-| R-26 | M | No .exe or installer tools. Keymap and settings are code in this repo or set from a web UI (e.g. a WebHID page in Edge/Chrome). |
-| R-24 | M | Companion software, Windows first, with no installer (a web page using WebHID is the lead option), that sends data to the keyboard (notifications, music, calendar, reminders). |
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-20 | M | Wired USB-C to the computer for Rev A. Halves linked by a cable. | US-6 | D. |
+| R-21 | N | Wireless considered after Rev A if it doesn't compromise the screen and trackpoint. | US-10 | A: power study after Rev A. |
+| R-22 | M | Open firmware (QMK proposed; GPL-2.0, licence decision at PDR), keymap editable by the owner. | US-7, US-9 | D: owner changes one key, builds and flashes. |
+| R-23 | M | Works on Windows (primary: the work laptop). | US-6 | D: full day of use on the work laptop. |
+| R-24 | M | Companion software, Windows first, with no installer (a web page using WebHID is the lead option), that sends data to the keyboard (notifications, music, calendar, reminders). | US-4, US-6 | D: page opened in Edge on the work laptop sends data with no install or admin rights. |
+| R-25 | M | Keyboard and trackpoint work on a managed work laptop with no drivers (standard USB HID). | US-6 | D: plug in to the work laptop, type and point within 10 s. |
+| R-26 | M | No .exe or installer tools. Keymap and settings are code in this repo or set from a web UI. | US-6, US-7 | I: repo and docs. |
+| R-27 | S | Works on macOS. | US-12 | D: type, point and knob on the owner's Mac. |
+| R-28 | S | Calendar via ICS link, shared with the alarm clock (one approach, studio lesson candidate). | US-4 | D: next 3 meetings from an ICS link. |
 
 ## Build and product
-| ID | Pri | Requirement |
-|---|---|---|
-| R-30 | M | Case 3D-printed for Rev A, by a friend (small parts) or an online or local service shipping to BC. |
-| R-31 | S | Case design allows a wood version later without a new PCB. |
-| R-32 | M | Hand-solderable assembly where possible; fine-pitch parts machine-assembled by the PCB fab. |
-| R-50 | S | Parts chosen are still in production and buyable in quantity (keeps a small batch possible). |
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-30 | M | Case 3D-printed for Rev A, by a friend (small parts) or an online or local service shipping to BC. | US-11 | I: quote that ships to Vernon. |
+| R-31 | S | Case design allows a wood version later without a new PCB. | US-11 | I: CAD review at CDR (mount points, heights). |
+| R-32 | M | Hand-solderable assembly where possible; fine-pitch parts machine-assembled by the PCB fab. | US-9, US-11 | I: BOM and PCB review at CDR. |
+
+## Design checks (studio RULES sec 10)
+Goal is `personal`, so obsolescence is a light check. Environmental levers are in the order of studio `PROCESS.md`: lasting and fixable first.
+
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-60 | M | **Hot-swap switches**: every switch sits in a socket and comes out with a puller, no soldering. *[enviro]* | US-9 | D: swap one switch on Rev A in under a minute. |
+| R-61 | M | **Standard cables**: USB-C to the computer, and an off-the-shelf cable between halves that is safe to unplug while powered. *[enviro]* | US-6, US-9 | I: cables are catalogue parts. D: unplug and replug the link cable while typing; nothing resets badly or breaks. |
+| R-62 | M | **Opens with screws**: case, plate and PCB held by screws (threaded inserts), no glue. Screen, trackpoint, knob and controller come out without desoldering where a connector or header costs little. *[enviro]* | US-9, US-11 | I: CAD and BOM at CDR. D: Rev A taken apart and rebuilt with a screwdriver. |
+| R-63 | S | **Low power**: under 100 mA from USB with the screen on, so it runs from any laptop port and stays ready for wireless later. *[enviro]* | US-6, US-11 | T: USB power meter, typing with screen and LEDs on. |
+| R-64 | M | **Buyable here**: every key part (switches, caps, controller, trackpoint, screen, knob, cables, PCB fab) ships to a BC individual at a sane landed cost. Salvaged parts don't count as a source. | US-9, US-11 | I: every BOM line has a Vernon-reachable source and lead time at CDR. |
+| R-65 | S | **Common standards, still made**: no part already NRND or EOL; Choc switch footprint, EC11-class encoder, a QMK-supported controller, USB-C. | US-9, US-11 | I: lifecycle column in the BOM at CDR. |
+| R-66 | S | **No lock-in**: no vendor account, cloud service or closed app needed to use or reconfigure it. | US-7, US-9 | I. |
+| R-67 | S | **Materials**: printed parts in one material each (no bonded mixes), recycled or plant-based filament where it meets strength and heat needs; no PVC; plastic parts marked. *[enviro]* | US-9, US-10 | I: print spec and BOM. |
+
+## Feel
+Drafts from the feel words and moments in `inspiration.md`, to confirm once the owner says "yes, that's it" to them. Tested by the owner trying a sample, print or mockup.
+
+| ID | Pri | Requirement | Story | Test |
+|---|---|---|---|---|
+| R-90 | M | Each press is soft, short and quiet, close to a MacBook key: no rattle, no click, no ping. | US-1, US-2 | O: switch sampler, then one printed key cluster. |
+| R-91 | S | The knob feels weighty and smooth, with soft detents; it never wobbles. | US-5 | O: two or three knob samples before CDR. |
+| R-92 | S | The screen reads like paper and doesn't glow in a dim room. | US-4, US-10 | O: screen samples side by side at concept. |
+| R-93 | M | Each half sits planted: it doesn't slide or rock while typing hard. | US-1, US-10 | O: printed case with feet on the stands. |
+| R-94 | S | Looks calm on a desk: no visible screws on top, no logos on the face, one quiet accent at most. | US-10 | O: render, then the printed case. |
 
 ## Open questions
-- Q2. Screen type: trade study at concept stage: colour LCD, e-ink, memory LCD (owner likes memory LCD).
-- Q3. Mouse buttons: thumb keys, or keys right below the trackpoint like a ThinkPad?
-- Q4. Hand size: measure hand length and finger lengths, to set the stagger. A printed paper layout test comes first.
-- Q5. Data sources for the screen without an installed app: calendar via ICS link (same approach as the alarm clock), Spotify via its web API, notifications via a browser page. Confirm at concept stage.
+- Q2. Screen type: trade study at concept stage (colour LCD, e-ink, memory LCD; owner likes memory LCD).
+- Q3. Mouse buttons: thumb keys, or keys below the trackpoint like a ThinkPad? Decision card, studio #23.
+- Q4. Hand size: studio #20. Needed before the stagger is set at PDR, not for SRR.
+- Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
+
+## Two-way check (draft for SRR)
+- R-62 (screws, repairable) against R-94 (no visible screws on top): resolved by putting every screw on the underside.
+- R-60 (hot-swap sockets) adds about 1.5 mm under each key against R-05 (low profile): accepted; Choc hot-swap is the thinnest socket there is.
+- R-15 (LEDs) against R-94 (calm): LEDs stay off unless something needs the owner, and dim.
+- No requirement without a story, no story without a requirement (checked 2026-12-19).
