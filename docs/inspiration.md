@@ -19,7 +19,7 @@ Newest first. "Outside" marks Claude's suggestions from beyond the owner's usual
 
 | Name | Link | What I like about it | Added |
 |---|---|---|---|
-| ★ Atlas by MW Labs (owner's pick) | [mwlabs.be](https://mwlabs.be/) | Pointing sticks under the hands so they stay on home row, wood housings with printed parts and resin caps, Choc v2 hot-swap, open hardware. But 34 keys is too few: the owner won't learn a 34-key layout, so ours keeps more keys. | 2026-12-19 |
+| ★ Atlas by MW Labs (owner's pick) | [mwlabs.be](https://mwlabs.be/) | Pointing sticks under the hands so they stay on home row, wood housings with printed parts and resin caps, Choc v2 hot-swap, open hardware. Its 34 keys are too few for the owner: see R-03 (low learning curve) and R-09 (familiar keys). | 2026-12-19 |
 | Ploopy Bean (open-source pointing stick) | [ploopy.co](https://ploopy.co/shop/bean-pointing-stick/) | Open hardware, made in Canada: a trackpoint as a reference design, not a black box | 2026-12-19 |
 | Outside: Leica M camera controls | [Wikipedia: Leica M](https://en.wikipedia.org/wiki/Leica_M_mount) | Few controls, each with a precise, weighted feel; you use them without looking. A reference for the knob | 2026-12-19 |
 | Outside: Happy Hacking Keyboard | [Wikipedia: HHKB](https://en.wikipedia.org/wiki/Happy_Hacking_Keyboard) | Plain, small, nothing extra; decades of loyal users because the feel is right | 2026-12-19 |
