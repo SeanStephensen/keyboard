@@ -35,3 +35,11 @@ done = false
 [[criteria]]
 text = "Owner approves SRR"
 done = false
+
+# Aggressive plan (owner, 2026-12-19): parts ordered in January 2027
+[targets]
+SRR = "2027-01"
+PDR = "2027-01"
+CDR = "2027-01"
+TRR = "2027-02"
+MRR = "2027-04"

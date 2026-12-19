@@ -8,3 +8,4 @@
 | 2026-12-18 | No .exe tools; config as code or web UI | Desktop app | Works on a managed work laptop |
 | 2026-12-18 | Public repo from day one | Private until presentable | Personal project, no patent planned |
 | 2026-12-18 | No license for now; decide at PDR | Open hardware (CERN-OHL-S + GPL), permissive (MIT + CC BY) | A product is not ruled out; a license can be added later but not withdrawn |
+| 2026-12-19 | Aggressive schedule: parts ordered January 2027 (SRR, PDR, CDR Jan; TRR Feb; MRR Apr) | Steady (Rev A by summer), fast (Rev A by late spring) | Owner: "Order parts in January. Let's try an aggressive timeline." |
