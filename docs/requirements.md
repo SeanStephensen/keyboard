@@ -4,6 +4,13 @@ Draft 2, 2026-12-18. From the owner's kickoff answers. Priorities: **M** must, *
 Budget: Tier B (own design, CAD 600–900), starting with a 3D-printed case. A wood case is revisited after the Rev A prototype.
 Goal: perfect fit for personal use. A small batch or product is not ruled out after prototypes, so avoid choices that block it (see R-50s).
 
+## Feel
+Filled from the feel words and moments in `inspiration.md`. A feel requirement is tested by the owner trying a sample, print or mockup.
+
+| ID | Pri | Requirement |
+|---|---|---|
+| | | |
+
 ## Layout and feel
 | ID | Pri | Requirement |
 |---|---|---|

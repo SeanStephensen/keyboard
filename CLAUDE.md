@@ -7,7 +7,7 @@ No personal info in this repo: it is public.
 Personal use, a product is not ruled out after prototypes. A split, semi-staggered, silent, low-profile keyboard with a trackpoint in the right half, a configurable screen, a knob and notification LEDs. Used mainly on a Windows work laptop; macOS is a bonus.
 
 ## Status
-- Stage: 1 Requirements
+- Stage: 1 Brief (inspiration + requirements, studio PROCESS.md)
 - Last gate passed: Kickoff (approved 2026-12-18, docs/reviews/KICKOFF.md)
 - Next step: owner answers open questions and reviews `docs/requirements.md`, add test methods for every must, then SRR. After that: concept stage with screen trade study (colour LCD / e-ink / memory LCD)
 - Budget: Tier B, CAD 600–900 (own design, one PCB re-spin, 3D-printed case). Wood case revisited after Rev A.
