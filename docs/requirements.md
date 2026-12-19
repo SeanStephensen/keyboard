@@ -38,7 +38,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-05 | S | Low profile, MacBook as inspiration. Proposed: Kailh Choc silent linears (v1 Ambients or a v2 silent). | US-1, US-10 | I: switch and case height on the CAD. O: switch sampler tried before CDR. |
 | R-06 | S | Custom-shaped keycaps. Rev A: 3D-printed (resin) caps from our own CAD. Moulded caps only if it becomes a product. | US-1, US-10 | O: printed cap samples tried before CDR. |
 | R-07 | S | Thumb keys on each half. Mouse-button placement: chosen at the paper layout test (A dedicated thumb keys, B click bar below, C auto mode; decision 2026-12-19). | US-1, US-3 | I: layout drawing. O: paper layout test. |
-| R-09 | M | Familiar keys: an agreed list of keys (to decide with the owner: e.g. number row, F-keys, arrows, navigation) are physical keys, not on a layer. | US-1 | I: layout drawing against the list. O: paper layout test. |
+| R-09 | M | Familiar keys: an agreed list of keys are physical keys, not on a layer (list in progress with the owner). A few easy layers are fine if they are quick to learn (e.g. hold one key and WASD become arrows). Arrows: concept review shows both options, dedicated arrow keys and arrows on an easy layer, and picks whichever fits the design intent best (owner, 2026-12-19). | US-1 | I: layout drawing against the list. O: paper layout test. |
 | R-08 | N | Tenting not required. Base flat and compatible with the owner's magnetic stands. | US-10 | D: Rev A sits on the stands without rocking. |
 
 ## Pointing
@@ -106,6 +106,8 @@ Drafts from the feel words and moments in `inspiration.md`, to confirm once the 
 - Q3. Mouse buttons: decided at the paper layout test, once the hand measurement is in (decision 2026-12-19). Needed for PDR, not SRR.
 - Q4. Hand size: studio #20. Needed before the stagger is set at PDR, not for SRR.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
+
+- Q6. Familiar keys list (R-09): number row, F-keys, Home/End/PgUp/PgDn. Arrows go to the concept review as two options.
 
 ## Two-way check (draft for SRR)
 - R-62 (screws, repairable) against R-94 (no visible screws on top): resolved by putting every screw on the underside.
