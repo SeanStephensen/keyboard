@@ -37,7 +37,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-04 | M | Silent switches, office-quiet. Reference: Nocfree Lite silent linears and the MacBook keyboard. | US-2 | T: phone sound meter at 50 cm, same typing test: no more than 3 dB above the MacBook keyboard. O: nobody notices on a call. |
 | R-05 | S | Low profile, MacBook as inspiration. Proposed: Kailh Choc silent linears (v1 Ambients or a v2 silent). | US-1, US-10 | I: switch and case height on the CAD. O: switch sampler tried before CDR. |
 | R-06 | S | Custom-shaped keycaps. Rev A: 3D-printed (resin) caps from our own CAD. Moulded caps only if it becomes a product. | US-1, US-10 | O: printed cap samples tried before CDR. |
-| R-07 | S | Thumb keys on each half. Mouse-button placement: studio #23 (decision card). | US-1, US-3 | I: layout drawing. O: paper layout test. |
+| R-07 | S | Thumb keys on each half. Mouse-button placement: chosen at the paper layout test (A dedicated thumb keys, B click bar below, C auto mode; decision 2026-12-19). | US-1, US-3 | I: layout drawing. O: paper layout test. |
 | R-08 | N | Tenting not required. Base flat and compatible with the owner's magnetic stands. | US-10 | D: Rev A sits on the stands without rocking. |
 
 ## Pointing
@@ -102,7 +102,7 @@ Drafts from the feel words and moments in `inspiration.md`, to confirm once the 
 
 ## Open questions
 - Q2. Screen type: trade study at concept stage (colour LCD, e-ink, memory LCD; owner likes memory LCD).
-- Q3. Mouse buttons: thumb keys, or keys below the trackpoint like a ThinkPad? Decision card, studio #23.
+- Q3. Mouse buttons: decided at the paper layout test, once the hand measurement is in (decision 2026-12-19). Needed for PDR, not SRR.
 - Q4. Hand size: studio #20. Needed before the stagger is set at PDR, not for SRR.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
