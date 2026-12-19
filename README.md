@@ -5,13 +5,16 @@ A split, semi-staggered, low-profile keyboard with a trackpoint, a small screen 
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
-**Stage 1: Requirements.** Next gate: SRR (System Requirements Review), which signs off the numbered requirements. Kickoff approved 2026-12-18 ([review](docs/reviews/KICKOFF.md)).
+**Stage 1: Brief** (inspiration and requirements side by side). Next gate: SRR, which signs off the inspiration board, feel words and numbered requirements. Kickoff approved 2026-12-18 ([review](docs/reviews/KICKOFF.md)).
 
-Requirements checklist:
+Brief checklist:
+- [ ] Inspiration board started
+- [ ] Feel words and moments the owner says "yes, that's it" to
 - [x] Numbered requirements drafted with priorities
 - [ ] Open questions answered (screen type, mouse buttons, hand size, data sources)
 - [ ] Owner reviewed requirements
-- [ ] Every must requirement has a way to test it
+- [ ] Every must requirement has a way to test it (feel ones: owner tries a sample)
+- [ ] Two-way check: features earn their form, form earns its function
 - [ ] Owner approves SRR
 
 ## Documents
@@ -19,6 +22,7 @@ Requirements checklist:
 |---|---|
 | [docs/requirements.md](docs/requirements.md) | Numbered requirements (draft for SRR) |
 | [docs/benchmark.md](docs/benchmark.md) | What comparable keyboards and DIY builds cost |
+| [docs/inspiration.md](docs/inspiration.md) | Inspiration board, feel words and moments (the soft half of the brief) |
 | [docs/decisions.md](docs/decisions.md) | Decision log |
 | [docs/reviews/](docs/reviews/) | Gate review records |
 
