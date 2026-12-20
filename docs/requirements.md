@@ -95,7 +95,7 @@ Goal is `personal`, so obsolescence is a light check. Environmental levers are i
 | R-67 | S | **Materials**: printed parts in one material each (no bonded mixes), recycled or plant-based filament where it meets strength and heat needs; no PVC; plastic parts marked. *[enviro]* | US-9, US-10 | I: print spec and BOM. |
 
 ## Feel
-Drafts from the feel words and moments in `inspiration.md`, to confirm once the owner says "yes, that's it" to them. Tested by the owner trying a sample, print or mockup.
+From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in `inspiration.md`. Drafts to confirm with the owner. Tested by the owner trying a sample, print or mockup.
 
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|

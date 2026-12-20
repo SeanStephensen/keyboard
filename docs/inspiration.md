@@ -4,9 +4,9 @@ The soft half of the brief (studio `PROCESS.md`, stage 1). Requirements live in 
 Links or own photos (in `inspiration/`), not copied images. Inspiration, not imitation.
 
 ## Feel words
-How it should feel to use, look at and live with. Candidates from Claude for the owner to keep, cut or replace:
-- **Is:** quiet, precise, calm, planted
-- **Is not:** gamer, toy, busy
+How it should feel to use, look at and live with.
+- **Is:** quiet, efficient, simple (owner, 2026-12-20)
+- **Is not:** gamer, toy, busy (Claude's draft, to confirm)
 
 ## Moments
 Short scenes of the product in daily life. Drafts for the owner to rewrite.
