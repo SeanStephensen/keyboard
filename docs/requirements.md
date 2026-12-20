@@ -33,7 +33,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
 | R-01 | M | Split keyboard, two separate halves (kept from today's keyboard). | US-1, US-13 | I: two halves, joined only by a cable. |
-| R-02 | M | Semi-staggered layout: column positions between row-stagger and ortholinear, tuned to the owner's hands (hand measurement, studio #20). Needs a custom PCB. | US-1 | O: printed paper layout, then a printed plate, typed on for 15 min before PCB order. |
+| R-02 | M | Semi-staggered layout: column positions between row-stagger and ortholinear, an ergonomic choice made at concept and confirmed on printed paper layouts the owner tries (no hand measurement needed; owner, 2026-12-20). Needs a custom PCB. | US-1 | O: printable paper layouts after the concept review (early January), then a printed plate, typed on before the PCB order (~20 January). |
 | R-03 | M | Low learning curve: letter keys and common punctuation stay close to a standard keyboard (Nocfree Lite feel is the reference). No unusual Shift or / placement. | US-1 | O: after one work day on Rev A, typing speed at least 80% of the owner's current keyboard (WPM shown on screen, R-13). |
 | R-04 | M | Silent switches, office-quiet. Reference: Nocfree Lite silent linears and the MacBook keyboard. | US-2 | T: phone sound meter at 50 cm, same typing test: no more than 3 dB above the MacBook keyboard. O: nobody notices on a call. |
 | R-05 | S | Low profile, MacBook as inspiration. Proposed: Kailh Choc silent linears (v1 Ambients or a v2 silent). | US-1, US-10 | I: switch and case height on the CAD. O: switch sampler tried before CDR. |
@@ -45,7 +45,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 ## Pointing
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
-| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. It fully replaces the mouse or trackball: the right hand never leaves the keyboard to point (owner, 2026-12-20). | US-3, US-13 | D: move the cursor across the screen with the hands on home row. O: one full work week with no mouse or trackball on the desk. |
+| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row, in the middle of the right hand like the Atlas board (owner, 2026-12-20). It fully replaces the mouse or trackball: the right hand never leaves the keyboard to point (owner, 2026-12-20). | US-3, US-13 | D: move the cursor across the screen with the hands on home row. O: one full work week with no mouse or trackball on the desk. |
 | R-19 | M | Minimise hand travel and wrist ulnar deviation (sideways bend) between typing and pointing: pointing and clicking happen from home position, with no reach to a separate device. Key driver for the built-in pointing stick. | US-3, US-13 | O: a work day with no mouse on the desk. I: no layout or posture that needs the wrist bent sideways to reach the stick or click keys. |
 | R-11 | M | Left and right click reachable without leaving home row (placement: paper layout test). | US-3 | D: click, right-click and drag without lifting the hands. |
 | R-18 | M | Scroll up, down and sideways without leaving home position, as easily as the owner's current hold-a-key-and-roll trackball. Method open: concept review shows creative options (e.g. hold a key and use the stick, a tiny one-finger trackpad, a low-profile scroll wheel, the knob, a touch strip by the thumb). | US-3, US-13 | D: scroll a long document and a wide sheet without lifting the hands. O: preferred over today's trackball scrolling. |
@@ -107,8 +107,8 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 
 ## Open questions
 - Q2. Screen type: trade study at concept stage (colour LCD, e-ink, memory LCD; owner likes memory LCD).
-- Q3. Mouse buttons: decided at the paper layout test, once the hand measurement is in (decision 2026-12-19). Needed for PDR, not SRR.
-- Q4. Hand size: studio #20. Needed before the stagger is set at PDR, not for SRR.
+- Q3. Mouse buttons: decided at the paper layout test after concept (decision 2026-12-19). Needed for PDR, not SRR.
+- Q4. Hand size: dropped (owner, 2026-12-20). Stagger is an ergonomic choice; printable paper layouts after concept replace measurements.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
 - Q7. Scrolling method (R-18): creative options at concept review.

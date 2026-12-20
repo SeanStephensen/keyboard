@@ -11,7 +11,7 @@ Brief checklist:
 - [x] Inspiration board started
 - [ ] Feel words and moments the owner says "yes, that's it" to
 - [x] Numbered requirements drafted with priorities
-- [ ] Open questions answered (screen type, mouse buttons, hand size, data sources)
+- [ ] Brief questions answered with the owner (screen type, mouse buttons and data sources move to concept)
 - [x] User stories, every requirement traced to one
 - [x] Requirements from the design checks (repairable, standard cables, buyable in BC)
 - [ ] Owner reviewed requirements
