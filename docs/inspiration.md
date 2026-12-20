@@ -6,7 +6,7 @@ Links or own photos (in `inspiration/`), not copied images. Inspiration, not imi
 ## Feel words
 How it should feel to use, look at and live with.
 - **Is:** quiet, efficient, simple (owner, 2026-12-20)
-- **Is not:** gamer, toy, busy (Claude's draft, to confirm)
+- **Is not:** gamer, toy, busy, complicated (owner, 2026-12-20)
 
 ## Moments
 Short scenes of the product in daily life. Drafts for the owner to rewrite.
