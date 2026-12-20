@@ -13,6 +13,7 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 - Budget: Tier B, CAD 600–900 (own design, one PCB re-spin, 3D-printed case). Wood case revisited after Rev A.
 
 ## Key decisions (details in docs/decisions.md)
+Search `docs/decisions.md` before asking the owner anything, and log every answer there the same day (studio RULES.md section 13).
 - 2026-12-18: Budget Tier B; printed case first, wood later if the layout is loved.
 - 2026-12-18: Wired first; wireless only if it's easy.
 - 2026-12-18: No .exe config tools: config as code or web UI.
