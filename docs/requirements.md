@@ -22,8 +22,8 @@ Schedule: aggressive (`status.toml`): SRR, PDR and CDR in January 2027, parts or
 | US-9 | **Fix it myself** | As the owner, when a switch, cable or part fails years from now, I want to replace it myself in minutes with parts I can still buy, so the keyboard lasts a decade. |
 | US-10 | **On the desk** | As the owner, at my desk, I want the keyboard to look calm, sit planted on my magnetic stands and belong next to wood and paper, not look like a gadget. |
 | US-11 | **Grows** | As the owner, if I love Rev A, I want a wood case or a small batch to be possible without starting over. |
-| US-13 | **Ergonomics first** | As a user with a repetitive strain injury in my hand and wrist, I want to stop swinging my hand between keyboard and mouse all day, so the motions that hurt are designed out, not just tolerated. |
 | US-12 | **Home Mac** | As the owner, at home, I want the same keyboard to work on my Mac too. |
+| US-13 | **Ergonomics first** | As a user with a repetitive strain injury in my hand and wrist, I want to stop swinging my hand between keyboard and mouse all day, so the motions that hurt are designed out, not just tolerated. |
 
 ## Test methods
 Every requirement has a test method; every **must** gets a pass/fail test in the test plan before TRR (studio `PROCESS.md`).
