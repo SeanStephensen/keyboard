@@ -57,6 +57,8 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-13 | S | Screen content, first set: notifications (e.g. Claude needs input, new email), now playing and volume, next 3 meetings, stretch reminder (US-8), live WPM, layer and modifier status. | US-4, US-8 | D: each item shown on Rev A with live data. |
 | R-14 | N | A rotary knob (with push) if it fits the design nicely; fully software-configurable, any function per layer (volume, scroll, zoom, brightness and more). Not a hard requirement (owner, 2026-12-20). | US-5, US-7 | D: two different functions on two layers. |
 | R-15 | S | A few notification LEDs, controllable from the companion software. | US-4 | D: LED lights when a test notification is sent. |
+| R-17 | S | A mic mute key for meetings, working on the work laptop with nothing installed (e.g. Teams Ctrl+Shift+M or Windows 11 Win+Alt+K); a mute light if it can show the true state (owner, 2026-12-20). | US-2, US-6 | D: mute and unmute a Teams call on the work laptop. |
+| R-40 | S | Haptic feedback: a soft tick for clicks, layer changes or notifications, set in software (owner, 2026-12-20). | US-3, US-4 | D: tick felt on a click and on a layer change. O: owner likes it. |
 | R-16 | N | No per-key backlight (cost, power, calm look). Optional in a later revision. | US-10 | I. |
 
 ## Connection, firmware, software
@@ -111,7 +113,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 - Q4. Hand size: dropped (owner, 2026-12-20). Stagger is an ergonomic choice; printable paper layouts after concept replace measurements.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
-- Q8. Controls are wide open (owner, 2026-12-20): any control that is handy is on the table. Concept review shows creative options; candidates being discussed with the owner are listed in the brainstorm and added here as the owner picks them.
+- Q8. Controls are wide open (owner, 2026-12-20): any control that is handy is on the table. Concept review shows creative options; the owner picked a thumb touch strip (see R-18) and magnets (ideas page: https://claude.ai/artifact/GwSerRSzRWiFKJcsZMijVa) to explore; presence sensor rejected.
 - Q7. Scrolling method (R-18): creative options at concept review.
 - Q6. Familiar keys list (R-09): answered 2026-12-20. Number row physical; F-keys and Home/End/PgUp/PgDn on layers; arrows two options at concept. Arrows go to the concept review as two options.
 
