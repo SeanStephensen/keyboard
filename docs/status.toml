@@ -10,7 +10,7 @@ done = true
 
 [[criteria]]
 text = "Feel words and moments the owner says \"yes, that's it\" to"
-done = false
+done = true
 
 [[criteria]]
 text = "Numbered requirements drafted with priorities"

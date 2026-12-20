@@ -9,7 +9,7 @@ A split, semi-staggered, low-profile keyboard with a trackpoint, a small screen 
 
 Brief checklist:
 - [x] Inspiration board started
-- [ ] Feel words and moments the owner says "yes, that's it" to
+- [x] Feel words and moments the owner says "yes, that's it" to
 - [x] Numbered requirements drafted with priorities
 - [ ] Brief questions answered with the owner (screen type, mouse buttons and data sources move to concept)
 - [x] User stories, every requirement traced to one

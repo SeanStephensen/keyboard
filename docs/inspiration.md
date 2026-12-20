@@ -9,7 +9,7 @@ How it should feel to use, look at and live with.
 - **Is not:** gamer, toy, busy, complicated (owner, 2026-12-20)
 
 ## Moments
-Short scenes of the product in daily life. Drafts for the owner to rewrite.
+Short scenes of the product in daily life. Accepted as a start (owner, 2026-12-20).
 1. Morning at the work laptop: one cable in, it just works. The screen already shows the first meeting at 9:30.
 2. On a call: typing notes, nobody on the call hears a thing. A thumb press and the cursor is in the chat window, without reaching for a mouse.
 3. Mid-afternoon: a small light comes on because Claude needs an answer; one turn of the knob lowers the music; later the screen suggests a stretch.
