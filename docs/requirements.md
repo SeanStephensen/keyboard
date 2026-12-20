@@ -11,9 +11,9 @@ Schedule: aggressive (`status.toml`): SRR, PDR and CDR in January 2027, parts or
 
 | ID | Story | |
 |---|---|---|
-| US-1 | **All-day typing** | As the owner, typing all day at my work laptop, I want my hands apart and relaxed on a layout I already know, so I'm comfortable from the first day without relearning to type. |
+| US-1 | **All-day typing** | As the owner, typing and pointing about 8 hours a day at my work laptop, mostly writing (email, prompts), I want my hands apart and relaxed on a layout I already know, so I'm comfortable from the first day without relearning to type. |
 | US-2 | **On a call** | As the owner, on a call or in a quiet room, I want my typing to be near silent, so nobody hears it. |
-| US-3 | **Point without reaching** | As the owner, mid-sentence, I want to move the cursor, click and scroll without lifting my hands from the keys, so I never reach for a mouse. |
+| US-3 | **Point without reaching** | As the owner, mid-sentence, I want to move the cursor, click and scroll without lifting my hands from the keys, so I never reach for a mouse and my wrist doesn't swing sideways between keyboard and mouse all day. |
 | US-4 | **Glance** | As the owner, deep in work, I want to see what needs me (next meeting, Claude waiting for input, new email, what's playing) on the keyboard, so I don't switch windows to check. |
 | US-5 | **One turn** | As the owner, when music or a call is too loud, I want to turn one knob, so the change is instant and doesn't need a shortcut. |
 | US-6 | **Work laptop** | As the owner, on a managed Windows work laptop, I want to plug in and have everything work with no drivers, installers or admin rights. |
@@ -45,6 +45,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
 | R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. | US-3 | D: move the cursor across the screen with the hands on home row. |
+| R-19 | M | Minimise hand travel and wrist ulnar deviation (sideways bend) between typing and pointing: pointing and clicking happen from home position, with no reach to a separate device. Key driver for the built-in pointing stick. | US-3 | O: a work day with no mouse on the desk. I: no layout or posture that needs the wrist bent sideways to reach the stick or click keys. |
 | R-11 | M | Left and right click plus a scroll mode, reachable without leaving home row (thumb keys or a layer). | US-3 | D: click, right-click, drag and scroll a long document without lifting the hands. |
 
 ## Screen, knob, lights
