@@ -55,7 +55,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 |---|---|---|---|---|
 | R-12 | M | Screen on the keyboard, driven by firmware and companion software. Content is configurable, not fixed. Type chosen by trade study at concept (colour LCD, e-ink, memory LCD). | US-4, US-7 | D: change a screen layout from the keymap or web page, see it on Rev A. |
 | R-13 | S | Screen content, first set: notifications (e.g. Claude needs input, new email), now playing and volume, next 3 meetings, stretch reminder (US-8), live WPM, layer and modifier status. | US-4, US-8 | D: each item shown on Rev A with live data. |
-| R-14 | M | One rotary knob (with push) whose function is set in firmware, different per layer or modifier (volume, brightness, scroll). | US-5, US-7 | D: volume, then scroll on another layer, on the work laptop. |
+| R-14 | N | A rotary knob (with push) if it fits the design nicely; fully software-configurable, any function per layer (volume, scroll, zoom, brightness and more). Not a hard requirement (owner, 2026-12-20). | US-5, US-7 | D: two different functions on two layers. |
 | R-15 | S | A few notification LEDs, controllable from the companion software. | US-4 | D: LED lights when a test notification is sent. |
 | R-16 | N | No per-key backlight (cost, power, calm look). Optional in a later revision. | US-10 | I. |
 
@@ -100,7 +100,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
 | R-90 | M | Each press is soft, short and quiet, close to a MacBook key: no rattle, no click, no ping. | US-1, US-2 | O: switch sampler, then one printed key cluster. |
-| R-91 | S | The knob feels weighty and smooth, with soft detents; it never wobbles. | US-5 | O: two or three knob samples before CDR. |
+| R-91 | S | If there is a knob (R-14), it feels weighty and smooth, with soft detents; it never wobbles. | US-5 | O: two or three knob samples before CDR. |
 | R-92 | S | The screen reads like paper and doesn't glow in a dim room. | US-4, US-10 | O: screen samples side by side at concept. |
 | R-93 | M | Each half sits planted: it doesn't slide or rock while typing hard. | US-1, US-10 | O: printed case with feet on the stands. |
 | R-94 | S | Looks calm on a desk: no visible screws on top, no logos on the face, one quiet accent at most. | US-10 | O: render, then the printed case. |
@@ -111,6 +111,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 - Q4. Hand size: dropped (owner, 2026-12-20). Stagger is an ergonomic choice; printable paper layouts after concept replace measurements.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
+- Q8. Controls are wide open (owner, 2026-12-20): any control that is handy is on the table. Concept review shows creative options; candidates being discussed with the owner are listed in the brainstorm and added here as he picks them.
 - Q7. Scrolling method (R-18): creative options at concept review.
 - Q6. Familiar keys list (R-09): answered 2026-12-20. Number row physical; F-keys and Home/End/PgUp/PgDn on layers; arrows two options at concept. Arrows go to the concept review as two options.
 
