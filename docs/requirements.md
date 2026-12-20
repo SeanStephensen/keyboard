@@ -45,7 +45,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 ## Pointing
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
-| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. | US-3, US-13 | D: move the cursor across the screen with the hands on home row. |
+| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. It fully replaces the mouse or trackball: the right hand never leaves the keyboard to point (owner, 2026-12-20). | US-3, US-13 | D: move the cursor across the screen with the hands on home row. O: one full work week with no mouse or trackball on the desk. |
 | R-19 | M | Minimise hand travel and wrist ulnar deviation (sideways bend) between typing and pointing: pointing and clicking happen from home position, with no reach to a separate device. Key driver for the built-in pointing stick. | US-3, US-13 | O: a work day with no mouse on the desk. I: no layout or posture that needs the wrist bent sideways to reach the stick or click keys. |
 | R-11 | M | Left and right click plus a scroll mode, reachable without leaving home row (thumb keys or a layer). | US-3 | D: click, right-click, drag and scroll a long document without lifting the hands. |
 
