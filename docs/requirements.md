@@ -3,7 +3,7 @@
 Stage 1 (Brief). The hard half of the brief; the soft half is `inspiration.md`. Priorities: **M** must, **S** should, **N** could (nice to have).
 Draft 3, 2026-12-19: user stories added and every requirement traced to one; requirements from the studio design checks (R-60s); a test method for every requirement.
 Budget: Tier B (own design, CAD 600–900), starting with a 3D-printed case. A wood case is revisited after the Rev A prototype.
-Goal: perfect fit for personal use. A small batch or product is not ruled out after prototypes, so avoid choices that block it.
+Goal: perfect fit for personal use, with ergonomics as the main driver. A small batch or product is not ruled out after prototypes, so avoid choices that block it.
 Schedule: aggressive (`status.toml`): SRR, PDR and CDR in January 2027, parts ordered by the end of January.
 
 ## User stories
@@ -22,6 +22,7 @@ Schedule: aggressive (`status.toml`): SRR, PDR and CDR in January 2027, parts or
 | US-9 | **Fix it myself** | As the owner, when a switch, cable or part fails years from now, I want to replace it myself in minutes with parts I can still buy, so the keyboard lasts a decade. |
 | US-10 | **On the desk** | As the owner, at my desk, I want the keyboard to look calm, sit planted on my magnetic stands and belong next to wood and paper, not look like a gadget. |
 | US-11 | **Grows** | As the owner, if I love Rev A, I want a wood case or a small batch to be possible without starting over. |
+| US-13 | **Ergonomics first** | As a user with a repetitive strain injury in my hand and wrist, I want to stop swinging my hand between keyboard and mouse all day, so the motions that hurt are designed out, not just tolerated. |
 | US-12 | **Home Mac** | As the owner, at home, I want the same keyboard to work on my Mac too. |
 
 ## Test methods
@@ -31,7 +32,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 ## Layout
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
-| R-01 | M | Split keyboard, two separate halves. | US-1 | I: two halves, joined only by a cable. |
+| R-01 | M | Split keyboard, two separate halves (kept from today's keyboard). | US-1, US-13 | I: two halves, joined only by a cable. |
 | R-02 | M | Semi-staggered layout: column positions between row-stagger and ortholinear, tuned to the owner's hands (hand measurement, studio #20). Needs a custom PCB. | US-1 | O: printed paper layout, then a printed plate, typed on for 15 min before PCB order. |
 | R-03 | M | Low learning curve: letter keys and common punctuation stay close to a standard keyboard (Nocfree Lite feel is the reference). No unusual Shift or / placement. | US-1 | O: after one work day on Rev A, typing speed at least 80% of the owner's current keyboard (WPM shown on screen, R-13). |
 | R-04 | M | Silent switches, office-quiet. Reference: Nocfree Lite silent linears and the MacBook keyboard. | US-2 | T: phone sound meter at 50 cm, same typing test: no more than 3 dB above the MacBook keyboard. O: nobody notices on a call. |
@@ -44,8 +45,8 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 ## Pointing
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
-| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. | US-3 | D: move the cursor across the screen with the hands on home row. |
-| R-19 | M | Minimise hand travel and wrist ulnar deviation (sideways bend) between typing and pointing: pointing and clicking happen from home position, with no reach to a separate device. Key driver for the built-in pointing stick. | US-3 | O: a work day with no mouse on the desk. I: no layout or posture that needs the wrist bent sideways to reach the stick or click keys. |
+| R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. | US-3, US-13 | D: move the cursor across the screen with the hands on home row. |
+| R-19 | M | Minimise hand travel and wrist ulnar deviation (sideways bend) between typing and pointing: pointing and clicking happen from home position, with no reach to a separate device. Key driver for the built-in pointing stick. | US-3, US-13 | O: a work day with no mouse on the desk. I: no layout or posture that needs the wrist bent sideways to reach the stick or click keys. |
 | R-11 | M | Left and right click plus a scroll mode, reachable without leaving home row (thumb keys or a layer). | US-3 | D: click, right-click, drag and scroll a long document without lifting the hands. |
 
 ## Screen, knob, lights
@@ -63,6 +64,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-20 | M | Wired USB-C to the computer for Rev A. Halves linked by a cable. | US-6 | D. |
 | R-21 | N | Wireless considered after Rev A if it doesn't compromise the screen and trackpoint. | US-10 | A: power study after Rev A. |
 | R-22 | M | Open firmware (QMK proposed; GPL-2.0, licence decision at PDR), keymap editable by the owner. | US-7, US-9 | D: owner changes one key, builds and flashes. |
+| R-29 | M | As easy to reprogram as the owner's current keyboard and trackball: remap keys, layers, knob and pointing settings live from a browser page, without building firmware (Vial-style). | US-7 | D: owner remaps a key and changes pointer speed from a browser on the work laptop in under 2 minutes, no build. |
 | R-23 | M | Works on Windows (primary: the work laptop). | US-6 | D: full day of use on the work laptop. |
 | R-24 | M | Companion software, Windows first, with no installer (a web page using WebHID is the lead option), that sends data to the keyboard (notifications, music, calendar, reminders). | US-4, US-6 | D: page opened in Edge on the work laptop sends data with no install or admin rights. |
 | R-25 | M | Keyboard and trackpoint work on a managed work laptop with no drivers (standard USB HID). | US-6 | D: plug in to the work laptop, type and point within 10 s. |
