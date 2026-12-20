@@ -40,7 +40,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-06 | S | Custom-shaped keycaps. Rev A: 3D-printed (resin) caps from our own CAD. Moulded caps only if it becomes a product. | US-1, US-10 | O: printed cap samples tried before CDR. |
 | R-07 | S | Thumb keys on each half. Mouse-button placement: chosen at the paper layout test (A dedicated thumb keys, B click bar below, C auto mode; decision 2026-12-19). | US-1, US-3 | I: layout drawing. O: paper layout test. |
 | R-09 | M | Familiar keys: an agreed list of keys are physical keys, not on a layer: a full number row (owner, 2026-12-19). No F-key row: F1–F12 on a layer, with Alt+F4 (close window) quick to reach (owner, 2026-12-20). Home, End, Page Up and Page Down on a layer only (owner never uses them, 2026-12-20). A few easy layers are fine if they are quick to learn (e.g. hold one key and WASD become arrows). Arrows: concept review shows both options, dedicated arrow keys and arrows on an easy layer, and picks whichever fits the design intent best (owner, 2026-12-19). | US-1 | I: layout drawing against the list. O: paper layout test. |
-| R-08 | N | Tenting not required. Base flat and compatible with the owner's magnetic stands. | US-10 | D: Rev A sits on the stands without rocking. |
+| R-08 | M | Each half mounts securely on the owner's MagSafe tenting setup (e.g. a MagSafe-compatible magnet ring or plate in the base), and comes off with one hand. Any feet are extremely simple and low-profile, or left out (owner, 2026-12-20). | US-10 | D: each half on its MagSafe tent, typed on hard for 10 min without shifting. |
 
 ## Pointing
 | ID | Pri | Requirement | Story | Test |
@@ -104,8 +104,8 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 | R-90 | M | Each press is soft, short and quiet, close to a MacBook key: no rattle, no click, no ping. | US-1, US-2 | O: switch sampler, then one printed key cluster. |
 | R-91 | S | If there is a knob (R-14), it feels weighty and smooth, with soft detents; it never wobbles. | US-5 | O: two or three knob samples before CDR. |
 | R-92 | S | The screen reads like paper and doesn't glow in a dim room. | US-4, US-10 | O: screen samples side by side at concept. |
-| R-93 | M | Each half sits planted: it doesn't slide or rock while typing hard. | US-1, US-10 | O: printed case with feet on the stands. |
-| R-94 | S | Looks calm on a desk: no visible screws on top, no logos on the face, one quiet accent at most. | US-10 | O: render, then the printed case. |
+| R-93 | M | Each half sits planted: on the MagSafe tents it doesn't slide, rock or twist while typing hard (see R-08). | US-1, US-10 | O: printed case on the tents. |
+| R-94 | S | Looks calm on a desk: no logos on the face, one quiet accent at most. Screws on top are fine (owner, 2026-12-20). | US-10 | O: render, then the printed case. |
 
 ## Open questions
 - Q2. Screen type: trade study at concept stage (colour LCD, e-ink, memory LCD; owner likes memory LCD).
@@ -118,7 +118,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 - Q6. Familiar keys list (R-09): answered 2026-12-20. Number row physical; F-keys and Home/End/PgUp/PgDn on layers; arrows two options at concept. Arrows go to the concept review as two options.
 
 ## Two-way check (draft for SRR)
-- R-62 (screws, repairable) against R-94 (no visible screws on top): resolved by putting every screw on the underside.
+- R-62 (screws, repairable) against R-94 (calm look): screws on top are allowed (owner, 2026-12-20), so repair access wins; neat, even screw placement keeps it calm.
 - R-60 (hot-swap sockets) adds about 1.5 mm under each key against R-05 (low profile): accepted; Choc hot-swap is the thinnest socket there is.
 - R-15 (LEDs) against R-94 (calm): LEDs stay off unless something needs the owner, and dim.
 - No requirement without a story, no story without a requirement (checked 2026-12-19).
