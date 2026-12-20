@@ -47,7 +47,8 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 |---|---|---|---|---|
 | R-10 | M | Trackpoint in the right half, between the home-row keys, usable without moving the hand from home row. It fully replaces the mouse or trackball: the right hand never leaves the keyboard to point (owner, 2026-12-20). | US-3, US-13 | D: move the cursor across the screen with the hands on home row. O: one full work week with no mouse or trackball on the desk. |
 | R-19 | M | Minimise hand travel and wrist ulnar deviation (sideways bend) between typing and pointing: pointing and clicking happen from home position, with no reach to a separate device. Key driver for the built-in pointing stick. | US-3, US-13 | O: a work day with no mouse on the desk. I: no layout or posture that needs the wrist bent sideways to reach the stick or click keys. |
-| R-11 | M | Left and right click plus a scroll mode, reachable without leaving home row (thumb keys or a layer). | US-3 | D: click, right-click, drag and scroll a long document without lifting the hands. |
+| R-11 | M | Left and right click reachable without leaving home row (placement: paper layout test). | US-3 | D: click, right-click and drag without lifting the hands. |
+| R-18 | M | Scroll up, down and sideways without leaving home position, as easily as the owner's current hold-a-key-and-roll trackball. Method open: concept review shows creative options (e.g. hold a key and use the stick, a tiny one-finger trackpad, the knob, a touch strip by the thumb). | US-3, US-13 | D: scroll a long document and a wide sheet without lifting the hands. O: preferred over today's trackball scrolling. |
 
 ## Screen, knob, lights
 | ID | Pri | Requirement | Story | Test |
@@ -110,6 +111,7 @@ Drafts from the feel words and moments in `inspiration.md`, to confirm once the 
 - Q4. Hand size: studio #20. Needed before the stagger is set at PDR, not for SRR.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
+- Q7. Scrolling method (R-18): creative options at concept review.
 - Q6. Familiar keys list (R-09): number row yes; F-keys and Home/End/PgUp/PgDn still to decide. Arrows go to the concept review as two options.
 
 ## Two-way check (draft for SRR)
