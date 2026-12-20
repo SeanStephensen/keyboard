@@ -39,7 +39,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-05 | S | Low profile, MacBook as inspiration. Proposed: Kailh Choc silent linears (v1 Ambients or a v2 silent). | US-1, US-10 | I: switch and case height on the CAD. O: switch sampler tried before CDR. |
 | R-06 | S | Custom-shaped keycaps. Rev A: 3D-printed (resin) caps from our own CAD. Moulded caps only if it becomes a product. | US-1, US-10 | O: printed cap samples tried before CDR. |
 | R-07 | S | Thumb keys on each half. Mouse-button placement: chosen at the paper layout test (A dedicated thumb keys, B click bar below, C auto mode; decision 2026-12-19). | US-1, US-3 | I: layout drawing. O: paper layout test. |
-| R-09 | M | Familiar keys: an agreed list of keys are physical keys, not on a layer: a full number row (owner, 2026-12-19). No F-key row: F1–F12 on a layer, with Alt+F4 (close window) quick to reach (owner, 2026-12-20); navigation keys still open. A few easy layers are fine if they are quick to learn (e.g. hold one key and WASD become arrows). Arrows: concept review shows both options, dedicated arrow keys and arrows on an easy layer, and picks whichever fits the design intent best (owner, 2026-12-19). | US-1 | I: layout drawing against the list. O: paper layout test. |
+| R-09 | M | Familiar keys: an agreed list of keys are physical keys, not on a layer: a full number row (owner, 2026-12-19). No F-key row: F1–F12 on a layer, with Alt+F4 (close window) quick to reach (owner, 2026-12-20). Home, End, Page Up and Page Down on a layer only (owner never uses them, 2026-12-20). A few easy layers are fine if they are quick to learn (e.g. hold one key and WASD become arrows). Arrows: concept review shows both options, dedicated arrow keys and arrows on an easy layer, and picks whichever fits the design intent best (owner, 2026-12-19). | US-1 | I: layout drawing against the list. O: paper layout test. |
 | R-08 | N | Tenting not required. Base flat and compatible with the owner's magnetic stands. | US-10 | D: Rev A sits on the stands without rocking. |
 
 ## Pointing
@@ -112,7 +112,7 @@ Drafts from the feel words and moments in `inspiration.md`, to confirm once the 
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
 - Q7. Scrolling method (R-18): creative options at concept review.
-- Q6. Familiar keys list (R-09): number row yes; F-keys on a layer; Home/End/PgUp/PgDn still to decide. Arrows go to the concept review as two options.
+- Q6. Familiar keys list (R-09): answered 2026-12-20. Number row physical; F-keys and Home/End/PgUp/PgDn on layers; arrows two options at concept. Arrows go to the concept review as two options.
 
 ## Two-way check (draft for SRR)
 - R-62 (screws, repairable) against R-94 (no visible screws on top): resolved by putting every screw on the underside.
