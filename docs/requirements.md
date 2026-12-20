@@ -83,18 +83,18 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-32 | M | Hand-solderable assembly where possible; fine-pitch parts machine-assembled by the PCB fab. | US-9, US-11 | I: BOM and PCB review at CDR. |
 
 ## Design checks (studio RULES sec 10)
-Goal is `personal`, so obsolescence is a light check. Environmental levers are in the order of studio `PROCESS.md`: lasting and fixable first.
+All musts (owner, 2026-12-20). Goal is `personal`, so obsolescence is otherwise a light check. Environmental levers are in the order of studio `PROCESS.md`: lasting and fixable first.
 
 | ID | Pri | Requirement | Story | Test |
 |---|---|---|---|---|
 | R-60 | M | **Hot-swap switches**: every switch sits in a socket and comes out with a puller, no soldering. *[enviro]* | US-9 | D: swap one switch on Rev A in under a minute. |
 | R-61 | M | **Standard cables**: USB-C to the computer, and an off-the-shelf cable between halves that is safe to unplug while powered. *[enviro]* | US-6, US-9 | I: cables are catalogue parts. D: unplug and replug the link cable while typing; nothing resets badly or breaks. |
 | R-62 | M | **Opens with screws**: case, plate and PCB held by screws (threaded inserts), no glue. Screen, trackpoint, knob and controller come out without desoldering where a connector or header costs little. *[enviro]* | US-9, US-11 | I: CAD and BOM at CDR. D: Rev A taken apart and rebuilt with a screwdriver. |
-| R-63 | S | **Low power**: under 100 mA from USB with the screen on, so it runs from any laptop port and stays ready for wireless later. *[enviro]* | US-6, US-11 | T: USB power meter, typing with screen and LEDs on. |
+| R-63 | M | **Low power**: under 100 mA from USB with the screen on, so it runs from any laptop port and stays ready for wireless later. *[enviro]* | US-6, US-11 | T: USB power meter, typing with screen and LEDs on. |
 | R-64 | M | **Buyable here**: every key part (switches, caps, controller, trackpoint, screen, knob, cables, PCB fab) ships to a BC individual at a sane landed cost. Salvaged parts don't count as a source. | US-9, US-11 | I: every BOM line has a Vernon-reachable source and lead time at CDR. |
-| R-65 | S | **Common standards, still made**: no part already NRND or EOL; Choc switch footprint, EC11-class encoder, a QMK-supported controller, USB-C. | US-9, US-11 | I: lifecycle column in the BOM at CDR. |
-| R-66 | S | **No lock-in**: no vendor account, cloud service or closed app needed to use or reconfigure it. | US-7, US-9 | I. |
-| R-67 | S | **Materials**: printed parts in one material each (no bonded mixes), recycled or plant-based filament where it meets strength and heat needs; no PVC; plastic parts marked. *[enviro]* | US-9, US-10 | I: print spec and BOM. |
+| R-65 | M | **Common standards, still made**: no part already NRND or EOL; Choc switch footprint, EC11-class encoder, a QMK-supported controller, USB-C. | US-9, US-11 | I: lifecycle column in the BOM at CDR. |
+| R-66 | M | **No lock-in**: no vendor account, cloud service or closed app needed to use or reconfigure it. | US-7, US-9 | I. |
+| R-67 | M | **Materials**: printed parts in one material each (no bonded mixes), recycled or plant-based filament where it meets strength and heat needs; no PVC; plastic parts marked. *[enviro]* | US-9, US-10 | I: print spec and BOM. |
 
 ## Feel
 From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in `inspiration.md`. Drafts to confirm with the owner. Tested by the owner trying a sample, print or mockup.
