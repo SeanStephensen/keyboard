@@ -111,7 +111,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 - Q4. Hand size: dropped (owner, 2026-12-20). Stagger is an ergonomic choice; printable paper layouts after concept replace measurements.
 - Q5. Data sources without an installed app: calendar via ICS (same as the alarm clock), music via its web API, notifications via a browser page. Confirm at concept stage.
 
-- Q8. Controls are wide open (owner, 2026-12-20): any control that is handy is on the table. Concept review shows creative options; candidates being discussed with the owner are listed in the brainstorm and added here as he picks them.
+- Q8. Controls are wide open (owner, 2026-12-20): any control that is handy is on the table. Concept review shows creative options; candidates being discussed with the owner are listed in the brainstorm and added here as the owner picks them.
 - Q7. Scrolling method (R-18): creative options at concept review.
 - Q6. Familiar keys list (R-09): answered 2026-12-20. Number row physical; F-keys and Home/End/PgUp/PgDn on layers; arrows two options at concept. Arrows go to the concept review as two options.
 
