@@ -2,7 +2,7 @@
 
 | Date | Decision | Options considered | Why |
 |---|---|---|---|
-| 2026-12-18 | Budget Tier B (CAD 600–900) | A adapt open design, B own design, C premium wood | Semi-stagger, trackpoint, screen and knob need a custom PCB anyway |
+| 2026-12-18 | ~~Budget Tier B (CAD 600–900)~~ replaced 2026-12-21, see below | A adapt open design, B own design, C premium wood | Semi-stagger, trackpoint, screen and knob need a custom PCB anyway |
 | 2026-12-18 | 3D-printed case for Rev A, wood later | Wood from the start | Prove the layout before paying for an expensive case |
 | 2026-12-18 | Wired USB-C for Rev A | Wireless | Simpler for screen and trackpoint; revisit later |
 | 2026-12-18 | No .exe tools; config as code or web UI | Desktop app | Works on a managed work laptop |
@@ -24,3 +24,6 @@
 | 2026-12-20 | Design-check requirements (R-60s: repairable, hot-swap, standard cables and parts) are all musts | Shoulds | Owner, brief brainstorm |
 | 2026-12-20 | Screws on top of the case are fine; no logos on the face, one quiet accent at most | Hidden fasteners | Owner, brief brainstorm (R-62 vs R-94) |
 | 2026-12-20 | The Strandberg guitar on the studio board is about its ethos, not form cues to copy | Use its shapes | Owner, studio inspiration board |
+| 2026-12-21 | Rev A budget target close to CAD 250, tools not counted. Lean re-cost: about CAD 300 realistic, about 260 at the cheapest (benchmark.md section 5) | Tier B CAD 600–900 | Owner: "I feel like this should come in closer to 250, not 600-900. I'm not counting soldering iron etc." |
+| 2026-12-21 | Keep the custom semi-stagger (R-02): costs about nothing over ortholinear, because the PCB is custom anyway for the pointing stick | Ortholinear on an existing open-source board | Owner asked the cost difference; answer in benchmark.md section 5 |
+| 2026-12-21 | SRR approved: requirements "good enough for now", more may be added after the concept review | Change first | Owner: "Requirements look good enough for now, keeping in mind something could be added after concept review and my points above are addressed." Review: docs/reviews/SRR.md, page https://claude.ai/artifact/T1PQZcC2oXuowmFrNCT5Mh |
