@@ -117,6 +117,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 - Q7. Scrolling (R-18): creative options at concept.
 - Q8. Controls are wide open (owner, 2026-12-20). Concept review shows: a scroll knob that is also a 4-way joystick (strongest), touch-sensing case surfaces, a low-profile thumbwheel, a thumb touch strip, magnet ideas, and the low-profile light ideas (page: https://claude.ai/artifact/GwSerRSzRWiFKJcsZMijVa). Rejected: presence sensor, scroll-only mini trackball, pressure-sensing magnetic keys.
 - Q9. Thumb-key angle (R-41, added 2026-12-21): concept review compares a sculpted thumb keycap with an angled thumb cluster, with cost.
+- Q10. Exact pointing-stick position (R-10, added 2026-12-21): concept review shows 2–3 candidates (inner, between H, J, N and M, like a ThinkPad; centre, between J, K, M and comma; upper, between U, I, J and K), then the owner picks on the printable paper layouts in early January, before PCB layout.
 
 ## Two-way check (draft for SRR)
 - R-62 (screws, repairable) against R-94 (calm look): screws on top are allowed (owner, 2026-12-20), so repair access wins; neat, even screw placement keeps it calm.
