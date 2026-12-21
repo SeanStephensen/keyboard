@@ -41,6 +41,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-07 | S | Thumb keys on each half. Mouse-button placement: chosen at the paper layout test (A dedicated thumb keys, B click bar below, C auto mode; decision 2026-12-19). | US-1, US-3 | I: layout drawing. O: paper layout test. |
 | R-08 | M | MagSafe-compatible base: a flat bottom that takes a standard MagSafe adhesive ring, ideally with a shallow round recess that seats the ring flush. No specific tent kit targeted. Any feet are extremely simple and low-profile, or left out (owner, 2026-12-20). | US-10 | D: each half with a ring on a MagSafe tent, typed on hard for 10 min without shifting. |
 | R-09 | M | Familiar keys: an agreed list of keys are physical keys, not on a layer: a full number row (owner, 2026-12-19). No F-key row: F1–F12 on a layer, with Alt+F4 (close window) quick to reach (owner, 2026-12-20). Home, End, Page Up and Page Down on a layer only (owner never uses them, 2026-12-20). A few easy layers are fine if they are quick to learn (e.g. hold one key and WASD become arrows). Arrows: concept review shows both options, dedicated arrow keys and arrows on an easy layer, and picks whichever fits the design intent best (owner, 2026-12-19). | US-1 | I: layout drawing against the list. O: paper layout test. |
+| R-41 | S | Thumb keys meet the thumb at a natural angle: at least a sculpted thumb keycap whose top slopes toward the thumb (the owner's printed cap on the Nocfree Lite is the reference); an angled thumb cluster like the ZSA Moonlander's is compared at concept (owner, 2026-12-21). | US-1, US-13 | O: printed thumb cap tried on the current keyboard, then on Rev A. |
 
 ## Pointing
 | ID | Pri | Requirement | Story | Test |
@@ -115,6 +116,7 @@ From the feel words (quiet, efficient, simple; owner, 2026-12-20) and moments in
 - Q6. Familiar keys (R-09): answered 2026-12-20. Number row physical; F-keys and Home/End/PgUp/PgDn on layers; arrows shown two ways at concept.
 - Q7. Scrolling (R-18): creative options at concept.
 - Q8. Controls are wide open (owner, 2026-12-20). Concept review shows: a scroll knob that is also a 4-way joystick (strongest), touch-sensing case surfaces, a low-profile thumbwheel, a thumb touch strip, magnet ideas, and the low-profile light ideas (page: https://claude.ai/artifact/GwSerRSzRWiFKJcsZMijVa). Rejected: presence sensor, scroll-only mini trackball, pressure-sensing magnetic keys.
+- Q9. Thumb-key angle (R-41, added 2026-12-21): concept review compares a sculpted thumb keycap with an angled thumb cluster, with cost.
 
 ## Two-way check (draft for SRR)
 - R-62 (screws, repairable) against R-94 (calm look): screws on top are allowed (owner, 2026-12-20), so repair access wins; neat, even screw placement keeps it calm.
