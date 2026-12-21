@@ -2,7 +2,7 @@
 
 Stage 1 (Brief). The hard half of the brief; the soft half is `inspiration.md`. Priorities: **M** must, **S** should, **N** could (nice to have).
 Draft 4, 2026-12-20: reworked with the owner in a brief brainstorm (stories, feel words, keys, pointing, scrolling, controls, lights, MagSafe base, materials). Every requirement traces to a user story and has a test method.
-Budget: Tier B (own design, CAD 600–900), starting with a 3D-printed case. Machined wood is the final vision, revisited after Rev A.
+Budget: Rev A target close to CAD 250, tools not counted (owner, 2026-12-21); lean estimate about CAD 300 in `benchmark.md` section 5. 3D-printed case first; machined wood is the final vision, revisited after Rev A.
 Goal: perfect fit for personal use, with ergonomics as the main driver. A small batch or product is not ruled out after prototypes, so avoid choices that block it.
 Schedule: aggressive (`status.toml`): SRR, PDR and CDR in January 2027, parts ordered by the end of January.
 

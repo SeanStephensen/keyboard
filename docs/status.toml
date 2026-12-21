@@ -1,52 +1,32 @@
 # Drives docs/timeline.svg. Render with: python3 ~/Documents/Projects/studio/tools/timeline.py docs/status.toml docs/timeline.svg
 # Stages and gates: studio/PROCESS.md. goal = "personal" hides stage 9 (Launch).
 goal = "personal"
-stage = 1
+stage = 2
 skip = []   # optional stages to hide, e.g. [3] for no risk-reduction prototypes
 
 [[criteria]]
-text = "Inspiration board started"
-done = true
-
-[[criteria]]
-text = "Feel words and moments the owner says \"yes, that's it\" to"
-done = true
-
-[[criteria]]
-text = "Numbered requirements drafted with priorities"
-done = true
-
-[[criteria]]
-text = "Brief questions answered with the owner (screen type, mouse buttons and data sources move to concept)"
+text = "Concept review: 2–4 alternate concepts with option pricing, owner picks a direction"
 done = false
 
 [[criteria]]
-text = "User stories, every requirement traced to one"
-done = true
-
-[[criteria]]
-text = "Requirements from the design checks (repairable, standard cables, buyable in BC)"
-done = true
-
-[[criteria]]
-text = "Owner reviewed requirements"
+text = "Printable paper layouts tried by the owner (stagger, arrows, mouse buttons)"
 done = false
 
 [[criteria]]
-text = "Every must requirement has a way to test it (feel ones: owner tries a sample)"
-done = true
-
-[[criteria]]
-text = "Two-way check: features earn their form, form earns its function"
+text = "Architecture and trade studies (screen, scrolling and controls), key parts selected"
 done = false
 
 [[criteria]]
-text = "Owner approves SRR"
+text = "Risks listed, rough CAD and block diagram, cost estimate against the CAD ~250 target"
+done = false
+
+[[criteria]]
+text = "Owner approves PDR"
 done = false
 
 # Aggressive plan (owner, 2026-12-19): parts ordered in January 2027
 [targets]
-SRR = "2027-01"
+SRR = "2027-01"  # passed early, 2026-12-21
 PDR = "2027-01"
 CDR = "2027-01"
 TRR = "2027-02"

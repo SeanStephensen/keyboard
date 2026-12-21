@@ -64,3 +64,26 @@ Tier B. The trackpoint + screen + knob combination doesn't exist off the shelf, 
 - Trackpoint module for splits: https://kbd.news/Trackpoint-shield-for-splits-2083.html
 - DIY split costs: https://madebycarson.com/posts/keyboard_buying/
 - Exchange rate: https://tradingeconomics.com/canada/currency
+
+## 5. Lean re-cost (2026-12-21)
+
+The owner pushed back on Tier B: Rev A should land closer to **CAD 250**, tools not counted. The CAD 600–900 tier assumed machine assembly by the PCB fab, a second PCB round, resin custom keycaps, a print service and a lot of margin. Leaner approach: one hand-soldered board design, a plug-in controller board instead of soldered-down chips, blank keycaps for Rev A, friend's printer, and as few separate orders as possible.
+
+| Part (Rev A, one keyboard) | Lean | Comfortable | Notes |
+|---|---|---|---|
+| PCBs, 2-layer, 5 of each half, no assembly | 45 | 65 | JLCPCB or similar, incl. courier; spare boards come free with the 5-piece minimum |
+| Controllers, 2× RP2040 Pro Micro-style | 15 | 25 | Plug-in boards, so no fine-pitch soldering |
+| Switches, ~60 low-profile silent | 40 | 75 | Kailh Choc v2 silent are about USD 0.70 each at keeb.io; marketplace sellers cheaper |
+| Hot-swap sockets, ~60 | 10 | 15 | |
+| Keycaps, blank low-profile | 20 | 40 | Custom resin caps wait for Rev B |
+| Pointing-stick module | 65 | 80 | holykeebs kit, USD 35 plus build service and shipping |
+| Small memory-LCD screen | 20 | 50 | nice!view-class 1.1 in is cheap; 2.7 in Sharp is about CAD 52 |
+| Case print | 10 | 50 | Friend's printer (filament) vs a print service |
+| Link cable, USB-C cable, adhesive MagSafe rings | 10 | 25 | |
+| Extras: knob-joystick, haptic driver and motor, LEDs | 0 | 35 | Can wait for Rev B if money is tight |
+| GST/PST and brokerage on ~3 orders | 25 | 50 | |
+| **Total** | **~260** | **~510** | |
+
+Realistic plan: **about CAD 300 for Rev A**. The pointing stick, switches and PCBs are about two thirds of it. Each extra PCB round adds about CAD 50–60. Prices are typical December 2026 figures, checked again when the BOM is made at CDR.
+
+**Custom stagger vs ortholinear (R-02, owner's question).** The stagger costs about nothing extra. The PCB is custom either way, because no off-the-shelf split board puts a pointing stick in the middle of the right hand with our controls and screen. Stagger only changes where the switch footprints sit on that same board. Going ortholinear would only save money if we bought an existing open-source ortho board, about CAD 30–50, and then we would lose the stick placement. Stagger also keeps the learning curve low (R-03).
