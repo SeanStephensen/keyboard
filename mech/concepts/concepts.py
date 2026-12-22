@@ -45,7 +45,7 @@ def half(side,c):
         shapes.append(rect(sx,sy,sw+4,sh+4,0)); extra.append(('screen',sx,sy,sw,sh))
     kn=c['knob']
     if kn and kn['side']==side:
-        kx,ky=kn['x']*m,kn['y']; shapes.append(Point(kx,ky).buffer(9)); extra.append(('knob',kx,ky))
+        kx,ky=kn['x']*m,kn['y']; shapes.append(Point(kx,ky).buffer(12)); extra.append(('knob',kx,ky))
     sp=c['stick']; xs=[kc(a,b,st) for a,b in SP[sp]]
     stick=(m*sum(p[0] for p in xs)/4,sum(p[1] for p in xs)/4)
     return keys,shapes,extra,stick
@@ -73,7 +73,7 @@ def draw(c,scale=1.0):
                 s+=f'<text x="{x+ox:.1f}" y="{y+oy-3:.1f}" font-size="6.5" text-anchor="middle" fill="{INK}">10:42</text><text x="{x+ox:.1f}" y="{y+oy+6:.1f}" font-size="3.6" text-anchor="middle" fill="{INK}">Standup in 18 min</text>'
             else:
                 _,x,y=e
-                s+=f'<circle cx="{x+ox:.1f}" cy="{y+oy:.1f}" r="7" fill="{INK}"/><circle cx="{x+ox:.1f}" cy="{y+oy:.1f}" r="5.6" fill="none" stroke="{OAK}" stroke-width="0.5"/>'
+                s+=f'<circle cx="{x+ox:.1f}" cy="{y+oy:.1f}" r="10.5" fill="{INK}"/><circle cx="{x+ox:.1f}" cy="{y+oy:.1f}" r="9.4" fill="none" stroke="{OAK}" stroke-width="0.5"/>'
         for x,y,w,h,rot,lab,acc in keys:
             col=PINE if acc else INK
             fs=2.4 if len(lab)>2 else 4
@@ -83,14 +83,14 @@ def draw(c,scale=1.0):
 SCREEN_TOP={'side':'L','x':27,'y':-46,'w':58.8,'h':35.3}
 C=[
  dict(name='A. Quiet slab',tag='Recommended',stagger='mild',stick='C',thumbs={'L':['Space','Lower','Win'],'R':['Enter','L click','R click','Raise']},
-      screen=SCREEN_TOP,knob={'side':'L','x':74,'y':-26},mute='Win',
-      text=['Mild stagger. Arrows on W A S D while you hold Lower.','Clicks on two right thumb keys, always ready.','Screen above the left index keys, knob in the top-left corner.','Sticks at your lean spots, C and C\u2032.'],cost='about CAD 415'),
+      screen=SCREEN_TOP,knob={'side':'R','x':45,'y':-23.7},mute='Win',
+      text=['Mild stagger. Arrows on W A S D while you hold Lower.','Clicks on two right thumb keys, always ready.','Screen above the left index keys. Knob above 8 and 9 (decided).','Sticks at your lean spots, C and C\u2032.'],cost='about CAD 415'),
  dict(name='B. ThinkPad echo',tag='Most familiar clicks',stagger='moderate',stick='A',clickbar=True,arrows=True,thumbs={'L':['Space','Lower','Win'],'R':['Enter','Raise','Bksp']},
-      screen={'side':'R','x':63,'y':-46,'w':58.8,'h':35.3},knob={'side':'R','x':106,'y':-40},mute='Win',
-      text=['Moderate stagger. Dedicated arrow keys (inverted T).','Three-button click bar under the stick.','Screen and knob on the right half.','Sticks low, at A and A\u2032.'],cost='about CAD 425 (+7 keys)'),
+      screen=SCREEN_TOP,knob={'side':'R','x':45,'y':-27.2},mute='Win',
+      text=['Moderate stagger. Dedicated arrow keys (inverted T).','Three-button click bar under the stick.','Screen above the left index keys. Knob above 8 and 9 (decided).','Sticks low, at A and A\u2032.'],cost='about CAD 425 (+7 keys)'),
  dict(name='C. Atlas line',tag='Most adjustable thumbs',stagger='mild',stick='D',hinge=True,thumbs={'L':['Space','Lower','Win','Mute'],'R':['Enter','Raise','Bksp','Del']},
-      screen={'side':'L','x':-33,'y':12,'w':35.3,'h':58.8},knob={'side':'R','x':-23,'y':4},
-      text=['Mild stagger. Arrows on W A S D, clicks in auto mode.','Thumb row on a tilting hinge, mouse clicks tilt with it.','Screen upright along the left half\u2019s inner edge, knob on the right inner edge.','Sticks high, at D and D\u2032 like the Atlas.'],cost='about CAD 455-475 (hinge +40-60)'),
+      screen={'side':'L','x':-33,'y':12,'w':35.3,'h':58.8},knob={'side':'R','x':45,'y':-23.7},
+      text=['Mild stagger. Arrows on W A S D, clicks in auto mode.','Thumb row on a tilting hinge, mouse clicks tilt with it.','Screen upright along the left half\u2019s inner edge. Knob above 8 and 9 (decided).','Sticks high, at D and D\u2032 like the Atlas.'],cost='about CAD 455-475 (hinge +40-60)'),
 ]
 cards=''
 for c in C:
@@ -98,8 +98,8 @@ for c in C:
     cards+=f'<section class="opt{rec}"><h2>{html.escape(c["name"])}</h2><p class="tag">{html.escape(c["tag"])}</p>{draw(c)}<ul>'+''.join(f'<li>{html.escape(t)}</li>' for t in c['text'])+f'</ul><p class="cost">Rev A: {html.escape(c["cost"])}</p></section>'
 page=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lim: concepts</title>
 <style>:root{{--bg:#F3F0E8;--ink:#1E1F1D;--mute:#62665f;--line:#d9d6cc;--acc:#2F5D4A}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}}main{{max-width:1180px;margin:0 auto;padding:24px 16px 40px}}h1{{font-size:28px;margin:0 0 4px}}.lead{{color:var(--mute);margin:0 0 18px;max-width:75ch}}.opt{{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;margin:0 0 16px}}.opt.rec{{border:2px solid var(--acc)}}.opt h2{{font-size:20px;margin:0}}.tag{{color:var(--acc);font-weight:bold;font-size:14px;margin:0 0 6px}}svg{{width:100%;height:auto;display:block;margin:6px 0 10px}}ul{{margin:0;padding-left:18px}}.cost{{margin:8px 0 0;font-weight:bold}}.foot{{color:var(--mute);font-size:14px;max-width:85ch}}</style></head><body><main>
-<h1>Lim: three concepts</h1><p class="lead">Top views at the same scale, drawn from the paper-layout geometry. Orange dot: pointing stick. Green: mouse clicks and the mute key. Dark circle: the pressable knob. Every key, the knob and the screen are set in software, so legends are only examples. Rev A costs include both sticks and the front-lit screen.</p>
+<h1>Lim: three concepts</h1><p class="lead">Top views at the same scale, drawn from the paper-layout geometry. Orange dot: pointing stick. Green: mouse clicks and the mute key. Dark circle: the pressable knob, low and wide, above 8 and 9 (decided 2026-12-22). Every key, the knob and the screen are set in software, so legends are only examples. Rev A costs include both sticks and the front-lit screen.</p>
 {cards}
-<p class="foot">Shared by all three: 2.7 in front-lit Sharp memory LCD, two pointing sticks, a plain pressable knob, a mute key with its light, silent Choc switches, printed case with a flat MagSafe-compatible base. Mix and match is fine: any stagger, stick spot, arrow or click option can go with any screen place. The paper test in January settles stagger, stick spots, clicks and arrows. This review settles the screen place, the knob place and the thumb style. Design checks: concept C's hinge adds metal parts and screws (repairable, but more to source). A and B use only standard parts. IP: "TrackPoint" is a Lenovo trademark, so we say "pointing stick". The Atlas is open hardware, and C borrows only the idea of a high stick.</p>
+<p class="foot">Shared by all three: 2.7 in front-lit Sharp memory LCD, two pointing sticks, a plain pressable knob, a mute key with its light, silent Choc switches, printed case with a flat MagSafe-compatible base. Mix and match is fine: any stagger, stick spot, arrow or click option can go with any screen place. The paper test in January settles stagger, stick spots, clicks and arrows. This review settles the screen place and the thumb style. Design checks: concept C's hinge adds metal parts and screws (repairable, but more to source). A and B use only standard parts. IP: "TrackPoint" is a Lenovo trademark, so we say "pointing stick". The Atlas is open hardware, and C borrows only the idea of a high stick.</p>
 </main></body></html>'''
 open(os.path.join(os.path.dirname(__file__) or '.','concepts.html'),'w').write(page)

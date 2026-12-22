@@ -36,7 +36,7 @@ def half(side,st,ox,oy,thumbs,clickbar=False,arrows=False,wasd=False):
         for i,lab in enumerate(['←','↓','→']):
             out.append(key(ox+m*(62+i*18),oy+by+34,lab))
     if side=='R':
-        for x,lab in ((0,'K1'),(27,'K2'),(36,'K3'),(45,'K4')):
+        for x,lab in ((45,'Knob'),):
             c0=int(x//18); c1=min(5,int((x+17.9)//18))
             top=min(kc(c0,0,st)[1],kc(c1,0,st)[1])-KH/2
             y=top-1.5-10.5
@@ -59,7 +59,7 @@ def sheet(num,title,lines,st,lth,rth,clickbar=False,arrows=False,wasd=False):
     return s+'</svg>'
 st_m='Stagger: mild (columns move up 0, 1, 2, 3.5 mm from pinky to middle). Key pitch 18 × 17 mm (Choc spacing).'
 st_s='Stagger: moderate (columns move up 0, 2, 4.5, 7 mm from pinky to middle). Key pitch 18 × 17 mm (Choc spacing).'
-common=['Green dashed circles: knob spots, 21 mm wide (a 5-cent coin). K1 above 6 (index), K2 above 7/8, K3 above 8 (straight up from the middle finger), K4 above 8/9.',
+common=['Green dashed circle: the knob, above 8 and 9 (decided), about 21 mm wide like a 5-cent coin. Turned by the middle finger.',
  'Orange dots: pointing-stick spots to try. A low (ThinkPad-like), B centre, C upper (your lean), D inner high (Atlas). Left dots are the mirrors A\u2032 to D\u2032.',
  'The real board opens a 1 to 2 mm gap around the chosen stick spot. Legends are only a guide: every key is set in software.']
 S=[sheet(1,'mild stagger, arrows on W A S D, clicks on thumb keys',[st_m,'Arrows: hold Lower and use W A S D (small green arrows). Mouse clicks: option A, two extra thumb keys under the right thumb (green).']+common,'mild',['Space','Lower','Win'],['Enter','L click','R click','Raise'],wasd=True),
@@ -74,14 +74,14 @@ howto='''<div style="font:12pt/1.45 Arial,Helvetica,sans-serif;color:#1E1F1D;pad
 <li><b>Stick spots:</b> put a push pin, pencil eraser or blob of Blu Tack on one orange dot at a time. Nudge it with your index finger (right) and index or middle finger (left) from the home row. Note which spot needs the least hand movement.</li>
 <li><b>Clicks:</b> on sheet 1, press the green thumb keys while "pointing". On sheet 2, reach for the click bar. For auto mode, just tap the home keys.</li>
 <li><b>Arrows:</b> on sheet 1, hold Lower with your left thumb and use W A S D. On sheet 2, reach for the dedicated arrows.</li>
-<li><b>Knob:</b> put a 5-cent coin on each green circle (K1 to K4) and spin it with one fingertip without moving your wrist. Which one can you reach while your other fingers stay on the home row?</li>\n<li><b>Thumb keys:</b> are they fanned enough? Mark any key with a pencil arrow showing where it should move.</li>
+<li><b>Knob:</b> put a 5-cent coin on the green circle above 8 and 9 and spin it with your middle finger. Is the reach comfortable for volume or zoom?</li>\n<li><b>Thumb keys:</b> are they fanned enough? Mark any key with a pencil arrow showing where it should move.</li>
 </ol>
 <p><b>Answers we need</b> (one line each is fine):</p>
 <ul>
 <li>Stagger: mild, moderate, or in between?</li>
 <li>Right stick spot (A, B, C or D) and left stick spot (A\u2032, B\u2032, C\u2032 or D\u2032)</li>
 <li>Mouse clicks: thumb keys, click bar or auto mode</li>
-<li>Arrows: W A S D layer or dedicated keys</li>\n<li>Knob spot: K1, K2, K3 or K4, or none of them reachable</li>
+<li>Arrows: W A S D layer or dedicated keys</li>\n<li>Knob: comfortable where it is, or should it move a few millimetres?</li>
 <li>Any key that felt wrong, with a photo of your pencil marks</li>
 </ul>
 <p style="color:#6b6b66;font-size:10pt">Key pitch is 18 × 17 mm (Kailh Choc spacing), so the real keycaps sit 0.6 mm apart. The click bar and the arrows are drawn as plain keys and their final shape comes later. Where a mark lands between two options, say so: the board can be tuned in steps of 0.5 mm.</p></div>'''
