@@ -3,6 +3,9 @@
 Follow `~/Documents/Projects/studio/RULES.md` before working here (it covers reading other projects and studio lessons).
 No personal info in this repo: it is public.
 
+## Name
+Lim (product code K1; decided 2026-12-22, studio brand/BRAND.md). The repo keeps its name.
+
 ## Goal
 Personal use, a product is not ruled out after prototypes. A split, semi-staggered, silent, low-profile keyboard with a trackpoint in the right half, a configurable screen, a knob and notification LEDs. Used mainly on a Windows work laptop; macOS is a bonus.
 
