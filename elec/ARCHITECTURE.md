@@ -8,8 +8,8 @@ This plan doesn't depend on the key layout. The paper test only moves footprints
 | Controller | Raspberry Pi Pico (RP2040), plug-in on headers | same | R-22, R-32, R-65 |
 | Key matrix | 28 keys: 6 columns × 5 rows (4 rows + thumb row), one diode per key | 28 keys, same | R-02, R-60 (hot-swap sockets) |
 | Pointing stick | holykeebs SK8707 module, PS/2 on 2 GPIO, 5 V | same | R-10, R-42 |
-| Screen | 2.7 in Sharp memory LCD (Azumo front-lit), SPI | none | R-12 |
-| Front light | 1 LED via a transistor on 1 PWM pin, about 10 mA | none | R-12, R-63 |
+| Screen | 2.7 in Sharp memory LCD LS027B7DH01A, unlit, SPI | none | R-12 |
+| Edge light (later) | footprints for 2 side-emitting LEDs on 1 PWM pin via a transistor, left unfitted | none | R-12, R-63 |
 | Knob | none | EC11-class encoder: A and B on 2 GPIO, push in the matrix | R-14 |
 | Lights | mute LED (SK6812MINI-E) on the mute key | none | R-17 |
 | Haptics | none | DRV2605L footprint, I²C, fitted only if budget allows | R-40 |
@@ -26,7 +26,7 @@ This plan doesn't depend on the key layout. The paper test only moves footprints
 - Protection: a polyfuse on 5 V, and a 5.1 kΩ resistor on CC pulled down only on the host port, so a computer plugged into a link port by mistake sees nothing to power. The link port is labelled on the case.
 
 ## Power (R-63: under 100 mA)
-- Estimate, typing with the light on: 2 × Pico about 25 mA each, 2 sticks about 3 mA each, screen under 0.1 mA, front light 10 mA, LED about 5 mA. **About 70 mA.** Haptic pulses are short (about 100 mA for 20 ms). This gets measured with a USB meter at TRR.
+- Estimate, typing with the light on: 2 × Pico about 25 mA each, 2 sticks about 3 mA each, screen under 0.1 mA, edge light 0 mA (unfitted, 10 mA if fitted), LED about 5 mA. **About 70 mA.** Haptic pulses are short (about 100 mA for 20 ms). This gets measured with a USB meter at TRR.
 
 ## Firmware fit (R-22, R-29)
 - QMK on RP2040: split keyboard over serial, PS/2 mouse driver for each stick (the left stick's motion is turned into scrolling, R-18), encoder, the optional auto mouse layer, and Vial for live remapping from a browser.
@@ -34,6 +34,5 @@ This plan doesn't depend on the key layout. The paper test only moves footprints
 
 ## January order risks
 1. **PCB order by about 20 January** (Chinese New Year, 5 to 13 Feb). The PCB only needs the paper-test answers (stagger direction, stick spots, clicks), so the paper test has to happen in the first week of January.
-2. **Azumo part content** (studio #74): ask DigiKey before ordering.
-3. **holykeebs lead time**: order the two stick modules first, as risk-reduction parts. Their shipping from the US takes 1 to 3 weeks.
-4. **Switch sampler**: needed to pick the silent Choc v2 variant (R-90). Order with the sticks.
+2. **holykeebs lead time**: order the two stick modules first, as risk-reduction parts. Their shipping from the US takes 1 to 3 weeks.
+3. **Switch sampler**: needed to pick the silent Choc v2 variant (R-90). Order with the sticks.
