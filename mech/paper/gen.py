@@ -45,11 +45,11 @@ stag='Rows: half a normal keyboard\u2019s stagger, so each row moves 4.5, 2.25 a
 common=['Knob: dashed circle above 8 and 9 (decided), about 21 mm wide like a 5-cent coin.',
  'Orange dots: pointing-stick spots. C and C\u2032 (U I J K and E R D F) are your preference; A, B and D are there to compare. The real board opens a 1 to 2 mm gap around the stick.']
 LT=['Bksp','Lower','Win/Mute','Raise']
-S=[sheet(1,'familiar stagger on both halves, W A S D arrows, two clicks',[stag,'Sheet 1: both halves stagger the familiar way, lower rows to the right, like a laptop. Arrows: hold Lower, then W A S D.','Right thumb: Space where it rests while typing; L click where it lands when you point (orange line), then R click.']+common,LT,['Enter','Space','L click','R click'],wasd=True),
-   sheet(2,'left half mirrored, dedicated arrows, one click',[stag,'Sheet 2: the left half is mirrored (lower rows move left, the way the left hand reaches). The right half is the same as sheet 1.','Arrows: four dedicated keys. Right thumb: Space, then one Click key where the thumb lands; right click is Lower + Click.']+common,LT,['Enter','Space','Click'],mirrored=True,arrows=True)]
+S=[sheet(1,'familiar stagger on both halves, W A S D arrows, two clicks',[stag,'Sheet 1: both halves stagger the familiar way, lower rows to the right, like a laptop. Arrows: hold Lower, then W A S D (decided).','Right thumb: Space where it rests while typing; L click where it lands when you point (orange line), then R click.']+common,LT,['Enter','Space','L click','R click'],wasd=True),
+   sheet(2,'left half mirrored, W A S D arrows, one click',[stag,'Sheet 2: the left half is mirrored (lower rows move left, the way the left hand reaches). The right half is the same as sheet 1.','Arrows: hold Lower, then W A S D (decided). Right thumb: Space, then one Click key where the thumb lands; right click is Lower + Click.']+common,LT,['Enter','Space','Click'],mirrored=True,wasd=True)]
 howto='''<div style="font:12pt/1.45 Arial,Helvetica,sans-serif;color:#1E1F1D;padding:14mm 16mm">
 <h1 style="font-size:20pt;margin:0 0 4mm">Lim paper layouts: how to try them</h1>
-<p>There are two sheets, each with both halves at full size. Both use half a normal keyboard's row stagger with straight columns. Sheet 1 staggers both halves the familiar laptop way. Sheet 2 mirrors the left half. They also compare W A S D arrows with dedicated arrows, and two click keys with one. Each sheet shows four stick spots per hand and the knob.</p>
+<p>There are two sheets, each with both halves at full size. Both use half a normal keyboard's row stagger with straight columns. Sheet 1 staggers both halves the familiar laptop way. Sheet 2 mirrors the left half. Arrows are on W A S D while you hold Lower. The sheets also compare two click keys with one. Each sheet shows four stick spots per hand and the knob.</p>
 <ol>
 <li>Print pages 2 and 3 at <b>100 % (Actual size)</b>, then measure the 50 mm bar. If it's off, the printer scaled the page.</li>
 <li>Cut each sheet along the dashed line. Tape the halves to the desk or onto card, at your usual spacing and angle. Your MagSafe tents work too.</li>
@@ -65,7 +65,6 @@ howto='''<div style="font:12pt/1.45 Arial,Helvetica,sans-serif;color:#1E1F1D;pad
 <li>Left half: familiar stagger (sheet 1) or mirrored (sheet 2)</li>
 <li>Stick spots: confirm C and C\u2032, or another</li>
 <li>Clicks: two click keys or one, and does the thumb land on them?</li>
-<li>Arrows: the W A S D layer or dedicated keys</li>
 <li>Knob reach, and any key that felt wrong (a photo of your pencil marks is fine)</li>
 </ul>
 <p style="color:#6b6b66;font-size:10pt">Key pitch is 18 × 17 mm (Kailh Choc spacing). Legends are only a guide, because every key is set in software. = [ ] \\ and ` sit on a layer, since there are six columns per half.</p></div>'''
