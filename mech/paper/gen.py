@@ -26,8 +26,14 @@ def half(side,st,ox,oy,thumbs,clickbar=False,arrows=False,wasd=False):
     ty=kc(0,3,st)[1]+(10 if clickbar else 0)
     tp=[(2,24,-24),(19,21,-12),(37,20,0),(55,20.5,5)]
     for i,lab in enumerate(thumbs):
-        dx,dy,rt=tp[i]; acc=lab in('L click','R click')
+        dx,dy,rt=tp[i]; acc=lab in('L click','R click','Click')
+        if lab in('L click','Click'): dy-=3
         out.append(key(ox+m*dx,oy+ty+dy,lab,rot=m*rt,acc=acc))
+    if side=='R' and 'Space' in thumbs:
+        i0=thumbs.index('Space'); x0,y0=tp[i0][0],tp[i0][1]
+        sx,sy=ox+x0,oy+ty+y0
+        out.append(f'<line x1="{sx:.2f}" y1="{sy:.2f}" x2="{sx+9:.2f}" y2="{sy-9:.2f}" stroke="{CLAY}" stroke-width="0.5"/><polygon points="{sx+9:.2f},{sy-9:.2f} {sx+6.2:.2f},{sy-8.4:.2f} {sx+8.4:.2f},{sy-6.2:.2f}" fill="{CLAY}"/><circle cx="{sx:.2f}" cy="{sy:.2f}" r="0.8" fill="{CLAY}"/>')
+        out.append(f'<text x="{sx-22:.2f}" y="{sy+24:.2f}" font-size="2.5" fill="{CLAY}">orange arrow: the thumb moves</text><text x="{sx-22:.2f}" y="{sy+27:.2f}" font-size="2.5" fill="{CLAY}">about 9 mm out and 9 mm up</text><text x="{sx-22:.2f}" y="{sy+30:.2f}" font-size="2.5" fill="{CLAY}">when pointing</text>')
     if clickbar:
         for dx,lab in((-6,'L'),(9,'M'),(24,'R')):
             out.append(key(ox+m*dx,oy+kc(0,3,st)[1]+13.5,lab,w=14,h=8,acc=True,small=True))
@@ -62,25 +68,25 @@ st_s='Stagger: moderate (columns move up 0, 2, 4.5, 7 mm from pinky to middle). 
 common=['Green dashed circle: the knob, above 8 and 9 (decided), about 21 mm wide like a 5-cent coin. Turned by the middle finger.',
  'Orange dots: pointing-stick spots to try. A low (ThinkPad-like), B centre, C upper (your lean), D inner high (Atlas). Left dots are the mirrors A\u2032 to D\u2032.',
  'The real board opens a 1 to 2 mm gap around the chosen stick spot. Legends are only a guide: every key is set in software.']
-S=[sheet(1,'mild stagger, arrows on W A S D, clicks on thumb keys',[st_m,'Arrows: hold Lower and use W A S D (small green arrows). Mouse clicks: option A, two extra thumb keys under the right thumb (green).']+common,'mild',['Space','Lower','Win'],['Enter','L click','R click','Raise'],wasd=True),
-   sheet(2,'moderate stagger, dedicated arrows, click bar',[st_s,'Arrows: four dedicated keys under the right half. Mouse clicks: option B, a three-button click bar below the stick (green). For option C (auto mode),','ignore the click bar: keys under the hand become clicks while the stick moves.']+common,'moderate',['Space','Lower','Win'],['Enter','Raise','Bksp'],clickbar=True,arrows=True)]
+S=[sheet(1,'mild stagger, W A S D arrows, left and right click',[st_m,'Arrows: hold Lower and use W A S D (small green arrows). Right thumb: Space where it rests while typing; L click where it lands when your index','finger moves to the stick (one key out, 3 mm higher), then R click. Space and Backspace can swap sides in software if you retrain.']+common,'mild',['Bksp','Lower','Win/Mute','Raise'],['Enter','Space','L click','R click'],wasd=True),
+   sheet(2,'moderate stagger, dedicated arrows, one click key',[st_s,'Arrows: four dedicated keys under the right half. Right thumb: Space, then one Click key where the thumb lands while pointing;','right click is Lower + Click. Auto mouse mode (software) can also turn thumb keys into clicks while the stick moves.']+common,'moderate',['Bksp','Lower','Win/Mute','Raise'],['Enter','Space','Click'],arrows=True)]
 howto='''<div style="font:12pt/1.45 Arial,Helvetica,sans-serif;color:#1E1F1D;padding:14mm 16mm">
 <h1 style="font-size:20pt;margin:0 0 4mm">Lim paper layouts: how to try them</h1>
-<p>Two sheets, each with both halves at full size. Together they cover two stagger amounts, the two arrow options, the three mouse-button options, and four pointing-stick spots per hand.</p>
+<p>Two sheets, each with both halves at full size. Together they cover two stagger amounts, the two arrow options, two or one thumb click keys, four pointing-stick spots per hand and the knob above 8 and 9.</p>
 <ol>
 <li>Print pages 2 and 3 at <b>100 % (Actual size)</b>. Measure the 50 mm bar. If it's off, the printer scaled the page.</li>
 <li>Cut each sheet along the dashed line. Tape the halves to the desk, or stick them to card, at your usual spacing and angle. Your MagSafe tent stands work too.</li>
 <li>Rest your fingers on the home row (A S D F and J K L ;). Without looking, "type" a short email, a number and a few shortcuts (Ctrl+C, Alt+F4 with F4 on a layer).</li>
 <li><b>Stick spots:</b> put a push pin, pencil eraser or blob of Blu Tack on one orange dot at a time. Nudge it with your index finger (right) and index or middle finger (left) from the home row. Note which spot needs the least hand movement.</li>
-<li><b>Clicks:</b> on sheet 1, press the green thumb keys while "pointing". On sheet 2, reach for the click bar. For auto mode, just tap the home keys.</li>
+<li><b>Clicks:</b> type with your thumb resting on Space, then move your index finger to the stick spot you like. Does your thumb land on the green click key? On sheet 1, try left and right click; on sheet 2, one click key, with right click as Lower + Click.</li>
 <li><b>Arrows:</b> on sheet 1, hold Lower with your left thumb and use W A S D. On sheet 2, reach for the dedicated arrows.</li>
-<li><b>Knob:</b> put a 5-cent coin on the green circle above 8 and 9 and spin it with your middle finger. Is the reach comfortable for volume or zoom?</li>\n<li><b>Thumb keys:</b> are they fanned enough? Mark any key with a pencil arrow showing where it should move.</li>
+<li><b>Knob:</b> put a 5-cent coin on the green circle above 8 and 9 and spin it with your middle finger. Is the reach comfortable for volume or zoom?</li>\n<li><b>Thumb keys:</b> mark any key with a pencil arrow showing where it should move. The paper can't show the sloped thumb keycaps; those come with the first printed caps.</li>
 </ol>
 <p><b>Answers we need</b> (one line each is fine):</p>
 <ul>
 <li>Stagger: mild, moderate, or in between?</li>
 <li>Right stick spot (A, B, C or D) and left stick spot (A\u2032, B\u2032, C\u2032 or D\u2032)</li>
-<li>Mouse clicks: thumb keys, click bar or auto mode</li>
+<li>Mouse clicks: two click keys or one, and does the thumb land on them?</li>
 <li>Arrows: W A S D layer or dedicated keys</li>\n<li>Knob: comfortable where it is, or should it move a few millimetres?</li>
 <li>Any key that felt wrong, with a photo of your pencil marks</li>
 </ul>

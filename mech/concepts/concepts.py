@@ -29,7 +29,9 @@ def half(side,c):
     else:
         tp=[(2,24,-24),(19,21,-12),(37,20,0),(55,20.5,5)]
     for i,lab in enumerate(th):
-        dx,dy,rt=tp[i]; keys.append((m*dx,ty+dy,KW,KH,m*rt,lab,'click' in lab))
+        dx,dy,rt=tp[i]
+        if lab in('L click','Click'): dy-=3
+        keys.append((m*dx,ty+dy,KW,KH,m*rt,lab,'lick' in lab))
     if cb:
         for dx,lab in((-6,'L'),(9,'M'),(24,'R')): keys.append((dx,b0+13.5,14,8,0,lab,True))
     if c.get('arrows') and side=='R':
@@ -70,7 +72,7 @@ def draw(c,scale=1.0):
                 _,x,y,w,h=e
                 s+=f'<rect x="{x+ox-w/2-2:.1f}" y="{y+oy-h/2-2:.1f}" width="{w+4}" height="{h+4}" rx="2" fill="{INK}"/>'
                 s+=f'<rect x="{x+ox-w/2:.1f}" y="{y+oy-h/2:.1f}" width="{w}" height="{h}" fill="{FROST}"/>'
-                s+=f'<text x="{x+ox:.1f}" y="{y+oy-3:.1f}" font-size="6.5" text-anchor="middle" fill="{INK}">10:42</text><text x="{x+ox:.1f}" y="{y+oy+6:.1f}" font-size="3.6" text-anchor="middle" fill="{INK}">Standup in 18 min</text>'
+                s+=f'<text x="{x+ox:.1f}" y="{y+oy-3:.1f}" font-size="{min(6.5,w/4):.1f}" text-anchor="middle" fill="{INK}">10:42</text><text x="{x+ox:.1f}" y="{y+oy+6:.1f}" font-size="{min(3.6,w/8.5):.1f}" text-anchor="middle" fill="{INK}">{'Standup 18 min' if w<30 else 'Standup in 18 min'}</text>'
             else:
                 _,x,y=e
                 s+=f'<circle cx="{x+ox:.1f}" cy="{y+oy:.1f}" r="10.5" fill="{INK}"/><circle cx="{x+ox:.1f}" cy="{y+oy:.1f}" r="9.4" fill="none" stroke="{OAK}" stroke-width="0.5"/>'
@@ -81,16 +83,17 @@ def draw(c,scale=1.0):
         s+=f'<circle cx="{stick[0]+ox:.1f}" cy="{stick[1]+oy:.1f}" r="3" fill="{CLAY}"/>'
     return s+'</svg>'
 SCREEN_TOP={'side':'L','x':27,'y':-46,'w':58.8,'h':35.3}
+LT=['Bksp','Lower','Win/Mute','Raise']
 C=[
- dict(name='A. Quiet slab',tag='Recommended',stagger='mild',stick='C',thumbs={'L':['Space','Lower','Win'],'R':['Enter','L click','R click','Raise']},
-      screen=SCREEN_TOP,knob={'side':'R','x':45,'y':-23.7},mute='Win',
-      text=['Mild stagger. Arrows on W A S D while you hold Lower.','Clicks on two right thumb keys, always ready.','Screen above the left index keys. Knob above 8 and 9 (decided).','Sticks at your lean spots, C and C\u2032.'],cost='about CAD 415'),
- dict(name='B. ThinkPad echo',tag='Most familiar clicks',stagger='moderate',stick='A',clickbar=True,arrows=True,thumbs={'L':['Space','Lower','Win'],'R':['Enter','Raise','Bksp']},
-      screen=SCREEN_TOP,knob={'side':'R','x':45,'y':-27.2},mute='Win',
-      text=['Moderate stagger. Dedicated arrow keys (inverted T).','Three-button click bar under the stick.','Screen above the left index keys. Knob above 8 and 9 (decided).','Sticks low, at A and A\u2032.'],cost='about CAD 425 (+7 keys)'),
- dict(name='C. Atlas line',tag='Most adjustable thumbs',stagger='mild',stick='D',hinge=True,thumbs={'L':['Space','Lower','Win','Mute'],'R':['Enter','Raise','Bksp','Del']},
+ dict(name='A. Quiet slab',tag='Recommended',stagger='mild',stick='C',thumbs={'L':LT,'R':['Enter','Space','L click','R click']},
+      screen={'side':'L','x':-26,'y':10,'w':23.0,'h':23.0},knob={'side':'R','x':45,'y':-23.7},
+      text=['Mild stagger. Arrows on W A S D while you hold Lower.','Right thumb: Space while typing, L click where it lands when you point, then R click.','Small 1.28 in front-lit screen upright on the left half\u2019s inner edge. Knob above 8 and 9 (decided).','Sticks at your preferred spots, U I J K and E R D F.'],cost='about CAD 380 (about 345 with our own edge light)'),
+ dict(name='B. Big screen, real arrows',tag='Most on screen',stagger='moderate',stick='C',arrows=True,thumbs={'L':LT,'R':['Enter','Space','Click']},
+      screen=SCREEN_TOP,knob={'side':'R','x':45,'y':-27.2},
+      text=['Moderate stagger. Dedicated arrow keys (inverted T).','One click key where the thumb lands; right click is Lower + Click.','2.7 in front-lit screen above the left index keys. Knob above 8 and 9 (decided).','Same stick spots as A.'],cost='about CAD 420'),
+ dict(name='C. Tilted thumbs',tag='Fallback for the thumb angle',stagger='mild',stick='C',hinge=True,thumbs={'L':LT,'R':['Enter','Space','L click','R click']},
       screen={'side':'L','x':-33,'y':12,'w':35.3,'h':58.8},knob={'side':'R','x':45,'y':-23.7},
-      text=['Mild stagger. Arrows on W A S D, clicks in auto mode.','Thumb row on a tilting hinge, mouse clicks tilt with it.','Screen upright along the left half\u2019s inner edge. Knob above 8 and 9 (decided).','Sticks high, at D and D\u2032 like the Atlas.'],cost='about CAD 455-475 (hinge +40-60)'),
+      text=['Mild stagger. Arrows on W A S D.','Thumb row tented up toward the thumb like the Moonlander, if sloped caps aren\u2019t enough. Clicks tilt with it.','2.7 in screen upright on the inner edge (the spot you liked). Knob above 8 and 9 (decided).','Same stick spots as A.'],cost='about CAD 460-480 (tilt +40-60)'),
 ]
 cards=''
 for c in C:
@@ -98,8 +101,8 @@ for c in C:
     cards+=f'<section class="opt{rec}"><h2>{html.escape(c["name"])}</h2><p class="tag">{html.escape(c["tag"])}</p>{draw(c)}<ul>'+''.join(f'<li>{html.escape(t)}</li>' for t in c['text'])+f'</ul><p class="cost">Rev A: {html.escape(c["cost"])}</p></section>'
 page=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lim: concepts</title>
 <style>:root{{--bg:#F3F0E8;--ink:#1E1F1D;--mute:#62665f;--line:#d9d6cc;--acc:#2F5D4A}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}}main{{max-width:1180px;margin:0 auto;padding:24px 16px 40px}}h1{{font-size:28px;margin:0 0 4px}}.lead{{color:var(--mute);margin:0 0 18px;max-width:75ch}}.opt{{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;margin:0 0 16px}}.opt.rec{{border:2px solid var(--acc)}}.opt h2{{font-size:20px;margin:0}}.tag{{color:var(--acc);font-weight:bold;font-size:14px;margin:0 0 6px}}svg{{width:100%;height:auto;display:block;margin:6px 0 10px}}ul{{margin:0;padding-left:18px}}.cost{{margin:8px 0 0;font-weight:bold}}.foot{{color:var(--mute);font-size:14px;max-width:85ch}}</style></head><body><main>
-<h1>Lim: three concepts</h1><p class="lead">Top views at the same scale, drawn from the paper-layout geometry. Orange dot: pointing stick. Green: mouse clicks and the mute key. Dark circle: the pressable knob, low and wide, above 8 and 9 (decided 2026-12-22). Every key, the knob and the screen are set in software, so legends are only examples. Rev A costs include both sticks and the front-lit screen.</p>
+<h1>Lim: three concepts</h1><p class="lead">Top views at the same scale, drawn from the paper-layout geometry. Orange dot: pointing stick. Green: mouse clicks and the mute key. Thumb keycaps are sloped toward the thumb in all three (not visible from above). Dark circle: the pressable knob, low and wide, above 8 and 9 (decided 2026-12-22). Every key, the knob and the screen are set in software, so legends are only examples. Rev A costs include both sticks and the front-lit screen.</p>
 {cards}
-<p class="foot">Shared by all three: 2.7 in front-lit Sharp memory LCD, two pointing sticks, a plain pressable knob, a mute key with its light, silent Choc switches, printed case with a flat MagSafe-compatible base. Mix and match is fine: any stagger, stick spot, arrow or click option can go with any screen place. The paper test in January settles stagger, stick spots, clicks and arrows. This review settles the screen place and the thumb style. Design checks: concept C's hinge adds metal parts and screws (repairable, but more to source). A and B use only standard parts. IP: "TrackPoint" is a Lenovo trademark, so we say "pointing stick". The Atlas is open hardware, and C borrows only the idea of a high stick.</p>
+<p class="foot">Shared by all three: a front-lit Sharp memory LCD (1.28 or 2.7 in), sloped thumb keycaps, two pointing sticks, a plain pressable knob, a mute key with its light, silent Choc switches, printed case with a flat MagSafe-compatible base. Mix and match is fine: any stagger, stick spot, arrow or click option can go with any screen place. The paper test in January settles stagger, stick spots, clicks and arrows. This review settles the screen size and place. Design checks: concept C's tilted thumb row adds parts and screws (repairable, but more to source). A and B use only standard parts. IP: "TrackPoint" is a Lenovo trademark, so we say "pointing stick". The Atlas is open hardware, and C borrows only the idea of a high stick.</p>
 </main></body></html>'''
 open(os.path.join(os.path.dirname(__file__) or '.','concepts.html'),'w').write(page)
