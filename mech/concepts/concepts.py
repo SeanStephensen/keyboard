@@ -86,8 +86,8 @@ SCREEN_TOP={'side':'L','x':27,'y':-46,'w':58.8,'h':35.3}
 LT=['Bksp','Lower','Win/Mute','Raise']
 C=[
  dict(name='A. Quiet slab',tag='Recommended',stagger='mild',stick='C',thumbs={'L':LT,'R':['Enter','Space','L click','R click']},
-      screen={'side':'L','x':-26,'y':10,'w':23.0,'h':23.0},knob={'side':'R','x':45,'y':-23.7},
-      text=['Mild stagger. Arrows on W A S D while you hold Lower.','Right thumb: Space while typing, L click where it lands when you point, then R click.','Small 1.28 in front-lit screen upright on the left half\u2019s inner edge. Knob above 8 and 9 (decided).','Sticks at your preferred spots, U I J K and E R D F.'],cost='about CAD 380 (about 345 with our own edge light)'),
+      screen={'side':'L','x':-33,'y':12,'w':35.3,'h':58.8},knob={'side':'R','x':45,'y':-23.7},
+      text=['Mild stagger. Arrows on W A S D while you hold Lower.','Right thumb: Space while typing, L click where it lands when you point, then R click.','2.7 in front-lit screen upright on the left half\u2019s inner edge (off the shelf). Fallback: 1.28 in square screen in the same spot. Knob above 8 and 9 (decided).','Sticks at your preferred spots, U I J K and E R D F.'],cost='about CAD 415 (about 380 with the 1.28 in fallback)'),
  dict(name='B. Big screen, real arrows',tag='Most on screen',stagger='moderate',stick='C',arrows=True,thumbs={'L':LT,'R':['Enter','Space','Click']},
       screen=SCREEN_TOP,knob={'side':'R','x':45,'y':-27.2},
       text=['Moderate stagger. Dedicated arrow keys (inverted T).','One click key where the thumb lands; right click is Lower + Click.','2.7 in front-lit screen above the left index keys. Knob above 8 and 9 (decided).','Same stick spots as A.'],cost='about CAD 420'),
