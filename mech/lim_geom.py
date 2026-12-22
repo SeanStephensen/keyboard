@@ -7,7 +7,7 @@ R=[['6','Y','H','N'],['7','U','J','M'],['8','I','K',','],['9','O','L','.'],['0',
 L=[['5','T','G','B'],['4','R','F','V'],['3','E','D','C'],['2','W','S','X'],['1','Q','A','Z'],['Esc','Tab','Ctrl','Shift']]
 WASD={'W':'↑','A':'←','S':'↓','D':'→'}
 SP={'A':((0,2),(1,2),(0,3),(1,3)),'B':((1,2),(2,2),(1,3),(2,3)),'C':((1,1),(2,1),(1,2),(2,2)),'D':((0,1),(1,1),(0,2),(1,2))}
-TP=[(2,24,-24),(19,21,-12),(37,20,0),(55,20.5,5)]   # thumb keys: outward offset, drop below bottom row, rotation
+TP=[(-2.3, 26.6, -19.1), (17.1, 21.7, -9.6), (37.0, 20.0, 0.0), (56.9, 21.7, 9.6)]   # thumb keys on a 120 mm arc, 20 mm apart (no overlaps; checked with shapely, 0.5 mm min gap): outward offset, drop below bottom row, rotation
 def layout(side,thumbs,mirrored=False,arrows=False,wasd=False,hinge=False):
     """Returns dict: keys [(x,y,w,h,rot,label,accent,sub)], spots {name:(x,y)}, knob (x,y) or None, shift (dx,dy)."""
     m=1 if side=='R' else -1
@@ -21,7 +21,7 @@ def layout(side,thumbs,mirrored=False,arrows=False,wasd=False,hinge=False):
             x,y=kc(c,r); lab=leg[c][r]
             sub=WASD.get(lab,'') if (wasd and side=='L') else ''
             keys.append((x,y,KW,KH,0,lab,False,sub))
-    tp=[(4,27,-18),(22,26,-18),(40,26,-18),(58,26.5,-18)] if hinge else TP
+    tp=[(-3, 26.0, -18), (17, 26.0, -18), (37, 26.0, -18), (57, 26.0, -18)] if hinge else TP
     for i,lab in enumerate(thumbs):
         dx,dy,rt=tp[i]
         if lab in('L click','Click'): dy-=3
