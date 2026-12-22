@@ -17,7 +17,7 @@ This plan doesn't depend on the key layout. The paper test only moves footprints
 | Link to the other half | USB-C socket, full-duplex serial | same | R-61 |
 
 ## Pin budget (Pico: 26 usable GPIO)
-- Left half: matrix 11, stick 2, screen 3 (SCK, MOSI, CS; DISP tied high; EXTCOMIN toggled in software), front light 1, mute LED 1, link 2. **20 of 26**, with 6 spare.
+- Left half: matrix 11, stick 2, screen 3 (SCK, MOSI, CS; DISP tied high; EXTCOMIN toggled in software), edge light 1 (unfitted), mute LED 1, link 2. **20 of 26**, with 6 spare.
 - Right half: matrix 11, stick 2, encoder 2, haptic I²C 2, link 2. **19 of 26**, with 7 spare.
 - Why a Pico and not a Pro Micro-size board: those have only about 18 to 20 GPIO, so the left half would have no spare pins. The Pico costs about the same (about CAD 7), is stocked in Canada (PiShop.ca, DigiKey.ca), is supported by QMK, and fits under the keys.
 
