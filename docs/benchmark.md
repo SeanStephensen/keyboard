@@ -80,7 +80,7 @@ The owner pushed back on Tier B: Rev A should land closer to **CAD 250**, tools 
 | Small memory-LCD screen | 20 | 50 | nice!view-class 1.1 in is cheap; 2.7 in Sharp is about CAD 52 |
 | Case print | 10 | 50 | Friend's printer (filament) vs a print service |
 | Link cable, USB-C cable, adhesive MagSafe rings | 10 | 25 | |
-| Extras: knob-joystick, haptic driver and motor, LEDs | 0 | 35 | Can wait for Rev B if money is tight |
+| Extras: plain EC11-class knob, haptic driver and motor, LEDs | 0 | 25 | Can wait for Rev B if money is tight |
 | GST/PST and brokerage on ~3 orders | 25 | 50 | |
 | **Total** | **~260** | **~510** | |
 
@@ -89,3 +89,5 @@ Realistic plan: **about CAD 300 for Rev A**. The pointing stick, switches and PC
 **Custom stagger vs ortholinear (R-02, owner's question).** The stagger costs about nothing extra. The PCB is custom either way, because no off-the-shelf split board puts a pointing stick in the middle of the right hand with our controls and screen. Stagger only changes where the switch footprints sit on that same board. Going ortholinear would only save money if we bought an existing open-source ortho board, about CAD 30–50, and then we would lose the stick placement. Stagger also keeps the learning curve low (R-03).
 
 **Update 2026-12-22: second pointing stick (R-42).** A second holykeebs kit (Sprintek SK8707 stick on an adapter, USD 35) in the same order, soldered by us, adds about CAD 45–55, taking the realistic Rev A estimate to **about CAD 350**. The Atlas way (a bare stick read by an ADS1220 chip on our own PCB) isn't cheaper for Rev A right now: the ADS1220 is out of stock at DigiKey.ca until about April 2027 (about CAD 15 each when in stock; LCSC to check), and we haven't found a seller for the bare stick yet. Worth looking at again for Rev B. To get back toward CAD 250: blank marketplace switches and caps, friend-printed case, no extras in Rev A, and one consolidated order.
+
+**Update 2026-12-22 (controls simplified).** The knob-joystick (Alps RKJXT1F42001, about CAD 15) is replaced by a plain low-profile EC11-class encoder with push (about CAD 3). That saves about CAD 12. Rev A is now about **CAD 415** with the front-lit screen and two sticks (about 470 if the Azumo part turns out to be film only).

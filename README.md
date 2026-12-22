@@ -1,6 +1,6 @@
-# Lim (K1)
+# Lim
 
-Lim is a split, semi-staggered, low-profile keyboard with a trackpoint, a small screen and a knob. Personal project, built in the open.
+Lim is a split, semi-staggered, low-profile keyboard with a pointing stick on each half, a small screen and a knob. Personal project, built in the open.
 
 ![Project timeline](docs/timeline.svg)
 
