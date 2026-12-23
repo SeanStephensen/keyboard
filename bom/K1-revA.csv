@@ -12,7 +12,7 @@ ELEC010,HAP1,DRV2605L haptic driver + LRA (fit only if budget allows),0,DigiKey.
 ELEC011,J1-J4,USB-C receptacle (host + link on each half),4,LCSC,,0.50,2,14,active,,,est.; R-61
 ELEC012,PCB1-PCB2,Main PCB per half (5 pcs each min),1,JLCPCB,,60.00,60,12,active,PCBWay,FR4,est.; ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb)
 MECH001,CASE-L/R,Printed case halves and plates,1,friend's printer or local service,,30.00,20,7,,,PLA (recycled if possible),R-30 R-67
-MECH002,CAP1-CAP56,Low-profile keycaps (Choc v2 stem / MX-compatible),1,AliExpress or keeb.io,,35.00,30,21,active,,PBT,est.; sloped thumb caps printed separately (R-41)
+MECH002,CAP1-CAP56,Low-profile keycaps (Choc v2 stem / MX-compatible),1,AliExpress or keeb.io,,35.00,30,21,active,,PBT,est.; sloped thumb caps and about 8 stick-dip caps printed separately (R-41); risk: match colour and texture of printed caps to bought ones
 MECH003,KNOB1,Low wide knob cap (no dimple),1,printed or turned,,5.00,5,7,,,,R-91
 HW001,,M2 screws + heat-set inserts kit,1,Amazon.ca,,12.00,12,3,active,,,R-62
 HW002,,MagSafe adhesive rings,2,owner's spares,,0,0,,active,,,R-08; owner owns them (2026-12-23)
