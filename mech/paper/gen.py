@@ -77,7 +77,7 @@ howto='''<div style="font:12pt/1.45 Arial,Helvetica,sans-serif;color:#1E1F1D;pad
 <li>Clicks: two click keys or one, and does the thumb land on them?</li>
 <li>Knob reach, and any key that felt wrong (a photo of your pencil marks is fine)</li>
 </ul>
-<p style="color:#6b6b66;font-size:10pt">'''+PITCH_TXT+''' Legends are only a guide, because every key is set in software. = [ ] \\ and ` sit on a layer, since there are six columns per half.</p></div>'''
+<p style="color:#6b6b66;font-size:10pt">'''+PITCH_TXT+''' Legends are only a guide, because every key is set in software. = [ ] \\ and ` sit on a layer (decided). / keeps its own key next to right Shift. No arrow keys: arrows are on W A S D (decided).</p></div>'''
 doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lim paper layouts</title><style>@page{size:279.4mm 215.9mm;margin:0}body{margin:0}.pg{width:279.4mm;height:215.9mm;page-break-after:always;overflow:hidden}svg{display:block}</style></head><body>'
 doc+='<div class="pg">'+howto+'</div>'+''.join(f'<div class="pg">{p}</div>' for sh in S for p in sh)+'</body></html>'
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'layouts-{PITCH}.html'),'w').write(doc)
