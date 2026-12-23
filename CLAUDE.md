@@ -14,7 +14,7 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 - Last gate passed: SRR (approved 2026-12-21, docs/reviews/SRR.md)
 - Next step (2026-12-21): concept review with 2–4 alternate concepts and option pricing against the CAD ~250 target. It must show: screen trade study (memory LCD, e-ink, colour LCD), arrows two ways, scrolling and control options (knob-joystick, touch case, thumbwheel, touch strip, magnets, lights), then printable paper layouts in early January for stagger and mouse buttons.
 - Schedule risks (aggressive plan): paper layout test must land in early January; Chinese New Year 2027 (holiday 5–13 Feb) stalls Chinese PCB fabs from about late January, so the PCB order should go in by about 20 January or TRR slips to March; order a trackpoint module and switch sampler early as risk-reduction parts
-- Budget: Rev A target close to CAD 250, tools not counted (owner, 2026-12-21; replaces Tier B CAD 600–900). Lean estimate about CAD 300 (benchmark.md section 5). Wood case revisited after Rev A.
+- Budget: Rev A under CAD 400 landed, hard limit, both pointing sticks kept, tools not counted (owner, 2026-12-22; replaces the CAD 250 target). Running total and savings in `bom/K1-revA.csv` and `bom/README.md`. Wood case revisited after Rev A.
 
 ## Key decisions (details in docs/decisions.md)
 Search `docs/decisions.md` before asking the owner anything, and log every answer there the same day (studio RULES.md section 13).
