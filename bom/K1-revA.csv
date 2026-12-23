@@ -1,0 +1,21 @@
+pn,ref,part,qty,supplier,sku,unit_cad,landed_cad,lead_days,lifecycle,second_source,material,notes
+ELEC001,SW1-SW56,Kailh Choc v2 silent switch,60,keeb.io,,1.00,60,10,active,AliExpress Kailh store,,est.; 56 keys plus 4 spares; pick type after a sampler
+ELEC002,SK1-SK56,Kailh Choc hot-swap socket,60,keeb.io,,0.30,15,10,active,LCSC,,est.; R-60
+ELEC003,U1-U2,Raspberry Pi Pico (RP2040) controller,2,PiShop.ca,,7.00,18,5,active,DigiKey.ca,,est.; 26 GPIO each (see elec/ARCHITECTURE.md); Canadian stock
+ELEC004,PS1-PS2,holykeebs pointing-stick module (Sprintek SK8707 on adapter),2,holykeebs,,48.00,115,21,active,DIY SK8707 + ADS1220 (ADS1220 out of stock until Apr 2027),,USD 35 each; checked 2026-12-22; PS/2 on two GPIO; 5 V
+ELEC005,DS1,"Sharp LS027B7DH01A 2.7 in memory LCD (400x240), unlit",1,DigiKey.ca,LS027B7DH01A,47.00,47,5,active,Mouser,,"CAD 47.00, 4104 in stock, active (checked 2026-12-22); owner chose unlit to save cost"
+ELEC006,DS1-alt,0.5 mm FPC connector for the screen + 2 side-emitting LEDs and resistors for a later edge light (LEDs unfitted),1,LCSC,,2.00,2,5,active,DigiKey.ca,,"est.; LED footprints on the PCB, fitted later if wanted"
+ELEC007,ENC1,Low-profile EC11-class rotary encoder with push,1,DigiKey.ca,,3.00,3,5,active,LCSC,,est.; R-65
+ELEC008,D1-D56,1N4148W diode (SOD-123),60,LCSC,C81598,0.02,2,14,active,DigiKey.ca,,est.; one per key
+ELEC009,LED1,SK6812MINI-E LED (mute light),2,LCSC,,0.30,1,14,active,,,est.; R-17
+ELEC010,HAP1,DRV2605L haptic driver + LRA (fit only if budget allows),0,DigiKey.ca,,15.00,0,5,active,Adafruit breakout,,R-40; footprint on PCB; qty 0 in lean build
+ELEC011,J1-J4,USB-C receptacle (host + link on each half),4,LCSC,,0.50,2,14,active,,,est.; R-61
+ELEC012,PCB1-PCB2,Main PCB per half (5 pcs each min),1,JLCPCB,,60.00,60,12,active,PCBWay,FR4,est.; ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb)
+MECH001,CASE-L/R,Printed case halves and plates,1,friend's printer or local service,,30.00,20,7,,,PLA (recycled if possible),R-30 R-67
+MECH002,CAP1-CAP56,Low-profile keycaps (Choc v2 stem / MX-compatible),1,AliExpress or keeb.io,,35.00,30,21,active,,PBT,est.; sloped thumb caps printed separately (R-41)
+MECH003,KNOB1,Low wide knob cap (no dimple),1,printed or turned,,5.00,5,7,,,,R-91
+HW001,,M2 screws + heat-set inserts kit,1,Amazon.ca,,12.00,12,3,active,,,R-62
+HW002,,MagSafe adhesive rings,2,Amazon.ca,,8.00,8,3,active,,,R-08
+CBL001,,USB-C to USB-C cable (link) + USB-C to host cable,2,Amazon.ca,,8.00,15,3,active,,,R-61
+,,Taxes and brokerage (about 3 orders),1,,,,40,,,,,est.
+,,TOTAL vs limit CAD 400 (owner 2026-12-22),,,,,455,,,,,+55 vs 400; savings list in bom/README.md
