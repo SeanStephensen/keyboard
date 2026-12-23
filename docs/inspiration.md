@@ -8,6 +8,12 @@ How it should feel to use, look at and live with.
 - **Is:** quiet, efficient, simple (owner, 2026-12-20)
 - **Is not:** gamer, toy, busy, complicated (owner, 2026-12-20)
 
+## Identity (standing goal)
+Lim still needs one feature that makes it its own product, the way the alarm clock's single round corner tells the hand where to push. It should stand out in form and function and make the board more intuitive. Don't force it: weigh it in every design choice and watch for the opportunity (owner, 2026-12-23). It doesn't hold up the paper test or the January dates.
+
+Candidates:
+- **Stick dips** (for concept review): the four caps around each pointing stick need a notch for the stick anyway. Shape that notch as a gentle dip towards the stick, so fingers find it without looking and the dip doubles as the home-row cue. The two mirrored dips become Lim's mark. Test with the first printed caps.
+
 ## Moments
 Short scenes of the product in daily life. Accepted as a start (owner, 2026-12-20).
 1. Morning at the work laptop: one cable in, it just works. The screen already shows the first meeting at 9:30.
