@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Lim layouts for iPad</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;color:#1E1F1D;font:15px/1.35 Arial,Helvetica,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden;touch-action:none}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;gap:14px;align-items:center;padding:6px 10px;border-bottom:1px solid #ddd;background:#F3F0E8;z-index:2;flex-wrap:wrap}
+#bar .grp{display:flex;border:1px solid #2F5D4A;border-radius:6px;overflow:hidden}
+#bar button{font:inherit;border:0;background:none;padding:6px 12px;color:#2F5D4A}
+#bar button.on{background:#2F5D4A;color:#fff}
+#lbl{color:#6b6b66;font-size:13px;margin-left:auto}
+#stage{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+#stage svg{display:block}
+#cal{position:fixed;inset:0;background:#fff;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+#card{border:2px dashed #2F5D4A;border-radius:3.7%/5.9%}
+#cal .row{display:flex;gap:10px}
+#cal button{font:inherit;font-size:20px;padding:10px 22px;border:1px solid #2F5D4A;border-radius:8px;background:#fff;color:#2F5D4A}
+#cal button.go{background:#2F5D4A;color:#fff}
+#note{font-size:13px;color:#6b6b66;max-width:560px}
+</style></head><body>
+<div id="bar">
+  <div class="grp" id="gp"><button data-v="19">19 mm</button><button data-v="18x17">18 × 17 mm</button></div>
+  <div class="grp" id="gs"><button data-v="1">Sheet 1</button><button data-v="2">Sheet 2</button></div>
+  <div class="grp" id="gh"><button data-v="L">Left</button><button data-v="R">Right</button></div>
+  <div class="grp"><button id="recal">Size check</button></div>
+  <span id="lbl"></span>
+</div>
+<div id="stage"></div>
+<div id="cal">
+  <div style="font-size:20px">Lay a bank card on the outline, then adjust until the outline matches the card.</div>
+  <div id="card"></div>
+  <div class="row"><button data-d="-0.05">−−</button><button data-d="-0.01">−</button><button data-d="0.01">+</button><button data-d="0.05">++</button></div>
+  <button class="go" id="done">Done</button>
+  <div id="note">Do this once for each iPad. After that every layout shows at true size, and tapping or resting your fingers on the layout does nothing. The orange line on the right half runs from Space to where your thumb lands when your index finger moves from J to stick spot C. Sheet 1 staggers both halves the familiar way; sheet 2 mirrors the left half. Arrows are W A S D while Lower is held; = [ ] \ and ` sit on a layer. An iPad mini is too small for a whole half.</div>
+</div>
+<script>
+const V=/*VIEWS*/[];
+const CARD=[85.6,53.98];
+let st={p:'19',s:'1',h:'R'};
+// CSS px per mm. Guess from the screen: 264 ppi iPads give about 5.2; the size check sets it exactly.
+let k=5.197; try{const v=parseFloat(localStorage.getItem('lim_k'));if(v>2&&v<12)k=v;}catch(e){}
+const $=id=>document.getElementById(id);
+function show(){
+  const v=V.find(x=>x.p===st.p&&String(x.s)===st.s&&x.side===st.h);
+  for(const [g,key] of [['gp','p'],['gs','s'],['gh','h']]) for(const b of $(g).children) b.classList.toggle('on',b.dataset.v===st[key]);
+  const bar=$('bar').getBoundingClientRect().height;
+  $('stage').style.top=bar+'px';
+  $('stage').innerHTML=v.svg;
+  const s=$('stage').firstChild; s.setAttribute('width',(v.w*k).toFixed(1)); s.setAttribute('height',(v.h*k).toFixed(1));
+  const fits=v.w*k<=innerWidth&&v.h*k<=innerHeight-bar;
+  $('lbl').textContent=v.label+(fits?'':' · too big for this screen, turn the iPad');
+}
+function card(){ $('card').style.width=(CARD[0]*k)+'px'; $('card').style.height=(CARD[1]*k)+'px'; }
+for(const [g,key] of [['gp','p'],['gs','s'],['gh','h']]) $(g).addEventListener('click',e=>{if(e.target.dataset.v){st[key]=e.target.dataset.v;show();}});
+$('recal').onclick=()=>{ $('cal').style.display='flex'; card(); };
+for(const b of document.querySelectorAll('#cal [data-d]')) b.onclick=()=>{k*=1+parseFloat(b.dataset.d);card();};
+$('done').onclick=()=>{ try{localStorage.setItem('lim_k',k);}catch(e){} $('cal').style.display='none'; show(); };
+addEventListener('resize',show);
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+let seen=false; try{seen=!!localStorage.getItem('lim_k');}catch(e){}
+show(); if(!seen){ $('cal').style.display='flex'; card(); }
+</script></body></html>
