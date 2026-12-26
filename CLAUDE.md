@@ -14,7 +14,7 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 - Last gate passed: SRR (approved 2026-12-21, docs/reviews/SRR.md)
 - Next step (2026-12-21): concept review with 2–4 alternate concepts and option pricing against the CAD ~250 target. It must show: screen trade study (memory LCD, e-ink, colour LCD), arrows two ways, scrolling and control options (knob-joystick, touch case, thumbwheel, touch strip, magnets, lights), then printable paper layouts in early January for stagger and mouse buttons.
 - Schedule risks (aggressive plan): paper layout test must land in early January; Chinese New Year 2027 (holiday 5–13 Feb) stalls Chinese PCB fabs from about late January, so the PCB order should go in by about 20 January or TRR slips to March; order a trackpoint module and switch sampler early as risk-reduction parts
-- Budget: Rev A target close to CAD 250, tools not counted (owner, 2026-12-21; replaces Tier B CAD 600–900). Lean estimate about CAD 300 (benchmark.md section 5). Wood case revisited after Rev A.
+- Budget: Rev A about CAD 450 landed, screen and both pointing sticks kept, tools not counted (owner, 2026-12-26; replaces CAD 400). Estimate CAD 405–475; running total and staged order in `bom/`. No factory assembly: easy through-hole parts for a first-time solderer. Wood case revisited after Rev A.
 
 ## Key decisions (details in docs/decisions.md)
 Search `docs/decisions.md` before asking the owner anything, and log every answer there the same day (studio RULES.md section 13).
@@ -22,6 +22,13 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: Wired first; wireless only if it's easy.
 - 2026-12-18: No .exe config tools: config as code or web UI.
 - 2026-12-18: Repo is public from the first commit.
+
+## Lessons to apply (from other products)
+- **Nothing is designed around a part until it's confirmed we can buy it** (from Vak, 2026-12-26; studio PROCESS.md "Component review"). Before the case and PCB are drawn, review with the owner: the key switch first, then the keycaps, the pointing-stick module and the knob encoder. Flag anything from China, with a shipping charge, or oddball, each with an easier alternative. The screen (LS027B7DH01A) was already checked and chosen on 2026-12-22.
+- **The January order list is a draft until every line is exact and checked** (from Vak, 2026-12-26). Most lines of the draft Rev A list are still estimates or have no part number.
+- **DigiKey.ca or Amazon.ca before AliExpress** (from Vak, 2026-12-26). The keycaps line still names AliExpress first.
+- **Before the January PDR, check every key part again on the supplier's page** (from Vak, 2026-12-26): stock, lifecycle, and price with shipping, since the CAD 400 limit is landed cost.
+- **Real part sizes in the CAD before the owner approves the case shape** (from Vak, 2026-12-26): switches, caps, stick module, screen, knob, and the sloped thumb caps.
 
 ## Lessons: candidates for studio
 - Screen data (calendar, notifications) needs host-side software; the alarm clock needs the same. Build one shared approach (web page / ICS links), not two.
