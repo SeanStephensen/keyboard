@@ -76,3 +76,20 @@ The itemised CAD 432 above was low: it left out most shipping and the handling f
 | D. Fit the left stick later | 65–75 | Left-hand scrolling at first (owner chose both sticks) |
 | E. Switches from Amazon.ca or beekeeb, whichever is cheapest landed | 0–15 | Unverified seller or China |
 A + B + E gets to about 400–440. A + B + C gets to about 370–410; A + B + C + E is under 400.
+
+## Assembly route for a first-time solderer (2026-12-26)
+The owner has never soldered. Two ways to handle the fine-pitch parts:
+
+| | 1. JLCPCB Economic assembly | 2. Design them out (recommended for Rev A) |
+|---|---|---|
+| Diodes | SOD-123, fitted by JLC | Through-hole 1N4148 (onsemi, DigiKey 1N4148FS-ND, CAD 0.055 at 100, 345,213 in stock) |
+| USB-C link | Bare receptacle, fitted by JLC | Adafruit 4090 USB-C breakout, through-hole (DigiKey 1528-2873-ND, about CAD 4.30, 4,433 in stock, UK page), one per half; has the CC resistors |
+| Host port | Bare receptacle | The Pico's own micro-USB port (needs a USB-C to micro-USB cable), or a Pico-pinout board with USB-C, to confirm |
+| Mute light | SK6812 reverse-mount, fitted by JLC | 5 mm through-hole RGB LED + 3 resistors on spare pins (Adafruit 1938 through-hole NeoPixel is out of stock until Apr 2027) |
+| Screen connector | 0.5 mm FPC, fitted by JLC | Only if the screen is in the first build: a small adapter board with the connector already fitted |
+| Cost vs plan | About +55, and the reversible PCB is lost (one-side assembly): about +80 | About +10 (cable), reversible PCB kept (−25): about −15 |
+| Case height | Lowest | About the same: the Pico already sets the height; breakouts sit at the back edge |
+| Reliability | Best (reflow) | Good: through-hole joints are forgiving and easy to redo |
+| Difficulty | Sockets, Pico, encoder, stick wires | Same plus about 120 easy through-hole joints; good practice |
+
+Rev B, or a product, would move to factory assembly.
