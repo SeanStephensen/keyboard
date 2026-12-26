@@ -1,15 +1,15 @@
 pn,ref,part,qty,supplier,sku,unit_cad,landed_cad,lead_days,lifecycle,second_source,material,notes
 ELEC001,SW1-SW56,Kailh Choc v2 silent switch,60,keeb.io,,1.00,60,10,active,AliExpress Kailh store,,est.; 56 keys plus 4 spares; pick type after a sampler
 ELEC002,SK1-SK56,Kailh Choc hot-swap socket,60,keeb.io,,0.30,15,10,active,LCSC,,est.; R-60
-ELEC003,U1-U2,Raspberry Pi Pico (RP2040) controller,2,PiShop.ca,,7.00,18,5,active,DigiKey.ca,,est.; 26 GPIO each (see elec/ARCHITECTURE.md); Canadian stock
+ELEC003,U1-U2,Raspberry Pi Pico SC0915 (RP2040) controller,3,DigiKey.ca,2648-SC0915CT-ND,6.88,21,5,active,PiShop.ca,,CAD 6.88; 2 + 1 spare; in DigiKey order with K1 references (2026-12-26)
 ELEC004,PS1-PS2,holykeebs pointing-stick module (Sprintek SK8707 on adapter),2,holykeebs,,48.00,115,21,active,DIY SK8707 + ADS1220 (ADS1220 out of stock until Apr 2027),,USD 35 each; checked 2026-12-22; PS/2 on two GPIO; 5 V
 ELEC005,DS1,"Sharp LS027B7DH01A 2.7 in memory LCD (400x240), unlit",1,DigiKey.ca,LS027B7DH01A,47.00,47,5,active,Mouser,,"CAD 47.00, 4104 in stock, active (checked 2026-12-22); owner chose unlit to save cost"
 ELEC006,DS1-alt,0.5 mm FPC connector for the screen + 2 side-emitting LEDs and resistors for a later edge light (LEDs unfitted),1,LCSC,,2.00,2,5,active,DigiKey.ca,,"est.; LED footprints on the PCB, fitted later if wanted"
-ELEC007,ENC1,Bourns PEC11L-4220F-S0015 low-profile encoder with push,1,DigiKey.ca,PEC11L-4220F-S0015,4.96,5,5,active,Mouser.ca,,CAD 4.96; 3077 in stock (checked 2026-12-26); R-65
-ELEC008,D1-D56,1N4148W diode (SOD-123),60,LCSC,C81598,0.02,2,14,active,DigiKey.ca,,est.; one per key
+ELEC007,ENC1,Bourns PEC11L-4220F-S0015 low-profile encoder with push,2,DigiKey.ca,PEC11L-4220F-S0015-ND,4.96,10,5,active,Mouser.ca,,CAD 4.96; 3077 in stock 2026-12-26; 1 + 1 spare; R-65
+ELEC008,D1-D56,Diodes Inc 1N4148W-7-F diode (SOD-123),100,DigiKey.ca,1N4148W-FDICT-ND,0.0996,10,14,active,LCSC,,CAD 9.96 per 100; one per key + spares
 ELEC009,LED1,SK6812MINI-E LED (mute light),2,LCSC,,0.30,1,14,active,,,est.; R-17
 ELEC010,HAP1,DRV2605L haptic driver + LRA (fit only if budget allows),0,DigiKey.ca,,15.00,0,5,active,Adafruit breakout,,R-40; footprint on PCB; qty 0 in lean build
-ELEC011,J1-J4,USB-C receptacle (host + link on each half),4,LCSC,,0.50,2,14,active,,,est.; R-61
+ELEC011,J1-J4,GCT USB4105-GF-A USB-C receptacle (host + link on each half),5,DigiKey.ca,2073-USB4105-GF-ACT-ND,1.19,6,14,active,LCSC,,CAD 1.19; 4 + 1 spare; R-61
 ELEC012,PCB1-PCB2,Main PCB per half (5 pcs each min),1,JLCPCB,,60.00,60,12,active,PCBWay,FR4,est.; ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb)
 MECH001,CASE-L/R,Printed case halves and plates,1,friend's printer or local service,,30.00,20,7,,,PLA (recycled if possible),R-30 R-67
 MECH002,CAP1-CAP56,Low-profile keycaps (Choc v2 stem / MX-compatible),1,AliExpress or keeb.io,,35.00,30,21,active,,PBT,est.; sloped thumb caps and about 8 stick-dip caps printed separately (R-41); risk: match colour and texture of printed caps to bought ones
