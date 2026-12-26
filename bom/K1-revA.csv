@@ -1,21 +1,21 @@
 pn,ref,part,qty,supplier,sku,unit_cad,landed_cad,lead_days,lifecycle,second_source,material,notes
 ELEC001,SW1-SW56,Kailh Choc v2 silent switch,60,keeb.io,,1.00,60,10,active,AliExpress Kailh store,,est.; 56 keys plus 4 spares; pick type after a sampler
-ELEC002,SK1-SK56,Kailh Choc hot-swap socket,60,keeb.io,,0.30,15,10,active,LCSC,,est.; R-60
+ELEC002,SK1-SK56,Kailh Choc hot-swap socket CPG135001S30,60,LCSC (ships with the JLCPCB parcel),C5333465,0.30,15,10,active,LCSC,,est.; v1 and v2 share it; Adafruit 5118 out of stock at DigiKey until 2027-03-01; R-60
 ELEC003,U1-U2,Raspberry Pi Pico SC0915 (RP2040) controller,3,DigiKey.ca,2648-SC0915CT-ND,6.88,21,5,active,PiShop.ca,,CAD 6.88; 2 + 1 spare; in DigiKey order with K1 references (2026-12-26)
 ELEC004,PS1-PS2,holykeebs pointing-stick module (Sprintek SK8707 on adapter),2,holykeebs,,48.00,115,21,active,DIY SK8707 + ADS1220 (ADS1220 out of stock until Apr 2027),,USD 35 each; checked 2026-12-22; PS/2 on two GPIO; 5 V
-ELEC005,DS1,"Sharp LS027B7DH01A 2.7 in memory LCD (400x240), unlit",1,DigiKey.ca,LS027B7DH01A,47.00,47,5,active,Mouser,,"CAD 47.00, 4104 in stock, active (checked 2026-12-22); owner chose unlit to save cost"
-ELEC006,DS1-alt,0.5 mm FPC connector for the screen + 2 side-emitting LEDs and resistors for a later edge light (LEDs unfitted),1,LCSC,,2.00,2,5,active,DigiKey.ca,,"est.; LED footprints on the PCB, fitted later if wanted"
+ELEC005,DS1,"Sharp LS027B7DH01A 2.7 in memory LCD (400x240), unlit",1,DigiKey.ca,LS027B7DH01A,47.00,47,5,active,Mouser,,"CAD 47.00, 4087 in stock (2026-12-26); kept in Rev A (owner 2026-12-26); on the DigiKey order with the alarm clock"
+ELEC006,DS1-alt,"10-pin 0.5 mm FPC adapter board with connector already fitted (screen), picked at layout",1,LCSC or Amazon.ca,,10.00,10,5,active,DigiKey.ca,,est.; no fine-pitch soldering (first-time solderer)
 ELEC007,ENC1,Bourns PEC11L-4220F-S0015 low-profile encoder with push,2,DigiKey.ca,PEC11L-4220F-S0015-ND,4.96,10,5,active,Mouser.ca,,CAD 4.96; 3077 in stock 2026-12-26; 1 + 1 spare; R-65
-ELEC008,D1-D56,Diodes Inc 1N4148W-7-F diode (SOD-123),100,DigiKey.ca,1N4148W-FDICT-ND,0.0996,10,14,active,LCSC,,CAD 9.96 per 100; one per key + spares
-ELEC009,LED1,SK6812MINI-E LED (mute light),2,LCSC,,0.30,1,14,active,,,est.; R-17
+ELEC008,D1-D56,onsemi 1N4148 through-hole diode (DO-35),100,DigiKey.ca,1N4148FS-ND,0.0549,6,14,active,LCSC,,"CAD 5.49 per 100, 345213 in stock (2026-12-26); through-hole for a first-time solderer"
+ELEC009,LED1,"5 mm through-hole RGB LED + 3 resistors (mute light), picked at layout",2,DigiKey.ca,,0.30,2,14,active,,,est.; Adafruit 1938 through-hole NeoPixel out of stock until 2027-04; R-17
 ELEC010,HAP1,DRV2605L haptic driver + LRA (fit only if budget allows),0,DigiKey.ca,,15.00,0,5,active,Adafruit breakout,,R-40; footprint on PCB; qty 0 in lean build
-ELEC011,J1-J4,GCT USB4105-GF-A USB-C receptacle (host + link on each half),5,DigiKey.ca,2073-USB4105-GF-ACT-ND,1.19,6,14,active,LCSC,,CAD 1.19; 4 + 1 spare; R-61
-ELEC012,PCB1-PCB2,Main PCB per half (5 pcs each min),1,JLCPCB,,60.00,60,12,active,PCBWay,FR4,est.; ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb)
+ELEC011,J1-J4,"Adafruit 4090 USB-C breakout, through-hole (link between halves)",3,DigiKey.ca,1528-2873-ND,4.30,13,14,active,SparkFun USB-C breakout,,"about CAD 4.30 (from GBP 2.27), 4433 in stock (UK page); 2 + 1 spare; has CC resistors; host uses the Pico port; R-61"
+ELEC012,PCB1-PCB2,"Main PCB, one reversible design, 5 pcs",1,JLCPCB,,60.00,50,12,active,PCBWay,FR4,est. incl. DHL; ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb); no factory assembly in Rev A
 MECH001,CASE-L/R,Printed case halves and plates,1,friend's printer or local service,,30.00,20,7,,,PLA (recycled if possible),R-30 R-67
-MECH002,CAP1-CAP56,Low-profile keycaps (Choc v2 stem / MX-compatible),1,AliExpress or keeb.io,,35.00,30,21,active,,PBT,est.; sloped thumb caps and about 8 stick-dip caps printed separately (R-41); risk: match colour and texture of printed caps to bought ones
+MECH002,CAP1-CAP56,"Keycaps, all printed (friend's printer)",1,friend's printer,,8.00,8,21,active,,PBT,est. filament; fits either spacing; sloped thumb caps and stick-dip caps included
 MECH003,KNOB1,Low wide knob cap (no dimple),1,printed or turned,,5.00,5,7,,,,R-91
 HW001,,M2 screws + heat-set inserts kit,1,Amazon.ca,,12.00,12,3,active,,,R-62
 HW002,,MagSafe adhesive rings,2,owner's spares,,0,0,,active,,,R-08; owner owns them (2026-12-23)
-CBL001,,USB-C to USB-C cable (link) + USB-C to host cable,2,owner's spares,,0,0,,active,,,R-61; owner owns them (2026-12-23)
+CBL001,,"USB-C cable (link) + USB-C to micro-USB cable (host, Pico port)",2,owner's spares; micro-USB cable Amazon.ca if needed,,0,0,,active,,,buy a USB-C to micro-USB cable (about CAD 10) only if none on hand
 ,,Taxes and brokerage (about 3 orders),1,,,,40,,,,,est.
-,,TOTAL vs limit CAD 400 (owner 2026-12-22),,,,,432,,,,,+32 vs 400; savings list in bom/README.md
+,,TOTAL landed estimate vs limit about CAD 450 (owner 2026-12-26),,,,,about 455,,,,,"range about 415-495 with real shipping, tax and fees; see bom/ORDER-revA.md"
