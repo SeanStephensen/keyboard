@@ -23,6 +23,11 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - 2026-12-18: No .exe config tools: config as code or web UI.
 - 2026-12-18: Repo is public from the first commit.
 
+## Lessons to apply (from other products)
+- **Nothing is designed around a part until it's confirmed we can buy it** (from Vak, 2026-12-26; studio PROCESS.md "Component review"). Before the case and PCB are drawn, review with the owner: the key switch first, then the keycaps, the pointing-stick module and the knob encoder. Flag anything from China, with a shipping charge, or oddball, each with an easier alternative. The screen (LS027B7DH01A) was already checked and chosen on 2026-12-22.
+- **The January order list is a draft until every line is exact and checked** (from Vak, 2026-12-26). Most lines of the draft Rev A list are still estimates or have no part number.
+- **DigiKey.ca or Amazon.ca before AliExpress** (from Vak, 2026-12-26). The keycaps line still names AliExpress first.
+
 ## Lessons: candidates for studio
 - Screen data (calendar, notifications) needs host-side software; the alarm clock needs the same. Build one shared approach (web page / ICS links), not two.
 
