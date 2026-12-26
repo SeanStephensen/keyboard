@@ -27,6 +27,8 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - **Nothing is designed around a part until it's confirmed we can buy it** (from Vak, 2026-12-26; studio PROCESS.md "Component review"). Before the case and PCB are drawn, review with the owner: the key switch first, then the keycaps, the pointing-stick module and the knob encoder. Flag anything from China, with a shipping charge, or oddball, each with an easier alternative. The screen (LS027B7DH01A) was already checked and chosen on 2026-12-22.
 - **The January order list is a draft until every line is exact and checked** (from Vak, 2026-12-26). Most lines of the draft Rev A list are still estimates or have no part number.
 - **DigiKey.ca or Amazon.ca before AliExpress** (from Vak, 2026-12-26). The keycaps line still names AliExpress first.
+- **Before the January PDR, check every key part again on the supplier's page** (from Vak, 2026-12-26): stock, lifecycle, and price with shipping, since the CAD 400 limit is landed cost.
+- **Real part sizes in the CAD before the owner approves the case shape** (from Vak, 2026-12-26): switches, caps, stick module, screen, knob, and the sloped thumb caps.
 
 ## Lessons: candidates for studio
 - Screen data (calendar, notifications) needs host-side software; the alarm clock needs the same. Build one shared approach (web page / ICS links), not two.
