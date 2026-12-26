@@ -5,7 +5,7 @@ ELEC003,U1-U2,Raspberry Pi Pico (RP2040) controller,2,PiShop.ca,,7.00,18,5,activ
 ELEC004,PS1-PS2,holykeebs pointing-stick module (Sprintek SK8707 on adapter),2,holykeebs,,48.00,115,21,active,DIY SK8707 + ADS1220 (ADS1220 out of stock until Apr 2027),,USD 35 each; checked 2026-12-22; PS/2 on two GPIO; 5 V
 ELEC005,DS1,"Sharp LS027B7DH01A 2.7 in memory LCD (400x240), unlit",1,DigiKey.ca,LS027B7DH01A,47.00,47,5,active,Mouser,,"CAD 47.00, 4104 in stock, active (checked 2026-12-22); owner chose unlit to save cost"
 ELEC006,DS1-alt,0.5 mm FPC connector for the screen + 2 side-emitting LEDs and resistors for a later edge light (LEDs unfitted),1,LCSC,,2.00,2,5,active,DigiKey.ca,,"est.; LED footprints on the PCB, fitted later if wanted"
-ELEC007,ENC1,Low-profile EC11-class rotary encoder with push,1,DigiKey.ca,,3.00,3,5,active,LCSC,,est.; R-65
+ELEC007,ENC1,Bourns PEC11L-4220F-S0015 low-profile encoder with push,1,DigiKey.ca,PEC11L-4220F-S0015,4.96,5,5,active,Mouser.ca,,CAD 4.96; 3077 in stock (checked 2026-12-26); R-65
 ELEC008,D1-D56,1N4148W diode (SOD-123),60,LCSC,C81598,0.02,2,14,active,DigiKey.ca,,est.; one per key
 ELEC009,LED1,SK6812MINI-E LED (mute light),2,LCSC,,0.30,1,14,active,,,est.; R-17
 ELEC010,HAP1,DRV2605L haptic driver + LRA (fit only if budget allows),0,DigiKey.ca,,15.00,0,5,active,Adafruit breakout,,R-40; footprint on PCB; qty 0 in lean build

@@ -47,6 +47,32 @@ Owner rule (2026-12-26): review each part as soon as it's picked. Flag anything 
 | Pointing sticks | holykeebs trackpoint module (Sprintek SK8707 on adapter), [reach.dog/holykeebs](https://reach.dog/shop/holykeebs/products/trackpoint-module) | USD 35 each, stock and Canada shipping not stated | Both | **Oddball, small US maker, shipping and duty.** Only other found: UHK module USD 61. Order early as a risk part |
 | Screen | Sharp LS027B7DH01A at [DigiKey.ca](https://www.digikey.ca/en/products/detail/sharp-microelectronics/LS027B7DH01A/5054067) | CAD 47.00, 4,087 in stock, active | Both | None (Canadian distributor, free shipping order) |
 | Controllers | Raspberry Pi Pico SC0915 at [DigiKey.ca](https://www.digikey.ca/en/products/detail/raspberry-pi/SC0915/13624793) | CAD 6.88, 40,148 in stock (copy 2026-10-24) | Both | None; move from PiShop.ca into the DigiKey order |
-| Knob encoder | Needs a low-profile pick: Bourns PEC11L (Mouser.ca) or Alps EC11E; standard PEC11R-4220K-S0024 is CAD 4.94, 4,960 at DigiKey.ca but tall | about 5 | Both | Exact low-profile part to confirm at PCB layout |
+| Knob encoder | Bourns PEC11L-4220F-S0015 (low profile, push) at [DigiKey.ca](https://www.digikey.ca/en/products/detail/bourns-inc/PEC11L-4220F-S0015/2440942) | CAD 4.96, 3,077 in stock, active (2026-12-26) | Both | None (PEC11L-4015F, shorter shaft, isn't stocked: 20-week lead) |
 | PCBs | JLCPCB, 5 per half | about 60, ships from China | Depends: board size set by spacing | **China, unavoidable at this price** (OSH Park US is roughly USD 150 per half for 3 boards). Order by about 20 Jan |
 | Diodes, LEDs, USB-C, FPC | 1N4148W, SK6812MINI-E, USB-C receptacles, 0.5 mm FPC | a few dollars | Both | Move from LCSC (China) to DigiKey to drop a China order |
+
+### Landed cost with real shipping and tax (2026-12-26)
+Shops don't show shipping before checkout, so shipping is estimated where marked. Taxes: GST 5 % + BC PST 7 % on imports; Canada Post adds about CAD 10 handling when it collects tax.
+- [holykeebs](https://holykeebs.com/policies/shipping-policy) ships from Israel through Belgium (economy 10–15 days, FedEx 5–10), free worldwide shipping over USD 100, duties and tax paid by the buyer on delivery. The bare SK8707 sensor is sold out (2026-12-25); the USD 35 module is the part we use.
+
+| Shop | Goods CAD | Shipping | Tax and fees | Landed CAD |
+|---|---|---|---|---|
+| keeb.io, 60 silent switches | 58 | est. 15–30 (duties prepaid) | in shipping | 75–90 |
+| DigiKey.ca: screen, Picos, sockets, encoder, small parts | about 100 | free over 100 | 12 | 112 |
+| holykeebs, 2 stick modules | 96 | est. 15–35 | 12 + about 10 handling | 135–155 |
+| JLCPCB, two boards x 5 | est. 40–50 | est. 25–30 (DHL) | est. 8–12 | 70–85 |
+| Keychron.ca LSA caps (19 mm) | 59 | est. 0–15 | 7 | 66–81 |
+| Case, knob, hardware | 37 | 0 | 2 | 39 |
+| **Total** | | | | **about 500 to 560** |
+
+The itemised CAD 432 above was low: it left out most shipping and the handling fees.
+
+### Ways back under 400
+| Option | Saves CAD | Gives up |
+|---|---|---|
+| A. Print every keycap on a friend's printer, not just thumb and dip caps | 60–75 | Shop-made finish and legends (blank caps); also removes the colour-match risk and frees the spacing choice from the cap market |
+| B. One reversible PCB for both halves (populate per side) | 20–30 | Some layout freedom and a bit more design time |
+| C. Fit the screen later: footprint and window ready, panel bought when wanted | about 55 | The screen at first; it also moves the top firmware risk (no QMK driver) out of the January rush |
+| D. Fit the left stick later | 65–75 | Left-hand scrolling at first (owner chose both sticks) |
+| E. Switches from Amazon.ca or beekeeb, whichever is cheapest landed | 0–15 | Unverified seller or China |
+A + B + E gets to about 400–440. A + B + C gets to about 370–410; A + B + C + E is under 400.
