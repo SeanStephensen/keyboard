@@ -13,6 +13,7 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 - Stage: 2 Concept (studio PROCESS.md)
 - Last gate passed: SRR (approved 2026-12-21, docs/reviews/SRR.md)
 - Next step (2026-12-21): concept review with 2–4 alternate concepts and option pricing against the CAD ~250 target. It must show: screen trade study (memory LCD, e-ink, colour LCD), arrows two ways, scrolling and control options (knob-joystick, touch case, thumbwheel, touch strip, magnets, lights), then printable paper layouts in early January for stagger and mouse buttons.
+- **Before any order** (owner, 2026-12-28): a 3D design review page approved by the owner (studio PROCESS.md, "3D design review"). For the PCB order to go in by about 20 January, the page should be ready by about 15 January (Claude's estimate). Applies to early trackpoint and switch samples too, unless the owner waives it for that order.
 - Schedule risks (aggressive plan): paper layout test must land in early January; Chinese New Year 2027 (holiday 5–13 Feb) stalls Chinese PCB fabs from about late January, so the PCB order should go in by about 20 January or TRR slips to March; order a trackpoint module and switch sampler early as risk-reduction parts
 - Budget: Rev A about CAD 450 landed, screen and both pointing sticks kept, tools not counted (owner, 2026-12-26; replaces CAD 400). Estimate CAD 405–475; running total and staged order in `bom/`. No factory assembly: easy through-hole parts for a first-time solderer. Wood case revisited after Rev A.
 
