@@ -30,6 +30,7 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 - **DigiKey.ca or Amazon.ca before AliExpress** (from Vak, 2026-12-26). The keycaps line still names AliExpress first.
 - **Before the January PDR, check every key part again on the supplier's page** (from Vak, 2026-12-26): stock, lifecycle, and price with shipping, since the CAD 400 limit is landed cost.
 - **Real part sizes in the CAD before the owner approves the case shape** (from Vak, 2026-12-26): switches, caps, stick module, screen, knob, and the sloped thumb caps.
+- **Fit check before the case shape is approved** (from Vak, 2026-12-28; studio PROCESS.md "Fit check"): every size with its source, guesses named, and each part able to go in, in build order. Likely tight spots: the pointing-stick module under the keys, the screen and its ribbon, the knob encoder, and the USB-C socket at the case edge.
 
 ## Lessons: candidates for studio
 - Screen data (calendar, notifications) needs host-side software; the alarm clock needs the same. Build one shared approach (web page / ICS links), not two.

@@ -12,6 +12,7 @@ Concept checklist:
 - [ ] Printable paper layouts tried by the owner (stagger, arrows, mouse buttons)
 - [ ] Architecture and trade studies (screen, scrolling and controls), key parts selected
 - [ ] Risks listed, rough CAD and block diagram, cost estimate against the CAD ~250 target
+- [ ] Fit check passed, no unnamed guesses, before the case shape is approved
 - [ ] Owner approves PDR
 
 ## Documents
