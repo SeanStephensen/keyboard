@@ -7,10 +7,11 @@ ELEC005,DS1,"Sharp LS027B7DH01A 2.7 in memory LCD (400x240), unlit",1,DigiKey.ca
 ELEC006,DS1-alt,"10-pin 0.5 mm FPC adapter board with connector already fitted (screen), picked at layout",1,LCSC or Amazon.ca,,10.00,10,5,active,DigiKey.ca,,est.; no fine-pitch soldering (first-time solderer)
 ELEC007,ENC1,Bourns PEC11L-4220F-S0015 low-profile encoder with push,2,DigiKey.ca,PEC11L-4220F-S0015-ND,4.96,10,5,active,Mouser.ca,,CAD 4.96; 3077 in stock 2026-12-26; 1 + 1 spare; R-65
 ELEC008,D1-D56,onsemi 1N4148 through-hole diode (DO-35),100,DigiKey.ca,1N4148FS-ND,0.0549,6,14,active,LCSC,,"CAD 5.49 per 100, 345213 in stock (2026-12-26); through-hole for a first-time solderer"
-ELEC009,LED1,"5 mm through-hole RGB LED + 3 resistors (mute light), picked at layout",2,DigiKey.ca,,0.30,2,14,active,,,est.; Adafruit 1938 through-hole NeoPixel out of stock until 2027-04; R-17
-ELEC010,HAP1,DRV2605L haptic driver + LRA (fit only if budget allows),0,DigiKey.ca,,15.00,0,5,active,Adafruit breakout,,R-40; footprint on PCB; qty 0 in lean build
+ELEC009,LED1,"Inolux HV-5RGB60 5 mm diffused RGB LED (common cathode) + 3 resistors: notification light, a hidden hexagon in the left cover",2,DigiKey.ca,1830-1014-ND,1.57,4,5,active,"Kingbright WP154A4SUREQBFZGW (754-1492-ND),",,"CAD 1.57, 11935 in stock (2026-12-29); 1 + 1 spare; owner 2026-12-29: hidden hexagon light replaces the mute-key light; R-17"
+ELEC010,HAP1,Adafruit 2305 DRV2605L haptic driver board,1,DigiKey.ca,1528-1346-ND,11.91,12,5,active,SparkFun 14538,,"CAD 11.91, 1359 in stock (stored copy 2026-10-23, check in cart); fitted in Rev A (owner 2026-12-29); R-40"
 ELEC011,J1-J4,"Adafruit 4090 USB-C breakout, through-hole (link between halves)",3,DigiKey.ca,1528-2873-ND,4.30,13,14,active,SparkFun USB-C breakout,,"about CAD 4.30 (from GBP 2.27), 4433 in stock (UK page); 2 + 1 spare; has CC resistors; host uses the Pico port; R-61"
-ELEC012,PCB1-PCB2,"Main PCB, one reversible design, 5 pcs",1,JLCPCB,,60.00,50,12,active,PCBWay,FR4,est. incl. DHL; ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb); no factory assembly in Rev A
+ELEC012,PCB1-PCB2,"Main PCBs, two designs (left and right), 5 pcs each",1,JLCPCB,,60.00,65,12,active,PCBWay,FR4,est. incl. shipping; two designs because the familiar stagger on both halves is not mirror-symmetric (3D review problem 1); ORDER BY ABOUT 20 JAN (Chinese New Year 5-13 Feb); no factory assembly
+ELEC013,M1,"Adafruit 1201 vibrating mini motor disc (ERM, 10 mm)",1,DigiKey.ca,1528-1177-ND,2.94,3,5,active,,,"CAD 2.94, 2080 in stock (2026-12-29); haptic tick, owner 2026-12-29"
 MECH001,CASE-L/R,Printed case halves and plates,1,friend's printer or local service,,30.00,20,7,,,PLA (recycled if possible),R-30 R-67
 MECH002,CAP1-CAP56,"Keycaps, all printed (friend's printer)",1,friend's printer,,8.00,8,21,active,,PBT,est. filament; fits either spacing; sloped thumb caps and stick-dip caps included
 MECH003,KNOB1,Low wide knob cap (no dimple),1,printed or turned,,5.00,5,7,,,,R-91
@@ -18,4 +19,4 @@ HW001,,M2 screws + heat-set inserts kit,1,Amazon.ca,,12.00,12,3,active,,,R-62
 HW002,,MagSafe adhesive rings,2,owner's spares,,0,0,,active,,,R-08; owner owns them (2026-12-23)
 CBL001,,"USB-C cable (link) + USB-C to micro-USB cable (host, Pico port)",2,owner's spares; micro-USB cable Amazon.ca if needed,,0,0,,active,,,buy a USB-C to micro-USB cable (about CAD 10) only if none on hand
 ,,Taxes and brokerage (about 3 orders),1,,,,40,,,,,est.
-,,TOTAL landed estimate vs limit about CAD 450 (owner 2026-12-26),,,,,about 455,,,,,"range about 415-495 with real shipping, tax and fees; see bom/ORDER-revA.md"
+,,TOTAL landed estimate vs limit about CAD 450 (owner 2026-12-26),,,,,about 485,,,,,"range about 445-525 with real shipping, tax and fees; savings options in bom/README.md bring it to about 450-460; see bom/ORDER-revA.md"

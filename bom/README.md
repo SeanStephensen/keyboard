@@ -2,7 +2,26 @@
 
 `K1-revA.csv` is the Rev A draft (part numbers as in studio PROCESS.md; internal only).
 
-## Rev A against the limit
+## Rev A against the limit (2026-12-29)
+**Limit: about CAD 450 landed** with the screen and both pointing sticks (owner, 2026-12-26). Tools aren't counted.
+
+| | CAD |
+|---|---|
+| Estimate on 2026-12-26 | about 455 |
+| Haptic tick fitted (owner, 2026-12-29): DRV2605L board 11.91 + motor disc 2.94, with tax | +15 |
+| Notification light: exact LED picked (Inolux HV-5RGB60, 1.57 each, 2 with a spare) | +2 |
+| Two board designs instead of one reversible (3D review problem 1) | +15 (est.) |
+| **New estimate** | **about 485** (range 445–525) |
+
+Ways back to about 450, none of them dropping anything the owner chose:
+- **A. Slow shipping for the boards** (JLCPCB Global Standard Direct instead of DHL): about −15 to −20 (est.). It costs no time, because the pointing sticks arrive about the same week anyway.
+- **B. No spares** for the Pico (6.88), the encoder (4.96), the USB-C board (about 4.30) and the light (1.57): about −18. The cost is a delay if one gets damaged while soldering.
+- **C. Switches**: buy exactly 56 + 4 at the cheapest landed source (already planned).
+- **D.** If the iPad test picks the mirrored left half (concept B), one reversible board works again: −15.
+
+A + B gives **about 450–455**.
+
+### Earlier: against CAD 400 (2026-12-22, replaced)
 **Limit: under CAD 400 landed, both pointing sticks kept** (owner, 2026-12-22; replaces the CAD 250 target). Tools aren't counted.
 
 | | CAD |

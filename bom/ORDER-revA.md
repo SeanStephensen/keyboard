@@ -10,6 +10,9 @@ Doesn't depend on key spacing or the board design.
 | 1 | Sharp LS027B7DH01A 2.7 in memory LCD | LS027B7DH01A | 47.00 | 4,087 (2026-12-26) |
 | 3 | Raspberry Pi Pico SC0915 (2 + spare) | 2648-SC0915CT-ND | 6.88 | 40,148 (stored copy 2026-10-24) |
 | 2 | Bourns PEC11L-4220F-S0015 encoder (1 + spare) | PEC11L-4220F-S0015-ND | 4.96 | 3,077 (2026-12-26) |
+| 1 | Adafruit 2305 DRV2605L haptic driver board | 1528-1346-ND | 11.91 | 1,359 (stored copy 2026-10-23) |
+| 1 | Adafruit 1201 vibrating mini motor disc | 1528-1177-ND | 2.94 | 2,080 (2026-12-29) |
+| 2 | Inolux HV-5RGB60 5 mm diffused RGB LED (notification light, 1 + spare) | 1830-1014-ND | 1.57 | 11,935 (2026-12-29) |
 | 100 | onsemi 1N4148 through-hole diode | 1N4148FS-ND | 0.0549 | 345,213 (2026-12-26) |
 | 3 | Adafruit 4090 USB-C breakout (2 + spare) | 1528-2873-ND | about 4.30 | 4,433 (UK page) |
 ```
