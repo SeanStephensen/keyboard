@@ -21,7 +21,7 @@ Doesn't depend on key spacing or the board design.
 ```
 Subtotal about CAD 96 + 12 % tax.
 
-**holykeebs: 2 pointing-stick modules**, USD 35 each ([page](https://reach.dog/shop/holykeebs/products/trackpoint-module)). This is the longest lead: about a 10-day build queue plus 10–15 days from Israel via Belgium. Free shipping over USD 100; tax plus about CAD 10 handling on delivery. Landed about CAD 135–155.
+**On hold until the 3D design review is approved (owner, 2026-12-29, no waiver). holykeebs: 2 pointing-stick modules**, USD 35 each ([page](https://reach.dog/shop/holykeebs/products/trackpoint-module)). This is the longest lead: about a 10-day build queue plus 10–15 days from Israel via Belgium. Free shipping over USD 100; tax plus about CAD 10 handling on delivery. Landed about CAD 135–155. Order them the same day the review page is approved: about 3–4 weeks to arrive.
 
 ## Stage 2: after the iPad test (spacing and switch choice)
 - **60 silent switches** (+ a few spares). At 19 mm: Kailh Choc v2 Deep Sea Mini from [keeb.io](https://keeb.io/products/kailh-choc-v2-silent-low-profile-switches-mx-stem), USD 41.99 per 60, duties prepaid. At 18 × 17: silent Choc v1 (MoErgo or Ambients). Compare Amazon.ca and beekeeb landed first. About CAD 75–90.
