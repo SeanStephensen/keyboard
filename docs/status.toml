@@ -21,6 +21,10 @@ text = "Risks listed, rough CAD and block diagram, cost estimate against the CAD
 done = false
 
 [[criteria]]
+text = "Fit check passed, no unnamed guesses, before the case shape is approved"
+done = false
+
+[[criteria]]
 text = "Owner approves PDR"
 done = false
 
