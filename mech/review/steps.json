@@ -1,0 +1,332 @@
+[
+ {
+  "title": "Solder the diodes",
+  "bench": true,
+  "adds": [
+   "pcb_L",
+   "pcb_R",
+   "diodes_L",
+   "diodes_R"
+  ],
+  "fixed": [
+   "pcb_L",
+   "pcb_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Lay each board top side down. Bend each 1N4148 diode’s legs to 7.6 mm, push it in from the underside with the black band towards the square pad, solder on the top and trim the legs flush. 28 per half.",
+  "tools": "Soldering iron, solder, flush cutters, bending gauge (printed)",
+  "check": "Every band faces the same way as the drawing on the board. No leg sticks up more than 1 mm on the top side."
+ },
+ {
+  "title": "Solder the hot-swap sockets",
+  "bench": true,
+  "adds": [
+   "sockets_L",
+   "sockets_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 10,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Sockets go on the underside, one per key. Tin one pad, hold the socket flat with tweezers and reflow it, then solder the second pad.",
+  "tools": "Soldering iron, tweezers",
+  "check": "Each socket sits flat and doesn’t rock. 28 per half."
+ },
+ {
+  "title": "Solder the Pico",
+  "bench": true,
+  "adds": [
+   "pico_L",
+   "pico_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Lay the Pico upside down on the band of each board so its USB port meets the back edge. Tack two opposite corners, check it is square, then solder every castellated edge pad.",
+  "tools": "Soldering iron, flux pen",
+  "check": "USB port flush with the board edge. Plug it into the computer: it shows up as a drive (RPI-RP2)."
+ },
+ {
+  "title": "Fit the knob, notification light, haptic tick and screen adapter",
+  "bench": true,
+  "adds": [
+   "encoder",
+   "led",
+   "fpc_adapter",
+   "haptic_driver",
+   "haptic_motor"
+  ],
+  "dirs": {
+   "encoder": [
+    0,
+    0,
+    -1
+   ],
+   "led": [
+    0,
+    0,
+    1
+   ],
+   "fpc_adapter": [
+    0,
+    0,
+    1
+   ],
+   "haptic_driver": [
+    0,
+    0,
+    -1
+   ],
+   "haptic_motor": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   1,
+   -1.2,
+   0.8
+  ],
+  "do": "Right board: encoder in from the top, solder its pins and tabs underneath. Left board: push the notification light up through its hole from below until its rim stops, bend the legs into their pads and solder; solder the screen adapter board to its pads on the underside. Right board: stand the haptic driver board on its four pins in the strip and solder them; peel the motor disc’s backing and press it onto its square near the thumbs, wires into the driver’s terminal block.",
+  "tools": "Soldering iron",
+  "check": "Encoder sits flat. Light points straight up. Adapter connector latch opens. Haptic driver pins all soldered."
+ },
+ {
+  "title": "Prepare the trays",
+  "adds": [
+   "tray_L",
+   "tray_R",
+   "inserts_L",
+   "inserts_R",
+   "magsafe_L",
+   "magsafe_R"
+  ],
+  "fixed": [
+   "tray_L",
+   "tray_R"
+  ],
+  "dirs": {
+   "magsafe_L": [
+    0,
+    0,
+    1
+   ],
+   "magsafe_R": [
+    0,
+    0,
+    1
+   ]
+  },
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 12,
+  "view": [
+   0.7,
+   -1,
+   0.9
+  ],
+  "do": "Press an M2 heat-set insert into each screw post with the iron at about 200 °C. Stick a MagSafe ring into the round recess under each tray.",
+  "tools": "Soldering iron with insert tip",
+  "check": "Inserts flush and square; a screw turns in by hand. Ring sits below the floor surface."
+ },
+ {
+  "title": "Fit the pointing sticks",
+  "adds": [
+   "stick_L",
+   "stick_R",
+   "stick_driver_L",
+   "stick_driver_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 20,
+  "view": [
+   1,
+   -1.2,
+   0.9
+  ],
+  "do": "Set each stick sensor onto its four posts, then melt the post tips over the board with the iron so it can’t move. Lay its driver board in the space in front of it and connect the flat cable.",
+  "tools": "Soldering iron with a flat tip",
+  "check": "Stick stands straight up. Cable not twisted or pinched."
+ },
+ {
+  "title": "Fit the USB-C link boards",
+  "adds": [
+   "usbc_L",
+   "usbc_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 15,
+  "view": [
+   0,
+   -1,
+   0.5
+  ],
+  "do": "Solder four wires (VBUS, GND, D+, D-) to each USB-C board, then press it onto its two pins so the socket sits in the inner wall opening.",
+  "tools": "Soldering iron, wire strippers",
+  "check": "A cable plugs in without pushing the board back."
+ },
+ {
+  "title": "Drop the boards in",
+  "adds": [],
+  "moves": [
+   "pcb_L",
+   "pcb_R",
+   "diodes_L",
+   "diodes_R",
+   "sockets_L",
+   "sockets_R",
+   "pico_L",
+   "pico_R",
+   "encoder",
+   "led",
+   "fpc_adapter",
+   "haptic_driver",
+   "haptic_motor"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 15,
+  "view": [
+   1,
+   -1.2,
+   0.9
+  ],
+  "do": "Solder the stick and USB-C wires to their pads, then lower each board into its tray so the stick passes through the round hole.",
+  "tools": "Soldering iron",
+  "check": "Board rests on all posts; stick doesn’t touch the edge of its hole."
+ },
+ {
+  "title": "Screw the boards down",
+  "adds": [
+   "screws_L",
+   "screws_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 10,
+  "view": [
+   1,
+   -1.2,
+   0.9
+  ],
+  "do": "M2 x 4 low head screws into every post. Snug, not tight.",
+  "tools": "1.5 mm hex key or small Phillips",
+  "check": "Board doesn’t rattle."
+ },
+ {
+  "title": "Press in the switches",
+  "adds": [
+   "switches_L",
+   "switches_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 12,
+  "view": [
+   1,
+   -1.4,
+   0.9
+  ],
+  "do": "Press each switch straight down into its socket, supporting the board from below at that key.",
+  "tools": "None",
+  "check": "Every switch clicks in flat. Test each key in the firmware tester."
+ },
+ {
+  "title": "Screen and covers",
+  "adds": [
+   "screen",
+   "cover_L",
+   "cover_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 14,
+  "view": [
+   0.6,
+   -1.1,
+   1.0
+  ],
+  "do": "Left: slide the screen’s cable into the adapter connector and close the latch, then lay the screen in its frame. Clip both covers on.",
+  "tools": "Plastic spudger",
+  "check": "Screen shows the test image; covers sit flush with the key tops."
+ },
+ {
+  "title": "Keycaps, stick caps and knob",
+  "adds": [
+   "keycaps_L",
+   "keycaps_R",
+   "stick_cap_L",
+   "stick_cap_R",
+   "knob"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 12,
+  "view": [
+   1,
+   -1.4,
+   0.9
+  ],
+  "do": "Press on the keycaps; the four around each stick have a cut-out and go in their marked places. Push the rubber caps onto the sticks and the knob onto its cut shaft.",
+  "tools": "None",
+  "check": "No keycap touches a stick cap when pressed. Knob turns and clicks."
+ }
+]

@@ -1,0 +1,240 @@
+"""Lim design review model: both halves, every part at its real size, in its place.
+Key positions come from mech/lim_geom.py, so the spacing follows LIM_PITCH ('19' or '18x17').
+Sizes and where each came from are in parts.json; anything marked "est" there is a guess to check
+against the part in hand. World coordinates: x to the right, y away from the typist, z up, mm.
+The case floor's underside is z = 0."""
+import os, sys, math
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+import lim_geom as LG
+from build123d import *
+G = LG
+from shapely.geometry import Polygon as SPoly, Point as SPoint, box as sbox
+from shapely.ops import unary_union
+from shapely import affinity
+
+PITCH = G.PITCH
+# ---- heights (see parts.json for sources) -------------------------------------------------
+FLOOR = 2.0            # printed floor
+CAV = 5.5              # floor top to board underside: sockets 1.8, stick sensor, Pico upside down
+PCB_B = FLOOR + CAV    # board underside, z 7.5
+PCB_T = PCB_B + 1.6    # board top, z 9.1
+SW_LO, SW_FL, SW_TOP, SW_STEM = 2.2, 3.0, 5.0, 5.5   # Choc: lower housing, flange, top housing, stem top above the board (est.)
+CAP_Z0, CAP_Z1 = 3.4, 7.0                            # printed keycap skirt bottom and top above the board (est.)
+WALL_TOP = PCB_T + 2.0                               # tray wall top
+COVER_Z0, COVER_Z1 = PCB_T + 5.5, PCB_T + CAP_Z1     # top cover over the band and knob area
+SOCK_H = 1.8                                         # Kailh hot-swap socket height (est.)
+STICK_H = 11.5                                       # Sprintek SK8707-01-005 M2 stick, from the sensor board top (datasheet)
+SENS_T = 1.0                                         # sensor board thickness (est.)
+SENS_TOP = PCB_T + CAP_Z1 - STICK_H                  # stick top level with the key tops, so the cap sits 1 mm proud
+TP_CAP_R, TP_CAP_H, TP_CAP_IN = 3.5, 3.5, 2.5        # rubber cap: radius, height, depth the stick goes in (est.)
+NOTCH_R = TP_CAP_R + 0.8                             # keycap cut-out around the stick
+SHAFT = 15.0                                         # PEC11L-4215F shaft length (proposed; the 4220F on the list has 20)
+BAND_L, BAND_R = 47.0, 25.0                          # inner band: left carries screen + Pico, right only the Pico
+GAP = 60.0                                           # space between the halves on the desk (just for the view)
+# Easy to change for the hexagon-accent trials: LIM_ESC=hex makes Escape a hexagon cap, LIM_KNOB=hex a hexagon knob
+ESC_SHAPE = os.environ.get('LIM_ESC', 'square'); KNOB_SHAPE = os.environ.get('LIM_KNOB', 'round')
+# LIM_LCLICK=hex: hexagon left-click cap; LIM_STICKCAPS=hex: hexagon opening 12.5 mm across flats around each stick
+LCLICK_SHAPE = os.environ.get('LIM_LCLICK', 'square'); STICK_OPEN = os.environ.get('LIM_STICKCAPS', 'round')
+HEX_AF = 16.4 if PITCH == '19' else 14.4            # hexagon cap across flats, points up, 0.5 mm from its neighbours
+KNOB_R, KNOB_H = 10.5, 8.0
+HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
+
+PCB_C, BLACK, WHITE, METAL, CHIP = '#1f3d36', '#26282b', '#ecebe6', '#b8bbbd', '#34373b'
+CASE_C, COVER_C, CAPC, ACC = '#d8d4c8', '#cbc6b8', '#f3f1ea', '#c7d3cf'
+SWC, SOCKC, RED, BLUE, GOLD = '#5b7c99', '#d9d2c2', '#b33a2e', '#2c4a63', '#c8a24a'
+
+def box(x0, x1, y0, y1, z0, z1): return Pos((x0+x1)/2, (y0+y1)/2, (z0+z1)/2)*Box(x1-x0, y1-y0, z1-z0)
+def cyl(x, y, z0, z1, r): return Pos(x, y, (z0+z1)/2)*Cylinder(r, z1-z0)
+def prism(poly, z0, z1):
+    """Extrude a shapely polygon (holes kept) between z0 and z1."""
+    def face(p):
+        f = Face(Wire.make_polygon([(x, y, 0) for x, y in list(p.exterior.coords)[:-1]], close=True))
+        for h in p.interiors: f -= Face(Wire.make_polygon([(x, y, 0) for x, y in list(h.coords)[:-1]], close=True))
+        return f
+    ps = [poly] if poly.geom_type == 'Polygon' else list(poly.geoms)
+    out = None
+    for p in ps:
+        s = extrude(Pos(0, 0, z0)*face(p), amount=z1-z0, dir=(0, 0, 1)); out = s if out is None else out+s
+    return out
+def srect(x, y, w, h, rot=0):
+    return affinity.rotate(sbox(x-w/2, y-h/2, x+w/2, y+h/2), rot, origin=(x, y))
+
+THUMBS = {'L': ['Bksp', 'Lower', 'Win/Mute', 'Raise'], 'R': ['Enter', 'Space', 'L click', 'R click']}
+
+def half(side):
+    """Plan geometry of one half in world coordinates."""
+    lay = G.layout(side, THUMBS[side])
+    m = 1 if side == 'R' else -1
+    rows = [k for k in lay['keys'][:24]]
+    # inner edge of the key rows (x in page coordinates), then the band beside it
+    if side == 'R': inner = min(k[0]-k[2]/2 for k in rows)-1.0; band = (inner-BAND_R, inner)
+    else: inner = max(k[0]+k[2]/2 for k in rows)-0+1.0; band = (inner, inner+BAND_L)
+    ox = (GAP/2 - band[0]) if side == 'R' else (-GAP/2 - band[1])
+    W = lambda x, y: (ox+x, -y)
+    keys = []
+    for x, y, w, h, rot, lab, acc, sub in lay['keys']:
+        X, Y = W(x, y); keys.append(dict(x=X, y=Y, w=w, h=h, rot=-rot, lab=lab, thumb=len(keys) >= 24))
+    sx, sy = W(*lay['spots']['C'])
+    y_back = -(-G.KH/2-1.0)               # back edge of the rows (world y)
+    y_front = -(3*G.P[1]+G.KH/2+1.0)      # front edge of the bottom row
+    bx0, bx1 = ox+band[0], ox+band[1]
+    knob = W(*lay['knob']) if lay['knob'] else None
+    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, y_front-3.0, y_back), knob=knob)
+
+def outline(h):
+    """Shapely outline of the board (and the tray's inside, 1 mm bigger)."""
+    shapes = [srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in h['keys']]
+    bx0, bx1, y0, y1 = h['band']; shapes.append(sbox(bx0, y0, bx1, y1))
+    if h['knob']: shapes.append(SPoint(*h['knob']).buffer(13.5))
+    u = unary_union(shapes).buffer(2.0, join_style=1).buffer(-2.0, join_style=1)
+    return u.simplify(0.05)
+
+def corner_posts(h):
+    """M2 screw posts that hold the board down: two in the band, one or two in the key field."""
+    bx0, bx1, y0, y1 = h['band']; cx = (bx0+bx1)/2 if h['side'] == 'R' else bx0+12.5
+    pts = [(cx, y0+3.2)] + ([(bx0+35.0, y1-2.9)] if h['side'] == 'L' else [])
+    k = h['keys']; m = h['m']
+    # in the key field: in the gap between two rows, where no switch housing is above and no socket below
+    # (5.5 mm to the inner side of the lower key's centre, half way between the rows); key index = column*4 + row
+    for i in (4*3+3, 4*5+2):
+        kb = k[i]; pts.append((kb['x']-m*5.5, kb['y']+G.P[1]/2))
+    if h['knob']: pts.append((h['knob'][0]+9.0, h['knob'][1]+5.0))
+    return pts
+
+def socket_and_diode(k, m):
+    """Hot-swap socket outline under the board and the through-hole diode beside it (rel. to key centre).
+    Socket from the ceoloide/ergogen Choc footprint outline (x -2..7, y 1.5..8.2 towards the back)."""
+    c, s = math.cos(math.radians(k['rot'])), math.sin(math.radians(k['rot']))
+    def T(px, py): return (k['x']+(m*px)*c-py*s, k['y']+(m*px)*s+py*c)
+    return T, k['rot']
+
+def build():
+    M = {}
+    for side in ('L', 'R'):
+        h = half(side); m = h['m']; o = outline(h)
+        tray_in = o.buffer(1.0, join_style=1); tray_out = o.buffer(3.5, join_style=1)
+        posts = corner_posts(h)
+        sx, sy = h['stick']
+        # ---- printed tray --------------------------------------------------------------------
+        tray = prism(tray_out, 0, WALL_TOP) - prism(tray_in, FLOOR, WALL_TOP+1)
+        for px, py in posts:
+            tray += cyl(px, py, FLOOR-0.1, PCB_B, 2.3) - cyl(px, py, FLOOR+0.5, PCB_B+1, 1.6)
+        for dx, dy in ((-4.75, -4.75), (4.75, -4.75), (-4.75, 4.75), (4.75, 4.75)):   # stick sensor posts
+            tray += cyl(sx+dx, sy+dy, FLOOR-0.1, SENS_TOP-SENS_T, 1.5) - cyl(sx+dx, sy+dy, FLOOR, SENS_TOP, 0.7)
+        # MagSafe ring recess under the key field
+        ring_c = (sum(k['x'] for k in h['keys'][:24])/24, sum(k['y'] for k in h['keys'][:24])/24)
+        tray -= cyl(*ring_c, -0.1, 0.8, 28.25) - cyl(*ring_c, -0.2, 0.9, 22.75)
+        bx0, bx1, y0, y1 = h['band']
+        pico_x = bx0+12.5 if side == 'L' else (bx0+bx1)/2
+        # openings: Pico micro-USB in the back wall, USB-C link in the inner wall
+        tray -= box(pico_x-5, pico_x+5, y1, y1+6, PCB_B-4.6, PCB_B-0.6)
+        lx = bx1 if side == 'L' else bx0           # inner wall
+        ly = y0+14.0
+        tray -= box(lx-4 if side == 'L' else lx-6, lx+6 if side == 'L' else lx+4, ly-5.0, ly+5.0, FLOOR+1.6+0.2, FLOOR+1.6+3.6)
+        M[f'tray_{side}'] = [(tray, CASE_C)]
+        # ---- board ---------------------------------------------------------------------------
+        pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
+        for k in h['keys']: pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
+        if side == 'L': pcb -= box(h['band'][0]+BAND_L/2-4, h['band'][0]+BAND_L/2+4, h['band'][3]-1.0, h['band'][3]-0.2, PCB_B-1, PCB_T+1)   # screen cable slot
+        if side == 'L': pcb -= cyl(h['band'][0]+BAND_L/2, h['band'][2]+4.0, PCB_B-1, PCB_T+1, 2.6)     # notification light hole
+        for px, py in posts: pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
+        M[f'pcb_{side}'] = [(pcb, PCB_C)]
+        # ---- keys ------------------------------------------------------------------------------
+        sw, sk, di, caps = [], [], [], []
+        notch = cyl(sx, sy, PCB_T, PCB_T+CAP_Z1+1, NOTCH_R) if STICK_OPEN == 'round' else extrude(Pos(sx, sy, PCB_T)*RegularPolygon(12.5/math.sqrt(3), 6, rotation=30), amount=CAP_Z1+1)
+        for k in h['keys']:
+            T, r = socket_and_diode(k, m)
+            R = lambda shape: Pos(k['x'], k['y'], 0)*Rot(0, 0, k['rot'])*shape
+            body = (R(box(-6.9, 6.9, -6.9, 6.9, PCB_T, PCB_T+SW_LO)) + R(box(-7.5, 7.5, -7.5, 7.5, PCB_T+SW_LO, PCB_T+SW_FL))
+                    + R(box(-6.4, 6.4, -6.4, 6.4, PCB_T+SW_FL, PCB_T+SW_TOP)) + R(box(-2.2, 2.2, -2.2, 2.2, PCB_T+SW_TOP, PCB_T+SW_STEM))
+                    + R(cyl(0, 0, PCB_B-1.05, PCB_T, 2.4)))
+            sw.append((body, SWC))
+            a, b = sorted((m*-2.0, m*7.0)); c_, d_ = sorted((m*2.5, m*7.0))
+            sk.append((R(box(a, b, 3.7, 8.2, PCB_B-SOCK_H, PCB_B)+box(c_, d_, 1.5, 3.8, PCB_B-SOCK_H, PCB_B)), SOCKC))
+            dxm = m*-8.0
+            di.append((R(Pos(dxm, -1.0, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9)), '#b5523b'))
+            cap = R(box(-k['w']/2, k['w']/2, -k['h']/2, k['h']/2, PCB_T+CAP_Z0, PCB_T+CAP_Z1)) - R(box(-k['w']/2+1.2, k['w']/2-1.2, -k['h']/2+1.2, k['h']/2-1.2, PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4))
+            if (k['lab'] == 'Esc' and ESC_SHAPE == 'hex') or (k['lab'] == 'L click' and LCLICK_SHAPE == 'hex'):
+                hr = HEX_AF/math.sqrt(3)
+                cap = R(extrude(Pos(0, 0, PCB_T+CAP_Z0)*RegularPolygon(hr, 6, rotation=30), amount=CAP_Z1-CAP_Z0)) - R(extrude(Pos(0, 0, PCB_T+CAP_Z0-1)*RegularPolygon(hr-1.4, 6, rotation=30), amount=CAP_Z1-CAP_Z0-0.4))
+            cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+0.3, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
+            if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
+            caps.append((cap, ACC if k['lab'] in ('L click', 'R click', 'Win/Mute') else CAPC))
+        M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
+        # ---- pointing stick: sensor on four printed posts, stick through the board, rubber cap ------
+        st = [(box(sx-6.6, sx+6.6, sy-11.0, sy+7.6, SENS_TOP-SENS_T, SENS_TOP), BLUE),
+              (box(sx-1.2, sx+1.2, sy-1.2, sy+1.2, SENS_TOP, SENS_TOP+1.0), CHIP),
+              (cyl(sx, sy, SENS_TOP+1.0, SENS_TOP+STICK_H, 1.0), METAL)]
+        M[f'stick_{side}'] = st
+        top = SENS_TOP+STICK_H
+        M[f'stick_cap_{side}'] = [(cyl(sx, sy, top-TP_CAP_IN, top-TP_CAP_IN+TP_CAP_H, TP_CAP_R) - cyl(sx, sy, top-TP_CAP_IN-1, top, 1.15), RED)]
+        # driver/adapter board: placeholder space on the floor, in front of the sensor, under the sockets
+        dy = sy-24.0
+        M[f'stick_driver_{side}'] = [(box(sx-11.5, sx+11.5, dy-7.25, dy+7.25, FLOOR, FLOOR+1.0), BLUE), (box(sx-8, sx+5, dy-4, dy+4, FLOOR+1.0, FLOOR+2.2), CHIP),
+                                     (box(sx-3.0, sx+3.0, dy+7.25, sy-11.0, SENS_TOP-SENS_T-0.12, SENS_TOP-SENS_T-0.0), '#c8913a')]
+        # ---- Pico, upside down under the band, soldered flat by its castellated edge ------------------------
+        py1 = y1-1.0; py0 = py1-51.0
+        M[f'pico_{side}'] = [(box(pico_x-10.5, pico_x+10.5, py0, py1, PCB_B-1.0, PCB_B), '#1d5c3c'),
+                             (box(pico_x-3.5, pico_x+3.5, py0+18, py0+25, PCB_B-1.9, PCB_B-1.0), CHIP),
+                             (box(pico_x-4.0, pico_x+4.0, py1-5.0, py1+1.3, PCB_B-3.7, PCB_B-1.0), METAL)]
+        # ---- USB-C link board on two posts by the inner wall ------------------------------------
+        L0, L1 = (lx-20.4, lx-0.3) if side == 'L' else (lx+0.3, lx+20.4)
+        cx0, cx1 = (L1-7.5, L1+0.0) if side == 'L' else (L0, L0+7.5)
+        M[f'usbc_{side}'] = [(box(L0, L1, ly-7.1, ly+7.1, FLOOR+0.0, FLOOR+1.6), '#222'), (box(cx0, cx1, ly-4.5, ly+4.5, FLOOR+1.6+0.3, FLOOR+1.6+3.5), METAL)]
+        # ---- screws ------------------------------------------------------------------------------------------
+        M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.5, PCB_T, 0.95), '#6f7478') for px, py in posts]
+        M[f'inserts_{side}'] = [(cyl(px, py, PCB_B-3.0, PCB_B-0.05, 1.6)-cyl(px, py, PCB_B-3.1, PCB_B, 1.0), GOLD) for px, py in posts]
+        # ---- top cover over the band (and the knob corner on the right) --------------------------------------
+        keys_area = unary_union([srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in h['keys']]).buffer(0.8, join_style=2)
+        cov = o.buffer(0.6, join_style=1).difference(keys_area)
+        cov = max(cov.geoms, key=lambda g: g.area) if cov.geom_type == 'MultiPolygon' else cov
+        cover = prism(cov, COVER_Z0, COVER_Z1)
+        # legs that stand on the board
+        for px, py in ((((bx0+bx1)/2, y0+20), ((bx0+bx1)/2, y1-2.5)) if side == 'R' else ()):
+            if cov.contains(SPoint(px, py)): cover += cyl(px, py, PCB_T, COVER_Z0+0.1, 1.6)
+        if side == 'L':
+            scx, scy = bx0+BAND_L/2, y1-2.0-31.4
+            cover -= box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z0-1, COVER_Z1+1)          # screen pocket
+            cover += box(scx-21.9, scx+21.9, scy-31.9, scy+31.9, COVER_Z0, COVER_Z1) - box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z0-1, COVER_Z1+1)
+            cover += (box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, PCB_T, COVER_Z1-1.67)
+                      - box(scx-19.0, scx+19.0, scy-29.0, scy+29.0, PCB_T-1, COVER_Z0+1) - box(scx-4, scx+4, scy+29, scy+32, PCB_T-1, COVER_Z0+1))   # screen frame
+            led = (scx, y0+4.0)               # centred under the screen (matches the hexagon-accent mockups)
+            cover -= cyl(bx0+35.0, y1-2.9, PCB_T-1, PCB_T+2.0, 2.1)          # room for the screw head under the frame
+            # notification light: hidden hexagon dot (owner 2026-12-29). From below, a hexagon pocket leaves a
+            # 0.6 mm skin of light-coloured print that the LED glows through; nothing shows when it is off
+            cover -= extrude(Pos(*led, COVER_Z0-1)*RegularPolygon(3.0, 6), amount=COVER_Z1-COVER_Z0+1-0.6)
+            M['screen'] = [(box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z1-1.67, COVER_Z1), '#cfd6d4'),
+                           (box(scx-17.64, scx+17.64, scy-29.4+1.0, scy+29.4+1.0, COVER_Z1-0.02, COVER_Z1+0.01), '#b9c2bf'),
+                           (box(scx-3.25, scx+3.25, scy+31.4, scy+33.0, COVER_Z1-1.67, COVER_Z1-1.55)+box(scx-3.25, scx+3.25, scy+32.88, scy+33.0, PCB_B-1.0, COVER_Z1-1.55), '#c8913a')]
+            ax = bx0+BAND_L-10.0
+            M['fpc_adapter'] = [(box(ax-8, ax+8, y1-21, y1-5, PCB_B-1.6, PCB_B), '#23537a'), (box(ax-4, ax+4, y1-9, y1-5.5, PCB_B-1.6-2.0, PCB_B-1.6), WHITE)]
+            M['led'] = [(cyl(*led, PCB_B-1.0, PCB_B, 2.9) + cyl(*led, PCB_B, PCB_B+5.8, 2.5) + Pos(led[0], led[1], PCB_B+5.8)*Sphere(2.5) - box(led[0]-3, led[0]+3, led[1]-3, led[1]+3, PCB_B+7.9, PCB_B+10), '#eef2f0'),
+                        (box(led[0]-0.25, led[0]+0.25, led[1]-1.9, led[1]+1.9, PCB_B-5.0, PCB_B-1.0), METAL)]
+        else:
+            kx, ky = h['knob']
+            cover -= cyl(kx, ky, COVER_Z0-1, COVER_Z1+1, 3.6)       # bushing goes through; its nut clamps the cover
+            cover -= box(kx-6.6, kx+6.6, ky-7.1, ky+7.1, COVER_Z0-1, COVER_Z0+1.2)                  # pocket over the encoder body
+            enc_top = PCB_T+6.5
+            M['encoder'] = [(box(kx-5.9, kx+5.9, ky-6.6, ky+6.6, PCB_T, enc_top), CHIP),
+                            (cyl(kx, ky, enc_top, enc_top+5.0, 3.5), METAL),
+                            (cyl(kx, ky, enc_top+5.0, enc_top+SHAFT, 3.0) - box(kx+1.5, kx+4, ky-4, ky+4, enc_top+SHAFT-7, enc_top+SHAFT+1), '#d6d8d9')]
+            # shaft cut 6 mm short so the knob sits low; knob bottom 0.8 mm over the cover
+            kz0 = COVER_Z1+0.8; bush = enc_top+5.0
+            M['encoder'].append((cyl(kx, ky, COVER_Z1, COVER_Z1+2.0, 5.0)-cyl(kx, ky, COVER_Z1-1, COVER_Z1+3, 3.55), METAL))     # M7 nut
+            body = cyl(kx, ky, kz0, kz0+KNOB_H, KNOB_R) if KNOB_SHAPE == 'round' else extrude(Pos(kx, ky, kz0)*RegularPolygon(KNOB_R*1.08, 6), amount=KNOB_H)
+            M['knob'] = [(body - cyl(kx, ky, kz0-1, bush+0.4, 5.6) - cyl(kx, ky, kz0-1, kz0+KNOB_H-1.2, 3.05), '#3a3c3f')]
+            M['encoder'][2] = (cyl(kx, ky, bush, kz0+KNOB_H-1.2, 3.0), '#d6d8d9')
+            if HAPTIC:   # Adafruit 2305 DRV2605L board above the board in the strip, Adafruit 1201 motor disc glued to the board near the thumbs
+                hx = (bx0+bx1)/2
+                M['haptic_driver'] = [(box(hx-8.9, hx+8.9, -40.0, -14.2, PCB_T+0.6, PCB_T+2.2), BLUE), (box(hx-3, hx+3, -36, -32, PCB_T+2.2, PCB_T+4.6), WHITE), (box(hx-3, hx+3, -22.2, -18.2, PCB_T+2.2, PCB_T+4.6), WHITE),
+                                      (cyl(hx-6.4, -16.5, PCB_T, PCB_T+0.6, 1.2)+cyl(hx+6.4, -37.7, PCB_T, PCB_T+0.6, 1.2), WHITE)]
+                M['haptic_motor'] = [(cyl(hx, y0+12.0, PCB_T, PCB_T+2.7, 5.0), METAL)]
+        M[f'cover_{side}'] = [(cover, COVER_C)]
+        M[f'magsafe_{side}'] = [(cyl(*ring_c, 0.05, 0.75, 28.0) - cyl(*ring_c, 0, 0.8, 23.0), '#9aa0a4')]
+    return M
+
+if __name__ == '__main__':
+    M = build()
+    for k, v in M.items():
+        print(k, len(v), round(sum(s.volume for s, _ in v)))
