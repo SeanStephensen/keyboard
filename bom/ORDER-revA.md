@@ -21,6 +21,9 @@ Doesn't depend on key spacing or the board design.
 2,PEC11L-4220F-S0015-ND,K1-ELEC007 Lim knob encoder
 100,1N4148FS-ND,K1-ELEC008 Lim key diode
 3,1528-2873-ND,K1-ELEC011 Lim USB-C breakout
+1,1528-1346-ND,K1-ELEC010 Lim haptic driver
+1,1528-1177-ND,K1-ELEC013 Lim haptic motor
+2,1830-1014-ND,K1-ELEC009 Lim notification light
 ```
 Subtotal about CAD 114 + 12 % tax (96 before the haptic tick and light, 2026-12-29).
 
