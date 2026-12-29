@@ -1,7 +1,7 @@
 # Lim Rev A: staged order (2026-12-26)
-Owner decisions (2026-12-26): keep the screen and both sticks, limit about CAD 450 landed; no factory assembly, easy through-hole parts. Nothing is ordered until the owner places it. *Stored copy* = cached shop page from the date shown; check stock in the cart.
+Owner decisions (2026-12-26): keep the screen and both sticks, limit about CAD 450 landed; no factory assembly, easy through-hole parts. Nothing is ordered until the owner has approved Lim's 3D design review page (owner, 2026-12-28) and places the order. *Stored copy* = cached shop page from the date shown; check stock in the cart.
 
-## Stage 1: buy now
+## Stage 1: first order, once the 3D design review is approved
 Doesn't depend on key spacing or the board design.
 
 **DigiKey.ca, on the same order as the alarm clock (free shipping over CAD 100).** Customer Reference = K1 + BOM number.
