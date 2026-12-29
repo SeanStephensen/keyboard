@@ -22,7 +22,7 @@ Doesn't depend on key spacing or the board design.
 100,1N4148FS-ND,K1-ELEC008 Lim key diode
 3,1528-2873-ND,K1-ELEC011 Lim USB-C breakout
 ```
-Subtotal about CAD 96 + 12 % tax.
+Subtotal about CAD 114 + 12 % tax (96 before the haptic tick and light, 2026-12-29).
 
 **On hold until the 3D design review is approved (owner, 2026-12-29, no waiver). holykeebs: 2 pointing-stick modules**, USD 35 each ([page](https://reach.dog/shop/holykeebs/products/trackpoint-module)). This is the longest lead: about a 10-day build queue plus 10–15 days from Israel via Belgium. Free shipping over USD 100; tax plus about CAD 10 handling on delivery. Landed about CAD 135–155. Order them the same day the review page is approved: about 3–4 weeks to arrive.
 
