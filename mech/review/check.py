@@ -73,8 +73,17 @@ for side in 'LR':
     housings = [model.srect(k['x'], k['y'], 15.0, 15.0, k['rot']) for k in h['keys']]
     rod = min(Point(sx, sy).distance(q) for q in housings) - 1.0
     cap = min(Point(sx, sy).distance(q) for q in rects) - model.TP_CAP_R
-    depth = max(model.NOTCH_R - Point(sx, sy).distance(q.exterior) if Point(sx, sy).distance(q) == 0 else model.NOTCH_R - Point(sx, sy).distance(q) for q in rects)
-    o = dict(stick_rod_to_switch_flange=round(rod, 2), stick_cap_to_uncut_caps=round(cap, 2), notch_depth_max=round(depth, 2),
+    opening = model.stick_opening(sx, sy)
+    depth = max(q.intersection(opening).bounds[2]-q.intersection(opening).bounds[0] if q.intersects(opening) else 0 for q in rects)
+    o_clear = Point(sx, sy).distance(opening.exterior) - model.TP_CAP_R
+    caps = []
+    for k in h['keys']:
+        ol = model.accent_outline(k)
+        q = model.affinity.translate(model.affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']) if ol is not None else model.srect(k['x'], k['y'], k['w'], k['h'], k['rot'])
+        caps.append((k['lab'], q, ol is not None))
+    acc_gap = {lab: round(min(q.distance(q2) for l2, q2, _ in caps if l2 != lab), 2) for lab, q, a in caps if a}
+    sq_gap = round(min(q.distance(q2) for (l1, q, a), (l2, q2, b) in itertools.combinations(caps, 2) if not a and not b), 2)
+    o = dict(stick_rod_to_switch_flange=round(rod, 2), stick_cap_to_uncut_caps=round(cap, 2), notch_depth_max=round(depth, 2), stick_cap_to_opening=round(o_clear, 2), accent_gap=acc_gap, square_cap_gap=sq_gap,
              stick_cap_top_above_keys=round(model.SENS_TOP+model.STICK_H-model.TP_CAP_IN+model.TP_CAP_H-(model.PCB_T+model.CAP_Z1), 2),
              key_top=round(model.PCB_T+model.CAP_Z1, 1))
     if h['knob']:

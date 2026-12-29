@@ -44,7 +44,7 @@ probs = [
       t2='If you pick the mirrored left half (concept B) in the iPad test, one reversible design works again.'),
  dict(t='Keys around each stick need a cut-out', lvl='Proposed', p=['keycaps_R', 'stick_cap_R', 'stick_R'], view=[0.3, -0.6, 1], explode=0,
       d=f'The rubber cap is about 7 mm across and sits where four keycaps meet. It would overlap them by {-c["R"]["stick_cap_to_uncut_caps"]:.1f} mm.',
-      s=f'Those four caps are printed with a cut-out up to {c["R"]["notch_depth_max"]:.1f} mm deep (round, or a hexagon as an accent option), 0.8 mm clear of the cap. The stick itself passes the switch housings with {c["R"]["stick_rod_to_switch_flange"]:.2f} mm to spare.' +
+      s=f'Those four caps share a hexagon opening 12.5 mm across flats (your accent pick, 29 December), its top and bottom points set on the gaps between keys. The rubber cap is {c["R"]["stick_cap_to_opening"]:.1f} mm clear of the opening all round. The stick itself passes the switch housings with {c["R"]["stick_rod_to_switch_flange"]:.2f} mm to spare.' +
         (' At 18 \u00d7 17 that is almost nothing: the stick has to sit exactly where drawn.' if narrow else '')),
  dict(t='The stick has to sit lower than the kit\u2019s stick is long', lvl='Solved in the model, needs the kit to confirm', p=['stick_R', 'stick_cap_R', 'tray_R'], view=[1, -0.3, 0.25], slice=['x', None],
       d='The 11.5 mm stick, mounted under the board, would put its cap about 4 mm above the keys.',
@@ -63,6 +63,9 @@ probs = [
  dict(t='Heights are estimates until we hold one switch', lvl='Open', p=['switches_R', 'keycaps_R'], view=[1, -0.5, 0.4],
       d='Kailh doesn\u2019t publish a readable drawing of the Choc v2 heights, and the keycaps are our own print. The model uses 5.5 mm for the switch and 7 mm to the cap top, which gives 16 mm to the key tops.',
       s='Approve the layout and parts here; the case and caps get their final heights from a switch in hand. They are printed, so nothing has to be re-ordered.'),
+ dict(t='Hexagon accents: the slanted sides cut across the switch', lvl='Doesn\u2019t fit yet', p=['keycaps_L', 'switches_L'], view=[-0.5, -0.6, 0.5],
+      d='Escape and left click are square against their neighbours with a hexagon point on the open edge (your pick, 29 December). Gaps to the next key are the same as between square caps. But the slanted sides start 5.2 mm from the middle of the cap, so they pass inside the corners of the switch housing: the housing corner shows under the slant, and the cap\u2019s side wall there would be 0.3 mm thick.',
+      s='Being settled with the hexagon-accent mockups. Either start the slants out past the housing corners (the point then sticks out about 4 mm instead of 1.4), or leave the slanted sides without a skirt so the housing corner shows below a thin edge.'),
  dict(t='Notification light: glow through a thin skin', lvl='Proposed', p=['led', 'cover_L', 'screen'], view=[0.2, -0.8, 0.9],
       d='The hidden hexagon only works if the light shows through the cover and the cover looks solid when it is off.',
       s='The cover is 0.6 mm thick over a 6 mm hexagon, printed in a light colour, with a diffused LED just under it. Print a small test piece first to set the thickness.'),

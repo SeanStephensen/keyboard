@@ -32,11 +32,30 @@ NOTCH_R = TP_CAP_R + 0.8                             # keycap cut-out around the
 SHAFT = 15.0                                         # PEC11L-4215F shaft length (proposed; the 4220F on the list has 20)
 BAND_L, BAND_R = 47.0, 25.0                          # inner band: left carries screen + Pico, right only the Pico
 GAP = 60.0                                           # space between the halves on the desk (just for the view)
-# Easy to change for the hexagon-accent trials: LIM_ESC=hex makes Escape a hexagon cap, LIM_KNOB=hex a hexagon knob
-ESC_SHAPE = os.environ.get('LIM_ESC', 'square'); KNOB_SHAPE = os.environ.get('LIM_KNOB', 'round')
-# LIM_LCLICK=hex: hexagon left-click cap; LIM_STICKCAPS=hex: hexagon opening 12.5 mm across flats around each stick
-LCLICK_SHAPE = os.environ.get('LIM_LCLICK', 'square'); STICK_OPEN = os.environ.get('LIM_STICKCAPS', 'round')
-HEX_AF = 16.4 if PITCH == '19' else 14.4            # hexagon cap across flats, points up, 0.5 mm from its neighbours
+# LIM_KNOB=hex makes the knob a hexagon (not chosen; the knob stays round)
+KNOB_SHAPE = os.environ.get('LIM_KNOB', 'round')
+# Hexagon accents (owner, 2026-12-29): Escape and left click are square against their neighbours with a hexagon
+# point on their open edge, and the stick openings are hexagons. LIM_ACCENTS=plain gives square caps and round openings.
+ACCENTS = os.environ.get('LIM_ACCENTS', 'hex')
+
+def accent_outline(k):
+    """Plan outline of a keycap in its own frame (x right, y away from the typist), or None for a plain cap."""
+    W, H = k['w']/2, k['h']/2; r3 = math.sqrt(3)
+    if ACCENTS != 'hex': return None
+    if k['lab'] == 'Esc':       # open edge on the outer (left) side
+        return SPoly([(W, H), (-H/r3, H), (-2*H/r3, 0), (-H/r3, -H), (W, -H)])
+    if k['lab'] == 'L click':   # open edge towards the typist
+        return SPoly([(-W, H), (W, H), (W, -W/r3), (0, -2*W/r3), (-W, -W/r3)])
+    return None
+
+def stick_opening(sx, sy):
+    """Opening in the caps around a stick: hexagon 12.5 mm across flats, points up, with the top and bottom points
+    moved by half the stagger step so they land on the gaps between keys. Round if accents are off."""
+    if ACCENTS != 'hex': return SPoint(sx, sy).buffer(NOTCH_R, 64)
+    r = 12.5/math.sqrt(3); d = (G.HALF_STAGGER[2]-G.HALF_STAGGER[1])/2
+    pts = [(r*math.cos(math.radians(a)), r*math.sin(math.radians(a))) for a in (90, 30, -30, -90, -150, 150)]
+    pts[0] = (pts[0][0]-d, pts[0][1]); pts[3] = (pts[3][0]+d, pts[3][1])
+    return SPoly([(sx+x, sy+y) for x, y in pts])
 KNOB_R, KNOB_H = 10.5, 8.0
 HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
 
@@ -85,6 +104,9 @@ def half(side):
 def outline(h):
     """Shapely outline of the board (and the tray's inside, 1 mm bigger)."""
     shapes = [srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in h['keys']]
+    for k in h['keys']:
+        ol = accent_outline(k)
+        if ol is not None: shapes.append(affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']).buffer(0.5, join_style=2))
     bx0, bx1, y0, y1 = h['band']; shapes.append(sbox(bx0, y0, bx1, y1))
     if h['knob']: shapes.append(SPoint(*h['knob']).buffer(13.5))
     u = unary_union(shapes).buffer(2.0, join_style=1).buffer(-2.0, join_style=1)
@@ -142,7 +164,7 @@ def build():
         M[f'pcb_{side}'] = [(pcb, PCB_C)]
         # ---- keys ------------------------------------------------------------------------------
         sw, sk, di, caps = [], [], [], []
-        notch = cyl(sx, sy, PCB_T, PCB_T+CAP_Z1+1, NOTCH_R) if STICK_OPEN == 'round' else extrude(Pos(sx, sy, PCB_T)*RegularPolygon(12.5/math.sqrt(3), 6, rotation=30), amount=CAP_Z1+1)
+        notch = prism(stick_opening(sx, sy), PCB_T, PCB_T+CAP_Z1+1)
         for k in h['keys']:
             T, r = socket_and_diode(k, m)
             R = lambda shape: Pos(k['x'], k['y'], 0)*Rot(0, 0, k['rot'])*shape
@@ -155,9 +177,10 @@ def build():
             dxm = m*-8.0
             di.append((R(Pos(dxm, -1.0, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9)), '#b5523b'))
             cap = R(box(-k['w']/2, k['w']/2, -k['h']/2, k['h']/2, PCB_T+CAP_Z0, PCB_T+CAP_Z1)) - R(box(-k['w']/2+1.2, k['w']/2-1.2, -k['h']/2+1.2, k['h']/2-1.2, PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4))
-            if (k['lab'] == 'Esc' and ESC_SHAPE == 'hex') or (k['lab'] == 'L click' and LCLICK_SHAPE == 'hex'):
-                hr = HEX_AF/math.sqrt(3)
-                cap = R(extrude(Pos(0, 0, PCB_T+CAP_Z0)*RegularPolygon(hr, 6, rotation=30), amount=CAP_Z1-CAP_Z0)) - R(extrude(Pos(0, 0, PCB_T+CAP_Z0-1)*RegularPolygon(hr-1.4, 6, rotation=30), amount=CAP_Z1-CAP_Z0-0.4))
+            ol = accent_outline(k)
+            if ol is not None:
+                ol = affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y'])
+                cap = prism(ol, PCB_T+CAP_Z0, PCB_T+CAP_Z1) - prism(ol.buffer(-1.2, join_style=2), PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4)
             cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+0.3, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
             if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
             caps.append((cap, ACC if k['lab'] in ('L click', 'R click', 'Win/Mute') else CAPC))
