@@ -19,14 +19,16 @@ FLOOR = 2.0            # printed floor
 CAV = 5.5              # floor top to board underside: sockets 1.8, stick sensor, Pico upside down
 PCB_B = FLOOR + CAV    # board underside, z 7.5
 PCB_T = PCB_B + 1.6    # board top, z 9.1
-SW_LO, SW_FL, SW_TOP, SW_STEM = 2.2, 3.0, 5.0, 5.5   # Choc: lower housing, flange, top housing, stem top above the board (est.)
-CAP_Z0, CAP_Z1 = 3.4, 7.0                            # printed keycap skirt bottom and top above the board (est.)
+SW_LO, SW_FL, SW_TOP, SW_STEM = 2.2, 3.0, 5.0, 8.0   # stem stands 3 mm above the top housing so it can travel 2.8   # Choc: lower housing, flange, top housing, stem top above the board (est.)
+CAP_Z0, CAP_Z1 = 5.9, 9.4                            # keycap skirt bottom and top above the board (est.): at full press the
+                                                     # skirt stops just above the flange and the top plate just above the housing
 WALL_TOP = PCB_T + 2.0                               # tray wall top
 COVER_Z0, COVER_Z1 = PCB_T + 5.5, PCB_T + CAP_Z1     # top cover over the band and knob area
 SOCK_H = 1.8                                         # Kailh hot-swap socket height (est.)
 STICK_H = 11.5                                       # Sprintek SK8707-01-005 M2 stick, from the sensor board top (datasheet)
 SENS_T = 1.0                                         # sensor board thickness (est.)
-SENS_TOP = PCB_T + CAP_Z1 - STICK_H                  # stick top level with the key tops, so the cap sits 1 mm proud
+SENS_TOP = FLOOR + 1.6                               # sensor board top: 0.6 mm over the floor, below the sockets and diodes
+STICK_X = PCB_T + CAP_Z1 - SENS_TOP - STICK_H        # M2 extension needed so the stick top is level with the key tops (cap 1 mm proud)
 TP_CAP_R, TP_CAP_H, TP_CAP_IN = 3.5, 3.5, 2.5        # rubber cap: radius, height, depth the stick goes in (est.)
 NOTCH_R = TP_CAP_R + 0.8                             # keycap cut-out around the stick
 SHAFT = 15.0                                         # PEC11L-4215F shaft length (proposed; the 4220F on the list has 20)
@@ -37,16 +39,26 @@ KNOB_SHAPE = os.environ.get('LIM_KNOB', 'round')
 # Hexagon accents (owner, 2026-12-29): Escape and left click are square against their neighbours with a hexagon
 # point on their open edge, and the stick openings are hexagons. LIM_ACCENTS=plain gives square caps and round openings.
 ACCENTS = os.environ.get('LIM_ACCENTS', 'hex')
+SLANT = 10.05      # est.: depends on the switch's top-housing size; measure on a real switch before printing
 
 def accent_outline(k):
     """Plan outline of a keycap in its own frame (x right, y away from the typist), or None for a plain cap."""
     W, H = k['w']/2, k['h']/2; r3 = math.sqrt(3)
+    A = SLANT   # slanted sides at 60 degrees, this far from the key centre: housing corner 8.75 + 0.3 clearance + 1.0 wall
     if ACCENTS != 'hex': return None
     if k['lab'] == 'Esc':       # open edge on the outer (left) side
-        return SPoly([(W, H), (-H/r3, H), (-2*H/r3, 0), (-H/r3, -H), (W, -H)])
+        return SPoly([(W, H), (-(2*A-H)/r3, H), (-2*A/r3, 0), (-(2*A-H)/r3, -H), (W, -H)])
     if k['lab'] == 'L click':   # open edge towards the typist
-        return SPoly([(-W, H), (W, H), (W, -W/r3), (0, -2*W/r3), (-W, -W/r3)])
+        return SPoly([(-W, H), (W, H), (W, -(2*A-W)/r3), (0, -2*A/r3), (-W, -(2*A-W)/r3)])
     return None
+
+def slant_edges(ol):
+    """The two slanted edges of an accent outline (the ones that are neither horizontal nor vertical)."""
+    from shapely.geometry import LineString
+    c = list(ol.exterior.coords); out = []
+    for p, q in zip(c, c[1:]):
+        if abs(p[0]-q[0]) > 0.01 and abs(p[1]-q[1]) > 0.01: out.append(LineString([p, q]))
+    return out
 
 def stick_opening(sx, sy):
     """Opening in the caps around a stick: hexagon 12.5 mm across flats, points up, with the top and bottom points
@@ -180,22 +192,25 @@ def build():
             ol = accent_outline(k)
             if ol is not None:
                 ol = affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y'])
-                cap = prism(ol, PCB_T+CAP_Z0, PCB_T+CAP_Z1) - prism(ol.buffer(-1.2, join_style=2), PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4)
-            cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+0.3, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
+                cap = prism(ol, PCB_T+CAP_Z0, PCB_T+CAP_Z1) - prism(ol.buffer(-1.0, join_style=2), PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4)
+                # on the slanted sides the skirt stops just above the 15 x 15 flange at full press (travel 2.8 mm)
+                band = unary_union([e.buffer(3.0, cap_style=2) for e in slant_edges(ol)]).intersection(ol.buffer(0.5))
+                cap -= prism(band, PCB_T+CAP_Z0-1, PCB_T+SW_FL+2.8+0.1)
+            cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+3.0, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
             if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
             caps.append((cap, ACC if k['lab'] in ('L click', 'R click', 'Win/Mute') else CAPC))
         M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
         # ---- pointing stick: sensor on four printed posts, stick through the board, rubber cap ------
         st = [(box(sx-6.6, sx+6.6, sy-11.0, sy+7.6, SENS_TOP-SENS_T, SENS_TOP), BLUE),
               (box(sx-1.2, sx+1.2, sy-1.2, sy+1.2, SENS_TOP, SENS_TOP+1.0), CHIP),
-              (cyl(sx, sy, SENS_TOP+1.0, SENS_TOP+STICK_H, 1.0), METAL)]
+              (cyl(sx, sy, SENS_TOP+1.0, SENS_TOP+STICK_H+STICK_X, 1.0), METAL)]
         M[f'stick_{side}'] = st
-        top = SENS_TOP+STICK_H
+        top = SENS_TOP+STICK_H+STICK_X
         M[f'stick_cap_{side}'] = [(cyl(sx, sy, top-TP_CAP_IN, top-TP_CAP_IN+TP_CAP_H, TP_CAP_R) - cyl(sx, sy, top-TP_CAP_IN-1, top, 1.15), RED)]
         # driver/adapter board: placeholder space on the floor, in front of the sensor, under the sockets
         dy = sy-24.0
         M[f'stick_driver_{side}'] = [(box(sx-11.5, sx+11.5, dy-7.25, dy+7.25, FLOOR, FLOOR+1.0), BLUE), (box(sx-8, sx+5, dy-4, dy+4, FLOOR+1.0, FLOOR+2.2), CHIP),
-                                     (box(sx-3.0, sx+3.0, dy+7.25, sy-11.0, SENS_TOP-SENS_T-0.12, SENS_TOP-SENS_T-0.0), '#c8913a')]
+                                     (box(sx-3.0, sx+3.0, dy+7.25, sy-11.0, FLOOR+0.02, FLOOR+0.14), '#c8913a')]
         # ---- Pico, upside down under the band, soldered flat by its castellated edge ------------------------
         py1 = y1-1.0; py0 = py1-51.0
         M[f'pico_{side}'] = [(box(pico_x-10.5, pico_x+10.5, py0, py1, PCB_B-1.0, PCB_B), '#1d5c3c'),
@@ -222,6 +237,7 @@ def build():
             cover += box(scx-21.9, scx+21.9, scy-31.9, scy+31.9, COVER_Z0, COVER_Z1) - box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z0-1, COVER_Z1+1)
             cover += (box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, PCB_T, COVER_Z1-1.67)
                       - box(scx-19.0, scx+19.0, scy-29.0, scy+29.0, PCB_T-1, COVER_Z0+1) - box(scx-4, scx+4, scy+29, scy+32, PCB_T-1, COVER_Z0+1))   # screen frame
+            cover -= box(scx-3.5, scx+3.5, scy+31.3, scy+33.3, COVER_Z0-1, COVER_Z1-1.4)   # slot for the screen cable
             led = (scx, y0+4.0)               # centred under the screen (matches the hexagon-accent mockups)
             cover -= cyl(bx0+35.0, y1-2.9, PCB_T-1, PCB_T+2.0, 2.1)          # room for the screw head under the frame
             # notification light: hidden hexagon dot (owner 2026-12-29). From below, a hexagon pocket leaves a

@@ -84,7 +84,7 @@ for side in 'LR':
     acc_gap = {lab: round(min(q.distance(q2) for l2, q2, _ in caps if l2 != lab), 2) for lab, q, a in caps if a}
     sq_gap = round(min(q.distance(q2) for (l1, q, a), (l2, q2, b) in itertools.combinations(caps, 2) if not a and not b), 2)
     o = dict(stick_rod_to_switch_flange=round(rod, 2), stick_cap_to_uncut_caps=round(cap, 2), notch_depth_max=round(depth, 2), stick_cap_to_opening=round(o_clear, 2), accent_gap=acc_gap, square_cap_gap=sq_gap,
-             stick_cap_top_above_keys=round(model.SENS_TOP+model.STICK_H-model.TP_CAP_IN+model.TP_CAP_H-(model.PCB_T+model.CAP_Z1), 2),
+             stick_cap_top_above_keys=round(model.SENS_TOP+model.STICK_H+model.STICK_X-model.TP_CAP_IN+model.TP_CAP_H-(model.PCB_T+model.CAP_Z1), 2), stick_extension=round(model.STICK_X, 1),
              key_top=round(model.PCB_T+model.CAP_Z1, 1))
     if h['knob']:
         o['knob_to_caps_plan'] = round(min_gap_plan(h['knob'], 10.5, rects), 2)
