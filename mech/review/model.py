@@ -26,9 +26,9 @@ CAP_Z0, CAP_Z1 = 5.9, 9.4                            # keycap skirt bottom and t
 COVER_Z0, COVER_Z1 = PCB_T + 5.5, PCB_T + 6.7       # top skin of the case, 1.2 mm, 13.6 mm above the desk; keys stand 2.7 mm proud
 WALL_TOP = COVER_Z0                                  # side walls run up to the skin
 SOCK_H = 1.8                                         # Kailh hot-swap socket height (est.)
-STICK_H = 11.5                                       # Sprintek SK8707-01-005 M2 stick, from the sensor board top (datasheet)
+STICK_H = 9.5                                        # Sprintek SK8707-01-006 M2 stick, 9.5 mm (datasheet); the -005's 11.5 mm needs a 4 mm minimum standoff and ends up too tall
 SENS_T = 1.0                                         # sensor board thickness (est.)
-SENS_TOP = PCB_B - SOCK_H - 0.2                      # sensor board top: just below the sockets
+SENS_TOP = PCB_B - SOCK_H - 0.7                      # sensor board top: below the sockets, 0.6 mm over the floor, so a 4 mm standoff fits
 STICK_X = PCB_T + CAP_Z1 - SENS_TOP - STICK_H        # M2 extension needed so the stick top is level with the key tops (cap 1 mm proud)
 TP_CAP_R, TP_CAP_H, TP_CAP_IN = 3.5, 3.5, 2.5        # rubber cap: radius, height, depth the stick goes in (est.)
 NOTCH_R = TP_CAP_R + 0.8                             # keycap cut-out around the stick
@@ -219,7 +219,16 @@ def keyfree(h):
 _keyfree_18 = {'L': dict(ctl=(28.9, 8.6), sdrv=(31.5, 39.0), host=(13.4, 0.0)),
                'R': dict(ctl=(-12.4, 24.5))}
 
+LABEL_19 = {'L': (-84.0, 17.0), 'R': (95.0, 19.0)}      # serial label centres, page coords (Vak sticker thread, 2026-12-30)
+LABEL_18 = {'L': (-84.15, 7.0), 'R': (90.0, 16.0)}
 MAGSAFE_D = 56.6     # outside recess diameter; owner to measure his MagSafe mounts (hex thread, 2026-12-30)
+
+def ramp_cut(cx, cy, dx, dy, w, a, b, dep):
+    """Slide-off ramp under a recess (owner approved, 2026-12-30): full depth to a mm from the centre along (dx, dy)
+    in world x/y, fading to nothing at b mm, w mm wide (hex thread's ramp() in scene8.py)."""
+    f = Plane.XZ * Polygon((0, -1), (b + 0.5, -1), (b, 0), (a, dep), (0, dep), align=None)
+    sol = extrude(f, amount=w/2, both=True)
+    return sol.rotate(Axis.Z, math.degrees(math.atan2(dy, dx))).translate((cx, cy, 0))
 
 def ring_centre(h, posts, mags, sx, sy, main_out):
     """MagSafe ring (54 x 46 x 1.5) centre: as near the stick as possible, with the stick sensor inside the ring's hole
@@ -244,7 +253,7 @@ def _keyfree(h):
                     sdrv=(31.5, 36.2),                       # stick driver on the floor under the board
                     mag=[(-3.5, -3.5), (-88.0, 56.0)])       # foot magnets: inner back (under the 5 key), outer front
     return dict(ctl=(-13.1, 30.0, 'v', None), link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 23.5), sdrv_top=True, hap=(-9.1, 58.4), mot=(-11.0, 42.0),
-                mag=[(-15.0, -6.0), (112.0, 47.0)])
+                mag=[(-15.7, -3.5), (112.0, 47.0)])
 
 def build():
     M = {}
@@ -266,7 +275,8 @@ def build():
         ring_c = ring_centre(h, posts, [Wp(*p) for p in spots['mag']], sx, sy, main_out)
         tray += cyl(*ring_c, FLOOR-0.1, 2.7, MAGSAFE_D/2+0.2) - cyl(*ring_c, FLOOR-0.2, 2.8, 22.5)
         tray -= cyl(*ring_c, 1.2, 2.8, 27.2) - cyl(*ring_c, 1.1, 2.9, 22.8)          # pocket for the ring, from inside
-        tray -= cyl(*ring_c, -0.1, 0.6, MAGSAFE_D/2)                                          # shallow recess outside
+        tray -= cyl(*ring_c, -0.1, 0.6, MAGSAFE_D/2)
+        tray -= ramp_cut(*ring_c, 1 if side == 'R' else -1, 0, MAGSAFE_D, 20.0, 42.0, 0.6)    # slides off towards the outer edge                                          # shallow recess outside
         # ---- thumb end: the same sheet bent down; floor, walls, board ---------------------------------------
         tt, to, zf0, tout = thumb_tray_local(h)
         # open the main shell's wall along the fold, where it joins the bent thumb part
@@ -356,9 +366,15 @@ def build():
             mx_, my_ = Wp(*mp); tray += cyl(mx_, my_, FLOOR-0.1, 2.5, 4.2) - cyl(mx_, my_, 1.0, 2.6, 3.05)   # 0.4 recess + 0.6 skin under a 6 x 1.5 disc
             mags.append((cyl(mx_, my_, 1.0, 2.5, 3.0), METAL))
             tray -= cyl(mx_, my_, 1.0, 2.6, 3.05)
-            rw, rd = (14.4, 11.4) if i_ == 1 else (14.4, 6.4)      # flat 0.4 mm recess outside (hex thread's sizes); ramps not drawn
+            rw, rd = (14.4, 11.4) if i_ == 1 else (6.4, 14.4)      # flat 0.4 mm recess outside (hex thread's sizes); ramps not drawn
             tray -= box(mx_-rw/2, mx_+rw/2, my_-rd/2, my_+rd/2, -0.1, 0.4)
+            sg = 1 if side == 'R' else -1
+            tray -= ramp_cut(mx_, my_, 0, 1, 14.4, 5.0, 11.5, 0.4) if i_ == 1 else ramp_cut(mx_, my_, sg, 0, 14.4, 2.5, 9.0, 0.4)
         M[f'foot_magnets_{side}'] = mags
+        # serial label: the Vak sticker, a hexagon pointing back and front, 13.9 mm centre to point, corners R0.8, 0.3 mm deep
+        lx, ly = Wp(*(LABEL_19 if PITCH == '19' else LABEL_18)[side])
+        hexl = SPoly([(lx + 13.9*math.sin(math.radians(60*i)), ly + 13.9*math.cos(math.radians(60*i))) for i in range(6)]).buffer(-0.8, join_style=1).buffer(0.8, join_style=1)
+        tray -= prism(hexl, -0.1, 0.3)
         M[f'tray_{side}'] = [(tray, CASE_C)]
         # ---- screws ------------------------------------------------------------------------------------------
         M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.0, PCB_T, 0.95), '#6f7478') for px, py in posts]

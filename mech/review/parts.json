@@ -1,6 +1,6 @@
 {
- "rev": "Review model 1",
- "date": "29 December 2026",
+ "rev": "Review model 2",
+ "date": "30 December 2026",
  "groups": [
   "Case",
   "Boards",
@@ -16,7 +16,7 @@
    "g": "Case",
    "pn": "MECH001",
    "q": 1,
-   "what": "Printed bottom of each half: floor, walls, screw posts, the stick sensor posts and a round recess for a MagSafe ring underneath. Openings for the Pico USB port (back) and the USB-C link (inner side).",
+   "what": "Printed underside of the thin bent sheet: floor, walls, screw posts and the stick sensor posts, bending down 15° into the thumb cluster. Inside: a pocket that hides the MagSafe ring on a 0.6 mm skin, and two foot magnets. Outside: a shallow round recess for the stand and two shallow foot recesses (ramps not drawn yet).",
    "mat": "Printed PETG",
    "made": "3D printed (friend or local service)",
    "st": "proposed",
@@ -27,14 +27,16 @@
    ],
    "shop": "Friend’s printer",
    "price": "about 20 for both halves with the covers",
-   "stage": 3
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; print tolerances not tried yet"
   },
   "tray_R": {
    "n": "Tray, right",
    "g": "Case",
    "pn": "MECH001",
    "q": 1,
-   "what": "Printed bottom of each half: floor, walls, screw posts, the stick sensor posts and a round recess for a MagSafe ring underneath. Openings for the Pico USB port (back) and the USB-C link (inner side).",
+   "what": "Printed underside of the thin bent sheet: floor, walls, screw posts and the stick sensor posts, bending down 15° into the thumb cluster. Inside: a pocket that hides the MagSafe ring on a 0.6 mm skin, and two foot magnets. Outside: a shallow round recess for the stand and two shallow foot recesses (ramps not drawn yet).",
    "mat": "Printed PETG",
    "made": "3D printed (friend or local service)",
    "st": "proposed",
@@ -45,14 +47,16 @@
    ],
    "shop": "Friend’s printer",
    "price": "about 20 for both halves with the covers",
-   "stage": 3
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; print tolerances not tried yet"
   },
   "cover_L": {
-   "n": "Top cover, left",
+   "n": "Top skin, left",
    "g": "Case",
    "pn": "MECH001",
    "q": 1,
-   "what": "Printed cover over the parts beside the keys, level with the key tops. Left: holds the screen and hides the notification light under a 0.6 mm skin. Right: hides the Pico and the haptic tick, and the knob’s nut clamps it.",
+   "what": "Printed 1.2 mm top of the thin sheet, level everywhere and bent with the thumbs, with openings for every key and the stick. Left: hexagon screen window and the seven hidden lights under 0.6 mm thin spots. Right: the knob on a flat-top hexagon.",
    "mat": "Printed PETG",
    "made": "3D printed, light colour so the hidden light shows through",
    "st": "proposed",
@@ -61,14 +65,16 @@
     0,
     45
    ],
-   "stage": 3
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; 0.6 mm light spots need a test print"
   },
   "cover_R": {
-   "n": "Top cover, right",
+   "n": "Top skin, right",
    "g": "Case",
    "pn": "MECH001",
    "q": 1,
-   "what": "Printed cover over the parts beside the keys, level with the key tops. Left: holds the screen and hides the notification light under a 0.6 mm skin. Right: hides the Pico and the haptic tick, and the knob’s nut clamps it.",
+   "what": "Printed 1.2 mm top of the thin sheet, level everywhere and bent with the thumbs, with openings for every key and the stick. Left: hexagon screen window and the seven hidden lights under 0.6 mm thin spots. Right: the knob on a flat-top hexagon.",
    "mat": "Printed PETG",
    "made": "3D printed, light colour so the hidden light shows through",
    "st": "proposed",
@@ -77,14 +83,16 @@
     0,
     45
    ],
-   "stage": 3
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; 0.6 mm light spots need a test print"
   },
   "pcb_L": {
    "n": "Main board, left",
    "g": "Boards",
    "pn": "ELEC012",
    "q": 1,
-   "what": "Two-layer board, 1.6 mm. One design per half (see problem 1): left with the 47 mm screen band, right with a 25 mm strip for the Pico.",
+   "what": "Two-layer board, 1.6 mm, one design per half. A break-off tab carries the four thumb keys and is wired back across the bend. A notch clears the KB2040’s own USB-C.",
    "mat": "FR4",
    "made": "JLCPCB",
    "maker": "Own design (KiCad, not drawn yet)",
@@ -97,14 +105,16 @@
     0,
     10
    ],
-   "g_": null
+   "g_": null,
+   "basis": "ours",
+   "basisNote": "Our design, not drawn in KiCad yet"
   },
   "pcb_R": {
    "n": "Main board, right",
    "g": "Boards",
    "pn": "ELEC012",
    "q": 1,
-   "what": "Two-layer board, 1.6 mm. One design per half (see problem 1): left with the 47 mm screen band, right with a 25 mm strip for the Pico.",
+   "what": "Two-layer board, 1.6 mm, one design per half. A break-off tab carries the four thumb keys and is wired back across the bend. A notch clears the KB2040’s own USB-C.",
    "mat": "FR4",
    "made": "JLCPCB",
    "maker": "Own design (KiCad, not drawn yet)",
@@ -117,7 +127,9 @@
     0,
     10
    ],
-   "g_": null
+   "g_": null,
+   "basis": "ours",
+   "basisNote": "Our design, not drawn in KiCad yet"
   },
   "switches_L": {
    "n": "Switch, left",
@@ -140,7 +152,9 @@
     0,
     22
    ],
-   "g_": 67.2
+   "g_": 67.2,
+   "basis": "guessed",
+   "basisNote": "Footprint from a published library; heights guessed until one switch is in hand"
   },
   "switches_R": {
    "n": "Switch, right",
@@ -163,7 +177,9 @@
     0,
     22
    ],
-   "g_": 67.2
+   "g_": 67.2,
+   "basis": "guessed",
+   "basisNote": "Footprint from a published library; heights guessed until one switch is in hand"
   },
   "sockets_L": {
    "n": "Hot-swap socket, left",
@@ -184,7 +200,9 @@
     -6
    ],
    "est": true,
-   "flag": "Comes from China with the board order (already in the JLCPCB parcel, no extra shipping)."
+   "flag": "Comes from China with the board order (already in the JLCPCB parcel, no extra shipping).",
+   "basis": "guessed",
+   "basisNote": "Outline from a published footprint; 1.8 mm height guessed"
   },
   "sockets_R": {
    "n": "Hot-swap socket, right",
@@ -205,7 +223,9 @@
     -6
    ],
    "est": true,
-   "flag": "Comes from China with the board order (already in the JLCPCB parcel, no extra shipping)."
+   "flag": "Comes from China with the board order (already in the JLCPCB parcel, no extra shipping).",
+   "basis": "guessed",
+   "basisNote": "Outline from a published footprint; 1.8 mm height guessed"
   },
   "diodes_L": {
    "n": "Diode, left",
@@ -226,7 +246,9 @@
     0,
     -14
    ],
-   "g_": 7.28
+   "g_": 7.28,
+   "basis": "drawing",
+   "basisNote": "JEDEC DO-35 outline"
   },
   "diodes_R": {
    "n": "Diode, right",
@@ -247,14 +269,16 @@
     0,
     -14
    ],
-   "g_": 7.28
+   "g_": 7.28,
+   "basis": "drawing",
+   "basisNote": "JEDEC DO-35 outline"
   },
   "keycaps_L": {
    "n": "Keycap, left",
    "g": "Keys",
    "pn": "MECH002",
-   "q": 28,
-   "what": "Printed caps. The four around each stick share a hexagon opening; Escape (left) and the left click (right) are square against their neighbours with a hexagon point on the open edge (owner, 2026-12-29; see problem 8). Thumb caps will slope toward the thumb (slope not drawn yet).",
+   "q": 24,
+   "what": "Printed caps. Cut corners on the inner and outer columns; the four around each stick share a hexagon opening. Escape is square.",
    "mat": "Printed PETG",
    "made": "Friend’s printer",
    "st": "proposed",
@@ -264,14 +288,16 @@
     32
    ],
    "price": "about 8 filament for all",
-   "stage": 2
+   "stage": 2,
+   "basis": "ours",
+   "basisNote": "Our design; heights follow the switch guess"
   },
   "keycaps_R": {
    "n": "Keycap, right",
    "g": "Keys",
    "pn": "MECH002",
-   "q": 28,
-   "what": "Printed caps. The four around each stick share a hexagon opening; Escape (left) and the left click (right) are square against their neighbours with a hexagon point on the open edge (owner, 2026-12-29; see problem 8). Thumb caps will slope toward the thumb (slope not drawn yet).",
+   "q": 24,
+   "what": "Printed caps. Cut corners on the inner and outer columns; the four around each stick share a hexagon opening. Escape is square.",
    "mat": "Printed PETG",
    "made": "Friend’s printer",
    "st": "proposed",
@@ -281,7 +307,9 @@
     32
    ],
    "price": "about 8 filament for all",
-   "stage": 2
+   "stage": 2,
+   "basis": "ours",
+   "basisNote": "Our design; heights follow the switch guess"
   },
   "stick_L": {
    "n": "Pointing stick sensor, left",
@@ -291,7 +319,7 @@
    "what": "Sprintek SK8707 sensor with its stick, on four printed posts in the floor. The stick passes through a 5 mm hole in the board, between four keys.",
    "maker": "holykeebs pointing-stick module (Sprintek SK8707-01)",
    "made": "Sprintek, kit by holykeebs",
-   "src": "Sensor board and 4 holes at ±4.75 mm from the bR3iN/kicad_SK8707-01 footprints; stick 11.5 mm (Sprintek DS0046, -005 version)",
+   "src": "Sensor holes ±4.75 mm (bR3iN/kicad_SK8707-01); 9.5 mm M2 stick (-006) plus a 4 mm Sprintek extension 109-00091 (Sprintek SK8707-01 datasheet: the -005’s 11.5 mm stick needs at least 4 mm and would stand too tall)",
    "shop": "holykeebs",
    "link": "https://reach.dog/shop/holykeebs/products/trackpoint-module",
    "price": "USD 35 each (about CAD 135–155 landed for two)",
@@ -304,7 +332,9 @@
     -10
    ],
    "flag": "On hold until this review is approved (owner, 2026-12-29). Ships from Israel via Belgium, about 3–4 weeks. holykeebs doesn’t say which stick length it ships; the model assumes 11.5 mm.",
-   "g_": 2.0
+   "g_": 2.0,
+   "basis": "guessed",
+   "basisNote": "Sensor holes from a published footprint; stick length from the Sprintek datasheet text, but which version holykeebs ships is unknown"
   },
   "stick_R": {
    "n": "Pointing stick sensor, right",
@@ -314,7 +344,7 @@
    "what": "Sprintek SK8707 sensor with its stick, on four printed posts in the floor. The stick passes through a 5 mm hole in the board, between four keys.",
    "maker": "holykeebs pointing-stick module (Sprintek SK8707-01)",
    "made": "Sprintek, kit by holykeebs",
-   "src": "Sensor board and 4 holes at ±4.75 mm from the bR3iN/kicad_SK8707-01 footprints; stick 11.5 mm (Sprintek DS0046, -005 version)",
+   "src": "Sensor holes ±4.75 mm (bR3iN/kicad_SK8707-01); 9.5 mm M2 stick (-006) plus a 4 mm Sprintek extension 109-00091 (Sprintek SK8707-01 datasheet: the -005’s 11.5 mm stick needs at least 4 mm and would stand too tall)",
    "shop": "holykeebs",
    "link": "https://reach.dog/shop/holykeebs/products/trackpoint-module",
    "price": "USD 35 each (about CAD 135–155 landed for two)",
@@ -327,14 +357,16 @@
     -10
    ],
    "flag": "On hold until this review is approved (owner, 2026-12-29). Ships from Israel via Belgium, about 3–4 weeks. holykeebs doesn’t say which stick length it ships; the model assumes 11.5 mm.",
-   "g_": 2.0
+   "g_": 2.0,
+   "basis": "guessed",
+   "basisNote": "Sensor holes from a published footprint; stick length from the Sprintek datasheet text, but which version holykeebs ships is unknown"
   },
   "stick_driver_L": {
    "n": "Stick driver board and cable, left",
    "g": "Pointing sticks",
    "pn": "ELEC004",
    "q": 1,
-   "what": "Placeholder: the SK8707 driver board (23 × 14.5 mm from the footprint library) and its flat cable, lying on the floor in front of the sensor, under the sockets. holykeebs’ own adapter board may differ.",
+   "what": "Placeholder: the SK8707 driver board (23 × 14.5 mm) and its flat cable, on the floor under the board.",
    "made": "Sprintek / holykeebs",
    "st": "placeholder",
    "ex": [
@@ -343,14 +375,16 @@
     -16
    ],
    "src": "Driver board outline from bR3iN/kicad_SK8707-01",
-   "g_": 1.5
+   "g_": 1.5,
+   "basis": "guessed",
+   "basisNote": "Outline from a published footprint; holykeebs’ own board not drawn anywhere"
   },
   "stick_driver_R": {
    "n": "Stick driver board and cable, right",
    "g": "Pointing sticks",
    "pn": "ELEC004",
    "q": 1,
-   "what": "Placeholder: the SK8707 driver board (23 × 14.5 mm from the footprint library) and its flat cable, lying on the floor in front of the sensor, under the sockets. holykeebs’ own adapter board may differ.",
+   "what": "Placeholder: the SK8707 driver board (23 × 14.5 mm) and its flat cable, on top of the board under the skin.",
    "made": "Sprintek / holykeebs",
    "st": "placeholder",
    "ex": [
@@ -359,88 +393,62 @@
     -16
    ],
    "src": "Driver board outline from bR3iN/kicad_SK8707-01",
-   "g_": 1.5
+   "g_": 1.5,
+   "basis": "guessed",
+   "basisNote": "Outline from a published footprint; holykeebs’ own board not drawn anywhere"
   },
   "stick_cap_L": {
    "n": "Stick cap, left",
    "g": "Pointing sticks",
    "pn": "ELEC004",
    "q": 1,
-   "what": "Red rubber cap from the holykeebs kit. Set 1 mm above the key tops.",
-   "made": "holykeebs kit",
+   "what": "Black rubber cap, Sprintek 109-00060 (direct mount), bought from Sprintek with spares. Its height isn’t published, so the extension length is picked once one is in hand (0.5 mm steps).",
+   "made": "Sprintek",
    "est": true,
-   "src": "7 mm across, 3.5 mm tall (estimated)",
+   "src": "7 mm across, 3.5 mm tall (guessed)",
    "ex": [
     0,
     0,
     40
    ],
-   "g_": 0.2
+   "g_": 0.2,
+   "basis": "guessed",
+   "basisNote": "No height published for the black cap",
+   "maker": "Sprintek 109-00060, black",
+   "shop": "store.sprintek.com",
+   "price": "USD 1.00 each (1–9)",
+   "checked": "No stock or shipping shown",
+   "stage": 1
   },
   "stick_cap_R": {
    "n": "Stick cap, right",
    "g": "Pointing sticks",
    "pn": "ELEC004",
    "q": 1,
-   "what": "Red rubber cap from the holykeebs kit. Set 1 mm above the key tops.",
-   "made": "holykeebs kit",
+   "what": "Black rubber cap, Sprintek 109-00060 (direct mount), bought from Sprintek with spares. Its height isn’t published, so the extension length is picked once one is in hand (0.5 mm steps).",
+   "made": "Sprintek",
    "est": true,
-   "src": "7 mm across, 3.5 mm tall (estimated)",
+   "src": "7 mm across, 3.5 mm tall (guessed)",
    "ex": [
     0,
     0,
     40
    ],
-   "g_": 0.2
-  },
-  "pico_L": {
-   "n": "Raspberry Pi Pico, left",
-   "g": "Boards",
-   "pn": "ELEC003",
-   "q": 1,
-   "what": "Controller, one per half. Soldered upside down and flat under the band by its castellated edges; its micro-USB port meets the back wall (the host cable plugs into either half).",
-   "maker": "Raspberry Pi Pico SC0915 (RP2040)",
-   "made": "Raspberry Pi",
-   "src": "51 × 21 × 1 mm board (Pico datasheet); USB height estimated",
-   "shop": "DigiKey.ca",
-   "dk": "2648-SC0915CT-ND",
-   "price": "6.88",
-   "checked": "40,148 in stock (stored copy 2026-10-24)",
-   "stage": 1,
-   "ex": [
-    0,
-    0,
-    -18
-   ],
-   "g_": 3.0
-  },
-  "pico_R": {
-   "n": "Raspberry Pi Pico, right",
-   "g": "Boards",
-   "pn": "ELEC003",
-   "q": 1,
-   "what": "Controller, one per half. Soldered upside down and flat under the band by its castellated edges; its micro-USB port meets the back wall (the host cable plugs into either half).",
-   "maker": "Raspberry Pi Pico SC0915 (RP2040)",
-   "made": "Raspberry Pi",
-   "src": "51 × 21 × 1 mm board (Pico datasheet); USB height estimated",
-   "shop": "DigiKey.ca",
-   "dk": "2648-SC0915CT-ND",
-   "price": "6.88",
-   "checked": "40,148 in stock (stored copy 2026-10-24)",
-   "stage": 1,
-   "ex": [
-    0,
-    0,
-    -18
-   ],
-   "g_": 3.0
+   "g_": 0.2,
+   "basis": "guessed",
+   "basisNote": "No height published for the black cap",
+   "maker": "Sprintek 109-00060, black",
+   "shop": "store.sprintek.com",
+   "price": "USD 1.00 each (1–9)",
+   "checked": "No stock or shipping shown",
+   "stage": 1
   },
   "usbc_L": {
    "n": "USB-C link board, left",
    "g": "Boards",
    "pn": "ELEC011",
    "q": 1,
-   "what": "Joins the halves with an ordinary USB-C cable. Sits on the floor with its socket in the inner wall; four wires to the main board.",
+   "what": "Joins the halves with an ordinary USB-C cable. On top of the board under the skin, socket in the inner wall; four wires to the main board.",
    "maker": "Adafruit 4090 USB-C breakout",
    "made": "Adafruit",
    "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
@@ -454,14 +462,16 @@
     0,
     -22
    ],
-   "g_": 1.3
+   "g_": 1.3,
+   "basis": "maker page",
+   "basisNote": "Adafruit product page, not a drawing"
   },
   "usbc_R": {
    "n": "USB-C link board, right",
    "g": "Boards",
    "pn": "ELEC011",
    "q": 1,
-   "what": "Joins the halves with an ordinary USB-C cable. Sits on the floor with its socket in the inner wall; four wires to the main board.",
+   "what": "Joins the halves with an ordinary USB-C cable. On top of the board under the skin, socket in the inner wall; four wires to the main board.",
    "maker": "Adafruit 4090 USB-C breakout",
    "made": "Adafruit",
    "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
@@ -475,7 +485,9 @@
     0,
     -22
    ],
-   "g_": 1.3
+   "g_": 1.3,
+   "basis": "maker page",
+   "basisNote": "Adafruit product page, not a drawing"
   },
   "screws_L": {
    "n": "Screw, left",
@@ -492,7 +504,9 @@
     0,
     28
    ],
-   "mat": "Steel"
+   "mat": "Steel",
+   "basis": "maker page",
+   "basisNote": "Standard M2 sizes"
   },
   "screws_R": {
    "n": "Screw, right",
@@ -509,7 +523,9 @@
     0,
     28
    ],
-   "mat": "Steel"
+   "mat": "Steel",
+   "basis": "maker page",
+   "basisNote": "Standard M2 sizes"
   },
   "inserts_L": {
    "n": "Heat-set insert, left",
@@ -524,7 +540,9 @@
     0,
     -30
    ],
-   "mat": "Brass"
+   "mat": "Brass",
+   "basis": "guessed",
+   "basisNote": "Kit not picked; typical M2 insert"
   },
   "inserts_R": {
    "n": "Heat-set insert, right",
@@ -539,14 +557,16 @@
     0,
     -30
    ],
-   "mat": "Brass"
+   "mat": "Brass",
+   "basis": "guessed",
+   "basisNote": "Kit not picked; typical M2 insert"
   },
   "magsafe_L": {
    "n": "MagSafe ring, left",
    "g": "Fixings",
    "pn": "HW002",
    "q": 1,
-   "what": "Owner’s adhesive ring in a 0.8 mm recess under each half, for the magnetic stands. Size estimated (56 / 45 mm).",
+   "what": "Owner’s magnet ring (54 × 46 × 1.5 mm, steel backed, as sold by Total Element) glued inside the floor over a 0.6 mm skin, centred near the stick so the stick sensor sits in its hole. A 0.6 mm round recess outside (56.6 mm, to be measured) locates the stand.",
    "made": "Owner’s spares",
    "est": true,
    "ex": [
@@ -555,14 +575,16 @@
     -50
    ],
    "stage": 0,
-   "g_": 4
+   "g_": 4,
+   "basis": "maker page",
+   "basisNote": "Seller listing 54 × 46 × 1.5; your own rings not measured; stand diameter to measure (studio #120)"
   },
   "magsafe_R": {
    "n": "MagSafe ring, right",
    "g": "Fixings",
    "pn": "HW002",
    "q": 1,
-   "what": "Owner’s adhesive ring in a 0.8 mm recess under each half, for the magnetic stands. Size estimated (56 / 45 mm).",
+   "what": "Owner’s magnet ring (54 × 46 × 1.5 mm, steel backed, as sold by Total Element) glued inside the floor over a 0.6 mm skin, centred near the stick so the stick sensor sits in its hole. A 0.6 mm round recess outside (56.6 mm, to be measured) locates the stand.",
    "made": "Owner’s spares",
    "est": true,
    "ex": [
@@ -571,67 +593,32 @@
     -50
    ],
    "stage": 0,
-   "g_": 4
+   "g_": 4,
+   "basis": "maker page",
+   "basisNote": "Seller listing 54 × 46 × 1.5; your own rings not measured; stand diameter to measure (studio #120)"
   },
   "screen": {
    "n": "Screen",
    "g": "Screen, light and knob",
    "pn": "ELEC005",
    "q": 1,
-   "what": "2.7 in memory LCD, upright on the left half’s inner band, glass level with the key tops. Its cable is assumed to leave the back end and fold down through a slot.",
-   "maker": "Sharp LS027B7DH01A",
+   "what": "1.28 in memory LCD under a hexagon window in the left skin, beside 5 and T. Its ribbon folds under the glass to a connector on the board top.",
+   "maker": "Sharp LS013B7DH03",
    "made": "Sharp",
-   "src": "62.8 × 42.82 × 1.67 mm, active area 58.8 × 35.28 (Sharp datasheet); cable exit side to be checked",
+   "src": "26.6 × 30.3 × 0.75 mm glass, 128 × 128 (Sharp datasheet)",
    "shop": "DigiKey.ca",
-   "dk": "LS027B7DH01A",
-   "price": "47.00",
-   "checked": "4,087 in stock (2026-12-26)",
+   "dk": "LS013B7DH03",
+   "price": "19.88",
+   "checked": "31,882 in stock (2026-12-30)",
    "stage": 1,
    "ex": [
     0,
     0,
     60
    ],
-   "g_": 8
-  },
-  "fpc_adapter": {
-   "n": "Screen cable adapter",
-   "g": "Screen, light and knob",
-   "pn": "ELEC006",
-   "q": 1,
-   "what": "Placeholder: small board with the 10-pin 0.5 mm cable connector already fitted, so nothing fine-pitch to solder. Part picked with the board layout.",
-   "st": "placeholder",
-   "ex": [
-    0,
-    0,
-    -12
-   ],
-   "shop": "LCSC or Amazon.ca",
-   "price": "about 10 (est.)",
-   "stage": 3,
-   "g_": 1
-  },
-  "led": {
-   "n": "Notification light",
-   "g": "Screen, light and knob",
-   "pn": "ELEC009",
-   "q": 1,
-   "what": "Diffused RGB LED pushed up through the board from below, glowing through a 0.6 mm hexagon of thin print in the cover, centred under the screen (owner, 2026-12-29). Mute status can show here in software.",
-   "maker": "Inolux HV-5RGB60, 5 mm diffused, common cathode",
-   "made": "Inolux",
-   "src": "5 mm lens, 8.9 mm tall max (DigiKey)",
-   "shop": "DigiKey.ca",
-   "dk": "1830-1014-ND",
-   "price": "1.57",
-   "checked": "11,935 in stock (2026-12-29)",
-   "stage": 1,
-   "ex": [
-    0,
-    0,
-    -10
-   ],
-   "g_": 0.4,
-   "st": "proposed"
+   "g_": 8,
+   "basis": "drawing",
+   "basisNote": "Sharp datasheet"
   },
   "encoder": {
    "n": "Knob encoder",
@@ -653,7 +640,9 @@
     0,
     18
    ],
-   "g_": 3
+   "g_": 3,
+   "basis": "drawing",
+   "basisNote": "Bourns datasheet; body height guessed"
   },
   "knob": {
    "n": "Knob",
@@ -669,14 +658,16 @@
     0,
     48
    ],
-   "stage": 3
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design"
   },
   "haptic_driver": {
    "n": "Haptic driver board",
    "g": "Haptic tick",
    "pn": "ELEC010",
    "q": 1,
-   "what": "Drives the tick (owner, 2026-12-29: fitted in Rev A). 4.6 mm tall, too tall for under the board, so it stands on the board in the right strip under the cover.",
+   "what": "Drives the tick. Flat on the floor under the right board in a key-free spot, wired, no header.",
    "maker": "Adafruit 2305, DRV2605L breakout",
    "made": "Adafruit",
    "src": "25.8 × 17.8 × 4.6 mm (Adafruit)",
@@ -690,14 +681,16 @@
     0,
     26
    ],
-   "g_": 1.7
+   "g_": 1.7,
+   "basis": "maker page",
+   "basisNote": "Adafruit page"
   },
   "haptic_motor": {
    "n": "Haptic motor",
    "g": "Haptic tick",
    "pn": "ELEC013",
    "q": 1,
-   "what": "10 mm vibration disc stuck to the right board near the thumbs, so the tick is felt through the keys.",
+   "what": "10 mm vibration disc on the right board top near the thumbs, under the skin, so the tick is felt through the keys.",
    "maker": "Adafruit 1201 vibrating mini motor disc (ERM, 5 V)",
    "made": "Adafruit",
    "src": "10 mm across, 2.7 mm thick (Adafruit)",
@@ -711,15 +704,341 @@
     0,
     24
    ],
-   "g_": 0.9
+   "g_": 0.9,
+   "basis": "maker page",
+   "basisNote": "Adafruit page"
+  },
+  "controller_L": {
+   "n": "Controller, left",
+   "g": "Boards",
+   "pn": "ELEC003",
+   "q": 1,
+   "what": "Adafruit KB2040 (RP2040, 20 pins free), flat under the board on 2.5 mm headers, parts facing up. Its USB lines are wired to the computer socket in the back wall; its own USB-C is not used.",
+   "maker": "Adafruit KB2040 (5302)",
+   "made": "Adafruit",
+   "src": "35.0 × 17.8 × 4.9 mm (Adafruit)",
+   "shop": "DigiKey.ca",
+   "dk": "Adafruit 5302 (DigiKey part 15794634)",
+   "price": "about 12 (est.)",
+   "checked": "Listed at DigiKey; stock not checked from here",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -26
+   ],
+   "g_": 3.0,
+   "st": "proposed",
+   "basis": "maker page",
+   "basisNote": "Adafruit product page; header height ours"
+  },
+  "foot_magnets_L": {
+   "n": "Foot magnet, left",
+   "g": "Fixings",
+   "pn": "HW003",
+   "q": 2,
+   "what": "6 × 1.5 mm disc magnet in a floor pocket at each foot spot (outer front, inner back), on a 0.6 mm skin, under a 0.4 mm recess outside. The one desk foot snaps to either.",
+   "made": "Not picked yet",
+   "est": true,
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -45
+   ],
+   "stage": 1,
+   "g_": 0.3,
+   "basis": "guessed",
+   "basisNote": "6 × 1.5 disc, not picked yet"
+  },
+  "thumb_switches_L": {
+   "n": "Thumb switch, left",
+   "g": "Keys",
+   "pn": "ELEC001",
+   "q": 4,
+   "what": "Kailh Choc v2 silent (Deep Sea Mini Islet 43 g recommended). Housing sizes and heights here are estimates until one switch is in hand.",
+   "maker": "Kailh Choc v2 Deep Sea Mini (PG1353 family)",
+   "made": "Kailh",
+   "src": "Footprint: 5 mm centre hole, 15 × 15 mm top (ceoloide/ergogen footprint); heights estimated",
+   "size": "15 x 15 mm, stem top 8 above the board (est.)",
+   "shop": "keeb.io",
+   "link": "https://keeb.io/products/kailh-choc-v2-silent-low-profile-switches-mx-stem",
+   "price": "USD 0.70 each (USD 41.99 for 60)",
+   "checked": "Listed 2026-12-29, stock not shown",
+   "stage": 2,
+   "est": true,
+   "ex": [
+    0,
+    0,
+    22
+   ],
+   "g_": 67.2,
+   "basis": "guessed",
+   "basisNote": "As the other switches"
+  },
+  "thumb_sockets_L": {
+   "n": "Thumb hot-swap socket, left",
+   "g": "Keys",
+   "pn": "ELEC002",
+   "q": 4,
+   "what": "Kailh Choc socket under each switch, so switches pull out without soldering. Choc v1 and v2 share it.",
+   "maker": "Kailh CPG135001S30",
+   "made": "Kailh",
+   "src": "Outline from the ceoloide/ergogen Choc footprint; 1.8 mm height estimated",
+   "shop": "LCSC (ships with the JLCPCB boards)",
+   "dk": "C5333465",
+   "price": "about 0.30 each",
+   "stage": 3,
+   "ex": [
+    0,
+    0,
+    -6
+   ],
+   "est": true,
+   "flag": "Comes from China with the board order (already in the JLCPCB parcel, no extra shipping).",
+   "basis": "guessed",
+   "basisNote": "As the other sockets"
+  },
+  "thumb_keycaps_L": {
+   "n": "Thumb keycap, left",
+   "g": "Keys",
+   "pn": "MECH002",
+   "q": 4,
+   "what": "Printed full-hexagon thumb caps, four per side, on the 15° bent part.",
+   "mat": "Printed PETG",
+   "made": "Friend’s printer",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    32
+   ],
+   "price": "about 8 filament for all",
+   "stage": 2,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "thumb_board_L": {
+   "n": "Thumb board, left",
+   "g": "Boards",
+   "pn": "ELEC012",
+   "q": 1,
+   "what": "Break-off tab of the main board, tilted 15° with the thumb keys, wired back to the main board (5 wires).",
+   "mat": "FR4",
+   "made": "JLCPCB",
+   "maker": "Own design (KiCad, not drawn yet)",
+   "shop": "JLCPCB",
+   "price": "in the main board price",
+   "stage": 3,
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    10
+   ],
+   "g_": null,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "controller_R": {
+   "n": "Controller, right",
+   "g": "Boards",
+   "pn": "ELEC003",
+   "q": 1,
+   "what": "Adafruit KB2040 (RP2040, 20 pins free), flat under the board on 2.5 mm headers, parts facing up. Its own USB-C is not used.",
+   "maker": "Adafruit KB2040 (5302)",
+   "made": "Adafruit",
+   "src": "35.0 × 17.8 × 4.9 mm (Adafruit)",
+   "shop": "DigiKey.ca",
+   "dk": "Adafruit 5302 (DigiKey part 15794634)",
+   "price": "about 12 (est.)",
+   "checked": "Listed at DigiKey; stock not checked from here",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -26
+   ],
+   "g_": 3.0,
+   "st": "proposed",
+   "basis": "maker page",
+   "basisNote": "Adafruit product page; header height ours"
+  },
+  "foot_magnets_R": {
+   "n": "Foot magnet, right",
+   "g": "Fixings",
+   "pn": "HW003",
+   "q": 2,
+   "what": "6 × 1.5 mm disc magnet in a floor pocket at each foot spot (outer front, inner back), on a 0.6 mm skin, under a 0.4 mm recess outside. The one desk foot snaps to either.",
+   "made": "Not picked yet",
+   "est": true,
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -45
+   ],
+   "stage": 1,
+   "g_": 0.3,
+   "basis": "guessed",
+   "basisNote": "6 × 1.5 disc, not picked yet"
+  },
+  "thumb_switches_R": {
+   "n": "Thumb switch, right",
+   "g": "Keys",
+   "pn": "ELEC001",
+   "q": 4,
+   "what": "Kailh Choc v2 silent (Deep Sea Mini Islet 43 g recommended). Housing sizes and heights here are estimates until one switch is in hand.",
+   "maker": "Kailh Choc v2 Deep Sea Mini (PG1353 family)",
+   "made": "Kailh",
+   "src": "Footprint: 5 mm centre hole, 15 × 15 mm top (ceoloide/ergogen footprint); heights estimated",
+   "size": "15 x 15 mm, stem top 8 above the board (est.)",
+   "shop": "keeb.io",
+   "link": "https://keeb.io/products/kailh-choc-v2-silent-low-profile-switches-mx-stem",
+   "price": "USD 0.70 each (USD 41.99 for 60)",
+   "checked": "Listed 2026-12-29, stock not shown",
+   "stage": 2,
+   "est": true,
+   "ex": [
+    0,
+    0,
+    22
+   ],
+   "g_": 67.2,
+   "basis": "guessed",
+   "basisNote": "As the other switches"
+  },
+  "thumb_sockets_R": {
+   "n": "Thumb hot-swap socket, right",
+   "g": "Keys",
+   "pn": "ELEC002",
+   "q": 4,
+   "what": "Kailh Choc socket under each switch, so switches pull out without soldering. Choc v1 and v2 share it.",
+   "maker": "Kailh CPG135001S30",
+   "made": "Kailh",
+   "src": "Outline from the ceoloide/ergogen Choc footprint; 1.8 mm height estimated",
+   "shop": "LCSC (ships with the JLCPCB boards)",
+   "dk": "C5333465",
+   "price": "about 0.30 each",
+   "stage": 3,
+   "ex": [
+    0,
+    0,
+    -6
+   ],
+   "est": true,
+   "flag": "Comes from China with the board order (already in the JLCPCB parcel, no extra shipping).",
+   "basis": "guessed",
+   "basisNote": "As the other sockets"
+  },
+  "thumb_keycaps_R": {
+   "n": "Thumb keycap, right",
+   "g": "Keys",
+   "pn": "MECH002",
+   "q": 4,
+   "what": "Printed full-hexagon thumb caps, four per side, on the 15° bent part.",
+   "mat": "Printed PETG",
+   "made": "Friend’s printer",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    32
+   ],
+   "price": "about 8 filament for all",
+   "stage": 2,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "thumb_board_R": {
+   "n": "Thumb board, right",
+   "g": "Boards",
+   "pn": "ELEC012",
+   "q": 1,
+   "what": "Break-off tab of the main board, tilted 15° with the thumb keys, wired back to the main board (5 wires).",
+   "mat": "FR4",
+   "made": "JLCPCB",
+   "maker": "Own design (KiCad, not drawn yet)",
+   "shop": "JLCPCB",
+   "price": "in the main board price",
+   "stage": 3,
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    10
+   ],
+   "g_": null,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "host_usbc": {
+   "n": "Computer socket",
+   "g": "Boards",
+   "pn": "ELEC011",
+   "q": 1,
+   "what": "A third Adafruit 4090, on top of the left board under the skin, socket in the back wall about 10.7 mm above the desk. Wired to the KB2040’s USB pads.",
+   "maker": "Adafruit 4090 USB-C breakout",
+   "made": "Adafruit",
+   "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
+   "shop": "DigiKey.ca",
+   "dk": "1528-2873-ND",
+   "price": "about 4.30",
+   "checked": "4,433 in stock (UK page, 2026-12-26)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -22
+   ],
+   "g_": 1.3,
+   "st": "proposed",
+   "basis": "maker page",
+   "basisNote": "Adafruit product page"
+  },
+  "zif": {
+   "n": "Screen connector",
+   "g": "Screen, light and knob",
+   "pn": "ELEC012",
+   "q": 1,
+   "what": "Placeholder: 10-pin 0.5 mm flat-cable connector on the board top under the screen. Part picked with the board layout.",
+   "est": true,
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    40
+   ],
+   "stage": 1,
+   "g_": 0.2,
+   "basis": "guessed",
+   "basisNote": "Connector picked with the board layout"
+  },
+  "light_board": {
+   "n": "Hidden lights",
+   "g": "Screen, light and knob",
+   "pn": "ELEC009",
+   "q": 1,
+   "what": "Seven RGB lights, six around one, on a 23 mm disc held on two pegs under the left skin, turned 30°; they glow through 0.6 mm thin spots. Mute status can show here in software.",
+   "maker": "Adafruit NeoPixel Jewel (2226)",
+   "made": "Adafruit",
+   "src": "23 mm disc (Adafruit)",
+   "shop": "DigiKey.ca",
+   "price": "9.55",
+   "checked": "299 in stock (2026-12-30)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    30
+   ],
+   "g_": 1.0,
+   "st": "proposed",
+   "basis": "maker page",
+   "basisNote": "Adafruit page gives 23 mm; thickness guessed"
   }
  },
  "notModelled": [
-  [
-   "ELEC009",
-   "Three resistors per light",
-   "Too small to matter for fit; next to the light on the board."
-  ],
   [
    "HW001",
    "Wire and solder",
@@ -727,18 +1046,23 @@
   ],
   [
    "CBL001",
-   "USB-C cable between the halves, micro-USB host cable",
+   "USB-C cables (computer and between the halves)",
    "Owner’s spares."
   ],
   [
    "ELEC003, 007, 011",
-   "Spare Pico, encoder and USB-C board",
+   "Spare controller, encoder and USB-C board",
    "On the order as spares; see the savings note."
   ],
   [
    "ELEC002",
    "Spare sockets and switches",
    "Four spares each on the order."
+  ],
+  [
+   "HW004",
+   "Desk foot",
+   "Hex thread’s 14 × 12 × 6.6 mm block with a magnet; drawn on its own page, not here."
   ]
  ],
  "wires": [
