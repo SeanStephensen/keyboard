@@ -264,7 +264,7 @@
    -0.9
   ],
   "tools": "Small screwdriver, soldering iron",
-  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, thumb tab onto the bent part, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 6 screws from the board underside into the skin posts."
+  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, thumb tab onto the bent part, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 5 screws from the board underside into the skin posts."
  },
  {
   "title": "Floor plates in",
