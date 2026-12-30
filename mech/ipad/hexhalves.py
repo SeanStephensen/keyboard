@@ -44,8 +44,7 @@ def half(side,thumbs,mirrored=False):
     else: y0=min(ys)-13
     return ''.join(out),min(xs),max(xs),y0,max(ys)+13
 LT=['Bksp','Lower','Win/Mute','Raise']
-SHEETS=[(1,'hexagon keys, familiar direction',False,['Enter','Space','L click','R click']),
-        (2,'hexagon keys, left half mirrored',True,['Enter','Space','Click'])]
+SHEETS=[(1,'hexagon keys, familiar direction',False,['Enter','Space','L click','R click']),]   # sheet 2 (mirrored left) dropped by the owner, 2026-12-30
 out=[]
 for num,title,mir,rth in SHEETS:
     for side,th in (('L',LT),('R',rth)):

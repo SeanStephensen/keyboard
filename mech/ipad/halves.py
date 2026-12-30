@@ -4,8 +4,7 @@ here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(
 import gen
 from lim_geom import layout, PITCH
 LT=gen.LT
-SHEETS=[(1,'familiar stagger, two clicks',dict(),['Enter','Space','L click','R click']),
-        (2,'left half mirrored, one click',dict(mirrored=True),['Enter','Space','Click'])]
+SHEETS=[(1,'familiar stagger, two clicks',dict(),['Enter','Space','L click','R click']),]   # sheet 2 (mirrored left) dropped by the owner, 2026-12-30
 out=[]
 for num,title,kw,rth in SHEETS:
     for side,th in (('L',LT),('R',rth)):

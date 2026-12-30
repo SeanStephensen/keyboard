@@ -5,6 +5,7 @@
 <style>
 html,body{margin:0;height:100%;background:#fff;color:#1E1F1D;font:15px/1.35 Arial,Helvetica,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden;touch-action:none}
 #bar{position:fixed;top:0;left:0;right:0;display:flex;gap:14px;align-items:center;padding:6px 10px;border-bottom:1px solid #ddd;background:#F3F0E8;z-index:2;flex-wrap:wrap}
+[hidden]{display:none!important}
 #bar .grp{display:flex;border:1px solid #2F5D4A;border-radius:6px;overflow:hidden}
 #bar button{font:inherit;border:0;background:none;padding:6px 12px;color:#2F5D4A}
 #bar button.on{background:#2F5D4A;color:#fff}
@@ -20,7 +21,7 @@ html,body{margin:0;height:100%;background:#fff;color:#1E1F1D;font:15px/1.35 Aria
 </style></head><body>
 <div id="bar">
   <div class="grp" id="gp"><button data-v="19">19 mm</button><button data-v="18x17">18 × 17 mm</button><button data-v="hex">Hexagon</button></div>
-  <div class="grp" id="gs"><button data-v="1">Sheet 1</button><button data-v="2">Sheet 2</button></div>
+  <div class="grp" id="gs" hidden><button data-v="1">Sheet 1</button></div>
   <div class="grp" id="gh"><button data-v="L">Left</button><button data-v="R">Right</button></div>
   <div class="grp"><button id="recal">Size check</button></div>
   <span id="lbl"></span>
@@ -31,7 +32,7 @@ html,body{margin:0;height:100%;background:#fff;color:#1E1F1D;font:15px/1.35 Aria
   <div id="card"></div>
   <div class="row"><button data-d="-0.05">−−</button><button data-d="-0.01">−</button><button data-d="0.01">+</button><button data-d="0.05">++</button></div>
   <button class="go" id="done">Done</button>
-  <div id="note">Do this once for each iPad. After that every layout shows at true size, and tapping or resting your fingers on the layout does nothing. The orange line on the right half runs from Space to where your thumb lands when your index finger moves from J to stick spot C. Sheet 1 staggers both halves the familiar way; sheet 2 mirrors the left half. Arrows are W A S D while Lower is held; = [ ] \ and ` sit on a layer. The hexagon version is a trial only: same letters, hexagon keys on a 19 mm grid, stick spots where three keys meet. An iPad mini is too small for a whole half.</div>
+  <div id="note">Do this once for each iPad. After that every layout shows at true size, and tapping or resting your fingers on the layout does nothing. The orange line on the right half runs from Space to where your thumb lands when your index finger moves from J to stick spot C. Both halves stagger the familiar way (the mirrored left half was dropped on 30 December). Arrows are W A S D while Lower is held; = [ ] \ and ` sit on a layer. The hexagon version is a trial only: same letters, hexagon keys on a 19 mm grid, stick spots where three keys meet. An iPad mini is too small for a whole half.</div>
 </div>
 <script>
 const V=/*VIEWS*/[];
