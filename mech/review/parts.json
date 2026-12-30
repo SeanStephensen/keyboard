@@ -1080,7 +1080,7 @@
    "g": "Case",
    "pn": "MECH005",
    "q": 1,
-   "what": "Proposed: small flat plate under the thumb keys, meeting the main plate under the bend. How it is held (a lip in the thumb walls) is not drawn yet.",
+   "what": "Proposed: small flat plate under the thumb keys, meeting the main plate under the bend. Screwed to the thumb tab through two brass spacers; two ribs from the skin hold the tab down from above.",
    "mat": "Printed PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -1091,7 +1091,7 @@
    ],
    "stage": 3,
    "basis": "ours",
-   "basisNote": "Our design; fixing not drawn"
+   "basisNote": "Our design"
   },
   "spacers_L": {
    "n": "Brass spacer, left",
@@ -1203,7 +1203,7 @@
    "g": "Case",
    "pn": "MECH005",
    "q": 1,
-   "what": "Proposed: small flat plate under the thumb keys, meeting the main plate under the bend. How it is held (a lip in the thumb walls) is not drawn yet.",
+   "what": "Proposed: small flat plate under the thumb keys, meeting the main plate under the bend. Screwed to the thumb tab through two brass spacers; two ribs from the skin hold the tab down from above.",
    "mat": "Printed PETG",
    "made": "3D printed",
    "st": "proposed",
@@ -1214,7 +1214,7 @@
    ],
    "stage": 3,
    "basis": "ours",
-   "basisNote": "Our design; fixing not drawn"
+   "basisNote": "Our design"
   },
   "spacers_R": {
    "n": "Brass spacer, right",
@@ -1282,6 +1282,152 @@
    "stage": 3,
    "basis": "maker page",
    "basisNote": "Standard size"
+  },
+  "screen_frame": {
+   "n": "Screen frame",
+   "g": "Screen, light and knob",
+   "pn": "MECH006",
+   "q": 1,
+   "what": "Proposed: printed frame on the left board that holds the screen glass from the sides and under its edges, with two pegs through the board melted underneath. The glass sits just under the skin window, so the shell lifts off without unlatching the screen cable.",
+   "mat": "Printed PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    30
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; glass size from the Sharp datasheet"
+  },
+  "usbc_fix_L": {
+   "n": "Link board screws, left",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 4,
+   "what": "Two M2 inserts in shell bosses and two M2 × 4 screws up through the USB-C link board, so a plug pushes against the shell. The board’s hole spots are guessed until one is in hand.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    20
+   ],
+   "stage": 3,
+   "basis": "guessed",
+   "basisNote": "Adafruit 4090 hole positions not published in a drawing"
+  },
+  "thumb_spacers_L": {
+   "n": "Thumb spacer, left",
+   "g": "Fixings",
+   "pn": "HW005",
+   "q": 2,
+   "what": "Two M2 × 3 brass spacers between the thumb tab and the thumb plate, as on the main board.",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    -25
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "thumb_screws_L": {
+   "n": "Thumb tab screw, left",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 3 low-head screw from the tab top into each thumb spacer.",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    20
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "thumb_floor_screws_L": {
+   "n": "Thumb plate screw, left",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 4 countersunk screw from underneath into each thumb spacer. Two ribs under the skin stop the tab lifting.",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    -45
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard ISO 10642 size"
+  },
+  "usbc_fix_R": {
+   "n": "Link board screws, right",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 4,
+   "what": "Two M2 inserts in shell bosses and two M2 × 4 screws up through the USB-C link board, so a plug pushes against the shell. The board’s hole spots are guessed until one is in hand.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    20
+   ],
+   "stage": 3,
+   "basis": "guessed",
+   "basisNote": "Adafruit 4090 hole positions not published in a drawing"
+  },
+  "thumb_spacers_R": {
+   "n": "Thumb spacer, right",
+   "g": "Fixings",
+   "pn": "HW005",
+   "q": 2,
+   "what": "Two M2 × 3 brass spacers between the thumb tab and the thumb plate, as on the main board.",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    -25
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "thumb_screws_R": {
+   "n": "Thumb tab screw, right",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 3 low-head screw from the tab top into each thumb spacer.",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    20
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "thumb_floor_screws_R": {
+   "n": "Thumb plate screw, right",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 4 countersunk screw from underneath into each thumb spacer. Two ribs under the skin stop the tab lifting.",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    -45
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard ISO 10642 size"
   }
  },
  "notModelled": [

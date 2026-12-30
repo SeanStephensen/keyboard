@@ -341,8 +341,70 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
     M[f'floor_{side}'] = [(fl, CASE_C)]
     M[f'floor_thumb_{side}'] = [(flt, CASE_C)]
     SKIN_POSTS[side] = best
+    shell = M[f'shell_{side}'][0][0]; pcbm = M[f'pcb_{side}'][0][0]; extra = []
+    # -- screen frame on the board (left): the glass rests on it, so the shell lifts off without unlatching the cable
+    if side == 'L':
+        sc = h['scr']; glass = sc['glass']; gz1 = COVER_Z1-1.2; gz0 = gz1-0.75
+        gb = glass.bounds; gx = (gb[0]+gb[2])/2
+        rim = glass.buffer(1.4, join_style=2).difference(glass.buffer(0.15, join_style=2))
+        ledge = glass.buffer(0.15, join_style=2).difference(glass.buffer(-1.5, join_style=2))
+        keep_out = sbox(gx-7.6, gb[3]-5.0, gx+7.6, gb[3]+1.6)          # ribbon fold and connector at the back end
+        fr = prism(rim.difference(keep_out), PCB_T+0.05, gz1-0.05) + prism(ledge.difference(keep_out), PCB_T+0.05, gz0)
+        for px, py in ((gb[0]-0.8, (gb[1]+gb[3])/2), (gb[2]+0.8, (gb[1]+gb[3])/2)):     # two pegs through the board, melted underneath
+            fr += cyl(px, py, PCB_B-0.4, PCB_T+0.1, 0.7)
+            pcbm -= cyl(px, py, PCB_B-1, PCB_T+1, 0.8)
+        for key, column in (('host_usbc', False), ('screws_L', False), ('light_board', True), ('usbc_L', False)):
+            for q, _ in M.get(key, []):
+                b = q.bounding_box()
+                fr -= box(b.min.X-0.4, b.max.X+0.4, b.min.Y-0.4, b.max.Y+0.4, -50 if column else b.min.Z-0.4, 50 if column else b.max.Z+0.4)
+        M['screen_frame'] = [(fr, COVER_C)]
+        shell -= prism(glass.buffer(1.6, join_style=2).difference(keep_out), PCB_T, COVER_Z0+0.01)   # room for the frame under the skin
+    # -- link boards: two bosses from the skin, M2 screws up through the board's holes (hole spots guessed)
+    for q, _ in M[f'usbc_{side}'][:1]:
+        b = q.bounding_box(); inner_end = b.max.X - 2.5 if side == 'R' else b.min.X + 2.5
+        for yy in (b.min.Y + 2.6, b.max.Y - 2.6):
+            shell += cyl(inner_end, yy, b.max.Z + 0.05, COVER_Z0 + 0.01, 2.2) - cyl(inner_end, yy, b.max.Z, b.max.Z + 3.1, 1.6)
+            extra.append(('ins', cyl(inner_end, yy, b.max.Z + 0.1, b.max.Z + 3.1, 1.6) - cyl(inner_end, yy, b.max.Z, b.max.Z + 3.2, 1.0)))
+            extra.append(('scr', cyl(inner_end, yy, b.min.Z - 1.0, b.min.Z, 1.75) + cyl(inner_end, yy, b.min.Z, b.max.Z + 2.6, 0.95)))
+            pcbm -= cyl(inner_end, yy, PCB_B - 1, PCB_T + 1, 2.2)        # clearance for the screw head
+            ub = M[f'usbc_{side}']; ub[0] = (ub[0][0] - cyl(inner_end, yy, b.min.Z - 1, b.max.Z + 1, 1.1), ub[0][1])
+    M[f'usbc_fix_{side}'] = [(g, GOLD if k == 'ins' else '#6f7478') for k, g in extra]
+    # -- thumb tab and plate: two brass spacers between them, and two ribs from the skin pressing on the tab
+    th = [k for k in h['keys'] if k['thumb']]
+    zone = unary_union([srect(k['x'], k['y'], 18.5, 18.5, k['rot']) for k in th])
+    to = thumb_outline(h)
+    def far_pair(poly):
+        pts = []
+        if poly.is_empty: return None
+        x0, y0, x1, y1 = poly.bounds
+        import numpy as _np
+        for x in _np.arange(x0, x1, 0.8):
+            for y in _np.arange(y0, y1, 0.8):
+                if poly.contains(SPoint(x, y)): pts.append((x, y))
+        return max(((p, q) for p in pts for q in pts), key=lambda pq: math.dist(*pq)) if len(pts) > 1 else None
+    sp_spots = far_pair(to.buffer(-2.2).difference(zone))
+    tsp, tscr, tfs = [], [], []
+    flt = M[f'floor_thumb_{side}'][0][0]; tb = M[f'thumb_board_{side}'][0][0]
+    if sp_spots:
+        for px, py in sp_spots:
+            tsp.append((TL(extrude(Pos(px, py, PLATE)*Rot(0, 0, 30)*RegularPolygon(1.85, 6), amount=PCB_B-PLATE) - cyl(px, py, PLATE-1, PCB_B+1, 1.0)), GOLD))
+            tscr.append((TL(cyl(px, py, PCB_T, PCB_T+1.3, 1.75) + cyl(px, py, PCB_B-1.4, PCB_T, 0.95)), '#6f7478'))
+            tfs.append((TL(Solid.make_cone(1.95, 1.0, 1.2, Plane((px, py, 0))) + cyl(px, py, 1.1, PLATE+1.4, 0.95)), '#6f7478'))
+            flt -= TL(Solid.make_cone(2.05, 1.1, 1.25, Plane((px, py, -0.05))) + cyl(px, py, -1, PLATE+1, 1.1))
+            tb -= TL(cyl(px, py, PCB_B-1, PCB_T+1, 1.1))
+    skin_t = tout.difference(zone.buffer(0.3))
+    rib_area = to.buffer(-1.8).intersection(skin_t.buffer(-1.8))
+    if sp_spots: rib_area = rib_area.difference(unary_union([SPoint(*p).buffer(4.0) for p in sp_spots]))
+    rib_spots = far_pair(rib_area)
+    if rib_spots:
+        for px, py in rib_spots: shell += TL(cyl(px, py, PCB_T+0.05, COVER_Z0+0.01, 1.5))
+    M[f'thumb_spacers_{side}'] = tsp; M[f'thumb_screws_{side}'] = tscr; M[f'thumb_floor_screws_{side}'] = tfs
+    M[f'floor_thumb_{side}'] = [(flt, CASE_C)]; M[f'thumb_board_{side}'] = [(tb, PCB_C)]
+    M[f'shell_{side}'] = [(shell, COVER_C)]; M[f'pcb_{side}'] = [(pcbm, PCB_C)]
+    THUMB_FIX[side] = (sp_spots, rib_spots)
 
 SKIN_POSTS = {}
+THUMB_FIX = {}
 
 def build():
     M = {}

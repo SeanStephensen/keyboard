@@ -150,7 +150,9 @@
    "skin_inserts_R",
    "light_board",
    "usbc_L",
-   "usbc_R"
+   "usbc_R",
+   "usbc_fix_L",
+   "usbc_fix_R"
   ],
   "fixed": [
    "shell_L",
@@ -178,9 +180,19 @@
     -1,
     0,
     0
+   ],
+   "usbc_fix_L": [
+    0,
+    0,
+    1
+   ],
+   "usbc_fix_R": [
+    0,
+    0,
+    1
    ]
   },
-  "do": "Lay each shell top face down. Press an M2 insert into each of the two skin posts. Left: clip the light disc onto its two pegs. Slide each USB-C link board outwards until its socket sits in the wall window and screw it to its two shell bosses (M2 × 4), so a plug pushes against the shell, not the board.",
+  "do": "Lay each shell top face down. Press an M2 insert into each of the two skin posts. Left: clip the light disc onto its two pegs. Slide each USB-C link board outwards until its socket sits in the wall window and screw it up into its two shell bosses (M2 × 4), so a plug pushes against the shell, not the board.",
   "check": "Sockets sit square in the windows; light disc can’t rattle."
  },
  {
@@ -192,7 +204,12 @@
    "screws_R",
    "screen",
    "stick_driver_R",
-   "host_usbc"
+   "host_usbc",
+   "screen_frame",
+   "thumb_spacers_L",
+   "thumb_spacers_R",
+   "thumb_screws_L",
+   "thumb_screws_R"
   ],
   "bench": true,
   "dir": [
@@ -217,10 +234,29 @@
     0,
     0,
     1
+   ],
+   "thumb_spacers_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_spacers_R": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_screws_L": [
+    0,
+    0.2588,
+    -0.9659
+   ],
+   "thumb_screws_R": [
+    0,
+    0.2588,
+    -0.9659
    ]
   },
-  "do": "Screw a brass M2 × 3 spacer under each post hole with an M2 × 3 low-head screw from the top. Left: set the screen in its frame on the board (frame not drawn yet) and latch its cable into the connector. Right: stand the stick driver on the board top. Left: screw the computer USB-C board to the board top on two 2 mm nylon spacers.",
-  "warn": "The screen frame on the board is the fix for oversight: the cable must not tie the shell to the board. Not drawn yet."
+  "do": "Screw a brass M2 × 3 spacer under each post hole with an M2 × 3 low-head screw from the top, two on each thumb tab too. Left: press the screen frame’s two pegs through the board and melt them underneath, set the glass in the frame and latch its cable. Right: stand the stick driver on the board top. Left: screw the computer USB-C board to the board top on two 2 mm nylon spacers."
  },
  {
   "title": "Board into the shell",
@@ -242,7 +278,8 @@
    "screws_R",
    "screen",
    "stick_driver_R",
-   "host_usbc"
+   "host_usbc",
+   "screen_frame"
   ],
   "adds": [
    "skin_screws_L",
@@ -268,7 +305,11 @@
    "thumb_board_L",
    "thumb_board_R",
    "thumb_sockets_L",
-   "thumb_sockets_R"
+   "thumb_sockets_R",
+   "thumb_spacers_L",
+   "thumb_spacers_R",
+   "thumb_screws_L",
+   "thumb_screws_R"
   ],
   "adds": [],
   "dir": [
@@ -324,7 +365,10 @@
    "floor_thumb_L",
    "floor_thumb_R"
   ],
-  "adds": [],
+  "adds": [
+   "thumb_floor_screws_L",
+   "thumb_floor_screws_R"
+  ],
   "dir": [
    0,
    -0.2588,
@@ -337,7 +381,7 @@
    -0.7
   ],
   "tools": "None",
-  "do": "Push each thumb plate into the bent part until it meets the main plate under the bend; the thumb wall lip holds it (detail not drawn yet)."
+  "do": "Push each thumb plate into the bent part until it meets the main plate under the bend, and fix it with two M2 × 4 countersunk screws into the thumb spacers."
  },
  {
   "title": "Press in the switches",
