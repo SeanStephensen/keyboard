@@ -13,7 +13,7 @@ Lim still needs one feature that makes it its own product, the way the alarm clo
 
 Candidates:
 - **Stick dips** (for concept review): the four caps around each pointing stick need a notch for the stick anyway. Shape that notch as a gentle dip towards the stick, so fingers find it without looking and the dip doubles as the home-row cue. The two mirrored dips become Lim's mark. Test with the first printed caps. Keep them subtle: just enough to find the stick, better felt than seen (owner, 2026-12-23). Start about 0.5 mm deep at the corner nearest the stick and tune by touch on the first prints. Most caps are bought; only the thumb caps and the eight or so around the sticks are printed, so matching their colour and texture to the bought caps is a risk to check.
-- **Hexagon on the open edges** (owner, 2026-12-29): Escape and left click are square beside other keys and hexagonal where nothing touches them, and the openings around both sticks are hexagons. The shape marks the keys that act rather than type, and the thumb can tell click from Space. The stick dips can still slope inside the hexagon opening.
+- **Hexagon corners** (owner, 2026-12-29): Escape, 5, 6, Backspace and both Shifts are hexagons, the edge keys between them line up with the hexagon edges, and all other keys are square. The openings around both sticks are hexagons too. A finger can feel the corners of the board. The stick dips can still slope inside the hexagon opening.
 
 ## Moments
 Short scenes of the product in daily life. Accepted as a start (owner, 2026-12-20).
