@@ -1,4 +1,4 @@
-"""Copied from the hexagon-accents work (2026-12-30, scene6.py) for its plan outlines: plan() gives every cap outline, the thumb block and the knob spot.
+"""Copied from the hexagon-accents work (2026-12-30, scene6.py) for its plan outlines: plan() gives every cap outline, the case outline, the thumb block, the screen, the light board and the knob spot.
 Lim concepts with hexagon accents, 3D top view. python3 scene.py A esc full 1.0 48
 Geometry from mech/lim_geom.py. Heights and case shape are illustrative; only plan sizes are real."""
 import sys,math,os

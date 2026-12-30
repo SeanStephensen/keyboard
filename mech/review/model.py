@@ -15,19 +15,20 @@ from shapely import affinity
 
 PITCH = G.PITCH
 # ---- heights (see parts.json for sources) -------------------------------------------------
-FLOOR = 2.0            # printed floor
-CAV = 5.5              # floor top to board underside: sockets 1.8, stick sensor, Pico upside down
+# Thin bent sheet (owner, 2026-12-30): one even 13.6 mm case, the thumb ends are the same sheet bent down 15 degrees.
+FLOOR = 1.2            # printed floor
+CAV = 4.1              # floor top to board underside: sockets 1.8, stick sensor below them, controllers on short headers
 PCB_B = FLOOR + CAV    # board underside, z 7.5
 PCB_T = PCB_B + 1.6    # board top, z 9.1
 SW_LO, SW_FL, SW_TOP, SW_STEM = 2.2, 3.0, 5.0, 8.0   # stem stands 3 mm above the top housing so it can travel 2.8   # Choc: lower housing, flange, top housing, stem top above the board (est.)
 CAP_Z0, CAP_Z1 = 5.9, 9.4                            # keycap skirt bottom and top above the board (est.): at full press the
                                                      # skirt stops just above the flange and the top plate just above the housing
-WALL_TOP = PCB_T + 2.0                               # tray wall top
-COVER_Z0, COVER_Z1 = PCB_T + 5.5, PCB_T + CAP_Z1     # top cover over the band and knob area
+COVER_Z0, COVER_Z1 = PCB_T + 5.5, PCB_T + 6.7       # top skin of the case, 1.2 mm, 13.6 mm above the desk; keys stand 2.7 mm proud
+WALL_TOP = COVER_Z0                                  # side walls run up to the skin
 SOCK_H = 1.8                                         # Kailh hot-swap socket height (est.)
 STICK_H = 11.5                                       # Sprintek SK8707-01-005 M2 stick, from the sensor board top (datasheet)
 SENS_T = 1.0                                         # sensor board thickness (est.)
-SENS_TOP = FLOOR + 1.6                               # sensor board top: 0.6 mm over the floor, below the sockets and diodes
+SENS_TOP = PCB_B - SOCK_H - 0.2                      # sensor board top: just below the sockets
 STICK_X = PCB_T + CAP_Z1 - SENS_TOP - STICK_H        # M2 extension needed so the stick top is level with the key tops (cap 1 mm proud)
 TP_CAP_R, TP_CAP_H, TP_CAP_IN = 3.5, 3.5, 2.5        # rubber cap: radius, height, depth the stick goes in (est.)
 NOTCH_R = TP_CAP_R + 0.8                             # keycap cut-out around the stick
@@ -73,9 +74,11 @@ def stick_opening(sx, sy):
 # Left half's hexagons point up, right half's flat side up. Three thumb keys per side on a block tilted THUMB_TILT
 # degrees, turning about the top edge of the nearest thumb cap. Thumb switch positions are NOT fixed yet: they come
 # from hexplan's plan(), so moving them there moves everything here.
-HEXACC = os.environ.get('LIM_HEXACC', 'six+flat+nohex+hstick+quad+fullhex+tilt+bend+near+cutall+nosteep+kflat')   # hexplan accents (owner 2026-12-30, keyboard PR 36)
+HEXACC = os.environ.get('LIM_HEXACC', 'six+flat+nohex+hstick+quad+fullhex+tilt+bend+near+cutall+nosteep+kflat+cutout+strout')   # hexplan accents (owner 2026-12-30, keyboard PR 36, 38)
 THUMB_TILT = float(os.environ.get('LIM_TILT', '15'))
 os.environ.setdefault('LIM', os.path.join(HERE, '..')); os.environ['TILT'] = str(THUMB_TILT)
+# screen and light spot (owner, 2026-12-30, keyboard PR 35): hexagon window centre, glass shift right, light board centre
+os.environ.setdefault('SCR', 'H'); os.environ.setdefault('POS', '28,14,1.5,35,39.3' if PITCH == '19' else '27.25,11,1.5,34.5,36.3')
 sys.path.insert(0, HERE)
 import hexplan
 PLAN = {s: hexplan.plan(s, 'A', HEXACC) for s in 'LR'} if ACCENTS == 'hex' else None
@@ -107,49 +110,33 @@ THUMBS = {'L': ['Bksp', 'Lower', 'Win/Mute', 'Raise'], 'R': ['Enter', 'Space', '
 ACCENT_KEYS = ('L click', 'R click', 'Win/Mute', 'Mute')
 
 def half(side):
-    """Plan geometry of one half in world coordinates."""
+    """Plan geometry of one half in world coordinates. The case outline, screen and light board come from hexplan."""
     lay = G.layout(side, THUMBS[side])
     m = 1 if side == 'R' else -1
-    rows = [k for k in lay['keys'][:24]]
-    # inner edge of the key rows (x in page coordinates), then the band beside it
-    if side == 'R': inner = min(k[0]-k[2]/2 for k in rows)-1.0; band = (inner-BAND_R, inner)
-    else: inner = max(k[0]+k[2]/2 for k in rows)-0+1.0; band = (inner, inner+BAND_L)
-    ox = (GAP/2 - band[0]) if side == 'R' else (-GAP/2 - band[1])
+    P_ = PLAN[side]; case_p = P_['case']
+    ox = (GAP/2 - case_p.bounds[0]) if side == 'R' else (-GAP/2 - case_p.bounds[2])
     W = lambda x, y: (ox+x, -y)
+    Wg = lambda g: affinity.scale(affinity.translate(g, ox, 0), 1, -1, origin=(0, 0))
     keys = []
-    if PLAN:      # cap outlines (hexagons, widened edge keys, three thumb keys) from hexplan, in the key's own frame
-        for c in PLAN[side]['caps']:
-            X, Y = W(c['x'], c['y']); ol = affinity.scale(affinity.translate(c['p'], -c['x'], -c['y']), 1, -1, origin=(0, 0))
-            keys.append(dict(x=X, y=Y, w=G.KW, h=G.KH, rot=-c['rot'], lab=c['lab'], thumb=c['thumb'], ol=ol))
-    else:
-        for x, y, w, h, rot, lab, acc, sub in lay['keys']:
-            X, Y = W(x, y); keys.append(dict(x=X, y=Y, w=w, h=h, rot=-rot, lab=lab, thumb=len(keys) >= 24))
+    for c in P_['caps']:
+        X, Y = W(c['x'], c['y']); ol = affinity.scale(affinity.translate(c['p'], -c['x'], -c['y']), 1, -1, origin=(0, 0))
+        keys.append(dict(x=X, y=Y, w=G.KW, h=G.KH, rot=-c['rot'], lab=c['lab'], thumb=c['thumb'], ol=ol, col=None, row=None))
+    for i, k in enumerate(keys[:24]): k['col'], k['row'] = divmod(i, 4)
     sx, sy = W(*lay['spots']['C'])
-    y_back = -(-G.KH/2-1.0)               # back edge of the rows (world y)
-    y_front = -(3*G.P[1]+G.KH/2+1.0)      # front edge of the bottom row
-    bx0, bx1 = ox+band[0], ox+band[1]
-    knob = W(*(PLAN[side]['knob'] if PLAN else lay['knob'])) if lay['knob'] else None
-    tilt = None
-    if PLAN:      # fold line and pivot: top edge of the nearest thumb cap, at key-top height
-        th = [k for k in keys if k['thumb']]
-        if PLAN[side]['mod']: tilt = dict(fold=-PLAN[side]['mod'][0], pivot=max(k['y']+k['ol'].bounds[3] for k in th), pz=PCB_T+CAP_Z1, deg=THUMB_TILT)
-        else:   # "bend": the case top bends 15 deg, 30 mm radius, centred 1.6 mm past the bottom row's cap edge; the
-                # thumb plane turns about the bend's virtual sharp on the case top surface (the tray wall top here)
-            yb = -(3*G.P[1]+G.KH/2+1.6); tilt = dict(fold=yb, pivot=yb, pz=WALL_TOP, deg=THUMB_TILT)
-    by0 = y_front-3.0
-    if tilt and any(k['thumb'] and bx0-12 < k['x'] < bx1+12 for k in keys): by0 = tilt['fold']+0.5   # thumb block under the band: band stops at the fold
-    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, by0, y_back), knob=knob, tilt=tilt)
+    knob = W(*P_['knob']) if P_['knob'] else None
+    # "bend": the case top bends THUMB_TILT degrees, 30 mm radius, centred 1.6 mm past the bottom row's cap edge; the thumb
+    # plane turns about the bend's virtual sharp on the case top surface (the tray wall top here)
+    yb = -(3*G.P[1]+G.KH/2+1.6); tilt = dict(fold=yb, pivot=yb, pz=COVER_Z1, deg=THUMB_TILT)
+    scr = None
+    if P_['pan']:
+        (wx, wy), glass, win = P_['pan']; scr = dict(window=Wg(win), glass=Wg(glass))
+    light = W(*P_['light']) if P_['light'] else None
+    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), knob=knob, tilt=tilt, case=Wg(case_p).buffer(0), scr=scr, light=light)
 
 def outline(h):
-    """Shapely outline of the board (and the tray's inside, 1 mm bigger)."""
-    ks = [k for k in h['keys'] if not (h.get('tilt') and k['thumb'])]
-    shapes = [srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in ks]
-    for k in ks:
-        ol = accent_outline(k)
-        if ol is not None: shapes.append(affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']).buffer(0.5, join_style=2))
-    bx0, bx1, y0, y1 = h['band']; shapes.append(sbox(bx0, y0, bx1, y1))
-    if h['knob']: shapes.append(SPoint(*h['knob']).buffer(13.5))
-    u = unary_union(shapes).buffer(2.0, join_style=1).buffer(-2.0, join_style=1)
+    """Shapely outline of the main board: the case inside, minus 1 mm, up to the fold (the thumb boards are separate)."""
+    u = h['case'].buffer(-3.5, join_style=1).intersection(sbox(-500, h['tilt']['fold']+2.6, 500, 500))   # front edge 8 mm past the bottom row centres
+    u = max(u.geoms, key=lambda g: g.area) if u.geom_type == 'MultiPolygon' else u
     return u.simplify(0.05)
 
 def thumb_outline(h):
@@ -169,14 +156,12 @@ def is_accent(k):
     return abs((x1-x0)-k['w']) > 0.3 or abs((y1-y0)-k['h']) > 0.3
 
 def corner_posts(h):
-    """M2 screw posts that hold the board down: two in the band, one or two in the key field."""
-    bx0, bx1, y0, y1 = h['band']; cx = (bx0+bx1)/2 if h['side'] == 'R' else bx0+12.5
-    pts = [(cx, y0+3.2)] + ([(bx0+35.0, y1-2.9)] if h['side'] == 'L' else [])
-    k = h['keys']; m = h['m']
-    # in the key field: in the gap between two rows, where no switch housing is above and no socket below
-    # (5.5 mm to the inner side of the lower key's centre, half way between the rows); key index = column*4 + row
-    for i in (4*3+3, 4*5+2):
-        kb = k[i]; pts.append((kb['x']-m*5.5, kb['y']+G.P[1]/2))
+    """M2 screw posts that hold the main board down: two in the key field, two by the inner wall (left), or one by
+    the inner wall and one by the knob (right). Spots are in the gaps between rows, clear of housings and sockets."""
+    k = h['keys']; m = h['m']; ox = h['ox']
+    pts = [(k[i]['x']-m*5.5, k[i]['y']+G.P[1]/2) for i in (4*3+3, 4*5+2)]
+    W = lambda x, y: (ox+x, -y)
+    if h['side'] == 'L': pts += [W(45.5, 7.5), W(22.0, 63.0)]
     if h['knob']: pts.append((h['knob'][0]+9.0, h['knob'][1]+5.0))
     return pts
 
@@ -197,12 +182,13 @@ def tilter(h):
 def thumb_tray_local(h):
     """Thumb tray before tilting: 1.2 mm floor under the sockets, side and front walls, open at the back (towards
     the main keys), where it joins the main tray."""
-    to = thumb_outline(h); zf0 = PCB_B-SOCK_H-0.4-THUMB_FLOOR
-    t = prism(to.buffer(3.5, join_style=1), zf0, WALL_TOP) - prism(to.buffer(1.0, join_style=1), zf0+THUMB_FLOOR, WALL_TOP+1)
-    x0, y0, x1, y1 = to.buffer(4).bounds
+    to = thumb_outline(h); zf0 = 0.0
+    outer = h['case'].intersection(sbox(-500, -500, 500, h['tilt']['fold'])).union(to.buffer(3.5, join_style=1).intersection(sbox(-500, -500, 500, h['tilt']['fold'])))
+    outer = max(outer.geoms, key=lambda g: g.area) if outer.geom_type == 'MultiPolygon' else outer
+    t = prism(outer, zf0, WALL_TOP) - prism(outer.buffer(-2.5, join_style=1), zf0+THUMB_FLOOR, WALL_TOP+1)
+    x0, y0, x1, y1 = outer.buffer(1).bounds
     t -= box(x0-1, x1+1, h['tilt']['pivot']-1.0, y1+60, zf0+THUMB_FLOOR, WALL_TOP+1)
-    t -= box(x0-1, x1+1, to.bounds[3]+0.5, y1+60, zf0-1, WALL_TOP+1)      # floor stops at the board's back edge
-    return t, to, zf0
+    return t, to, zf0, outer
 
 def thumb_lift():
     """How far the whole half must stand up so the low end of the tilted thumb tray clears the desk."""
@@ -210,57 +196,71 @@ def thumb_lift():
     for side in 'LR':
         h = half(side)
         if not h.get('tilt'): return 0.0
-        t, _, _ = thumb_tray_local(h); z = min(z, tilter(h)(t).bounding_box().min.Z)
+        t, _, _, _ = thumb_tray_local(h); z = min(z, tilter(h)(t).bounding_box().min.Z)
     return round(-z + 0.05, 2)
-LIFT = thumb_lift() if ACCENTS == 'hex' else 0.0
+LIFT = 0.0      # thin sheet: nothing is lifted; the thumb ends hang below the main underside
+
+def keyfree(h):
+    """Spots for the controller, link, haptic and stick boards, in left-half layout coordinates (x, y of the page),
+    all in areas without keys above or sockets below (estimates until the board is drawn)."""
+    if h['side'] == 'L':
+        return dict(ctl=(28.9, 5.5, 'v', 'back'),          # KB2040 on headers, USB-C end out of the back wall
+                    link=(36.5, 58.6, 'h', 'inner'),        # on top under the skin, socket in the inner wall
+                    sdrv=(31.5, 35.5),                       # stick driver on the floor under the board
+                    mag=[(42.5, -6.0), (-88.0, 62.0)])       # foot magnets: inner back corner, outer front corner
+    return dict(ctl=(-13.1, 30.0, 'v', None), link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 23.5), sdrv_top=True, hap=(-9.1, 58.4), mot=(-11.0, 42.0),
+                mag=[(-15.0, -6.0), (112.0, 62.0)])
 
 def build():
     M = {}
     for side in ('L', 'R'):
-        h = half(side); m = h['m']; o = outline(h); TL = tilter(h); tilted = bool(h.get('tilt'))
-        tray_in = o.buffer(1.0, join_style=1); tray_out = o.buffer(3.5, join_style=1)
-        posts = corner_posts(h)
-        sx, sy = h['stick']
-        # ---- printed tray --------------------------------------------------------------------
-        tray = prism(tray_out, 0, WALL_TOP) - prism(tray_in, FLOOR, WALL_TOP+1)
+        h = half(side); m = h['m']; o = outline(h); TL = tilter(h); tilted = True
+        fold = h['tilt']['fold']; ox = h['ox']; Wp = lambda x, y: (ox+x, -y)
+        main_out = h['case'].intersection(sbox(-500, fold, 500, 500))
+        main_out = max(main_out.geoms, key=lambda g: g.area) if main_out.geom_type == 'MultiPolygon' else main_out
+        tray_in = main_out.buffer(-2.5, join_style=1)
+        posts = corner_posts(h); sx, sy = h['stick']; spots = keyfree(h)
+        # ---- printed shell: floor and walls (the skin is the 'cover' part) ----------------------------------
+        tray = prism(main_out, 0, WALL_TOP) - prism(tray_in, FLOOR, WALL_TOP+1)
         for px, py in posts:
             tray += cyl(px, py, FLOOR-0.1, PCB_B, 2.3) - cyl(px, py, FLOOR+0.5, PCB_B+1, 1.6)
         for dx, dy in ((-4.75, -4.75), (4.75, -4.75), (-4.75, 4.75), (4.75, 4.75)):   # stick sensor posts
             tray += cyl(sx+dx, sy+dy, FLOOR-0.1, SENS_TOP-SENS_T, 1.5) - cyl(sx+dx, sy+dy, FLOOR, SENS_TOP, 0.7)
-        # MagSafe ring recess under the key field
         ring_c = (sum(k['x'] for k in h['keys'][:24])/24, sum(k['y'] for k in h['keys'][:24])/24)
-        bx0, bx1, y0, y1 = h['band']
-        pico_x = bx0+12.5 if side == 'L' else (bx0+bx1)/2
-        # openings: Pico micro-USB in the back wall, USB-C link in the inner wall
-        tray -= box(pico_x-5, pico_x+5, y1, y1+6, PCB_B-4.6, PCB_B-0.6)
-        lx = bx1 if side == 'L' else bx0           # inner wall
-        ly = y0+14.0
-        tray -= box(lx-4 if side == 'L' else lx-6, lx+6 if side == 'L' else lx+4, ly-5.0, ly+5.0, FLOOR+1.6+0.2, FLOOR+1.6+3.6)
-        if tilted:      # the tilted thumb block: tray, wedge underneath, board; the main tray is open towards it
-            tt, to, zf0 = thumb_tray_local(h)
-            tx0, ty0, tx1, ty1 = to.buffer(3.5).bounds; fold = h['tilt']['fold']
-            tray -= box(tx0, tx1, fold-80, fold, FLOOR, WALL_TOP+1)
-            tray -= box(tx0, tx1, fold-80, fold, -1, WALL_TOP+1)
-            tray += prism(tray_out, -LIFT, 0)
-            ttw = TL(tt); b = ttw.bounding_box()
-            under = TL(box(tx0-5, tx1+5, ty0-5, ty1+5, zf0, zf0+80))
-            wedge = box(tx0, tx1, b.min.Y, fold, -LIFT, b.max.Z) & prism(to.buffer(3.5, join_style=1).union(sbox(tx0, fold-6, tx1, fold)).convex_hull, -LIFT, b.max.Z)
-            tray = tray + ttw + (wedge - under)
-            tray -= prism(o.buffer(0.5, join_style=1), PCB_B-0.3, WALL_TOP+1)       # keep the tilted parts off the main board's edge
-            tpcb = prism(to, PCB_B, PCB_T)
-            for k in h['keys']:
-                if k['thumb']: tpcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)
-            M[f'thumb_board_{side}'] = [(TL(tpcb), PCB_C)]
-        else:
-            if LIFT: tray += prism(tray_out, -LIFT, 0)
-        tray -= cyl(*ring_c, -LIFT-0.1, -LIFT+0.8, 28.25) - cyl(*ring_c, -LIFT-0.2, -LIFT+0.9, 22.75)
-        M[f'tray_{side}'] = [(tray, CASE_C)]
-        # ---- board ---------------------------------------------------------------------------
-        pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
+        # round MagSafe recess, 0.8 mm deep, floor thickened inside to keep 1.2 mm (owner 2026-12-30: round)
+        tray += cyl(*ring_c, FLOOR-0.1, 2.0, 29.0) - cyl(*ring_c, FLOOR, 2.1, 22.0)
+        tray -= cyl(*ring_c, -0.1, 0.8, 28.25) - cyl(*ring_c, -0.2, 0.9, 22.75)
+        # ---- thumb end: the same sheet bent down; floor, walls, board ---------------------------------------
+        tt, to, zf0, tout = thumb_tray_local(h)
+        tray = tray + TL(tt)
+        tray -= prism(o.buffer(0.5, join_style=1), PCB_B-0.3, WALL_TOP+1)       # keep the bent part off the main board's edge
+        tpcb = prism(to, PCB_B, PCB_T)
         for k in h['keys']:
-            if not (tilted and k['thumb']): pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
-        if side == 'L': pcb -= box(h['band'][0]+BAND_L/2-4, h['band'][0]+BAND_L/2+4, h['band'][3]-1.0, h['band'][3]-0.2, PCB_B-1, PCB_T+1)   # screen cable slot
-        if side == 'L': pcb -= cyl(h['band'][0]+BAND_L/2, h['band'][2]+4.0, PCB_B-1, PCB_T+1, 2.6)     # notification light hole
+            if k['thumb']: tpcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)
+        M[f'thumb_board_{side}'] = [(TL(tpcb), PCB_C)]
+        # ---- controller: Adafruit KB2040, 35.0 x 17.8 x 4.9, on 2.5 mm headers under the board, parts facing up ----
+        cx, cy, _, out = spots['ctl']; X, Y = Wp(cx, cy)
+        z1 = PCB_B-2.5; z0 = z1-1.0
+        ctl = [(box(X-8.9, X+8.9, Y-17.5, Y+17.5, z0, z1), '#1d1d4f'), (box(X-3.5, X+3.5, Y-4, Y+3, z1, z1+0.9), CHIP),
+               (box(X-8.9, X-6.4, Y-15.2, Y+15.2, z1, PCB_B), BLACK), (box(X+6.4, X+8.9, Y-15.2, Y+15.2, z1, PCB_B), BLACK)]
+        usb_top = z1+3.2
+        ctl.append((box(X-4.5, X+4.5, Y+17.5-7.3, Y+17.5+1.0, z1, usb_top), METAL))      # USB-C at the back end
+        M[f'controller_{side}'] = ctl
+        # board notch over the USB-C socket, so it can rise beside the board
+        notch_ctl = box(X-5.2, X+5.2, Y+17.5-7.8, Y+30, PCB_B-1, PCB_T+1)
+        if out == 'back': tray -= box(X-4.9, X+4.9, Y+17.5-1, Y+40, z1-0.4, usb_top+0.4)
+        # ---- USB-C link board (Adafruit 4090, 20.4 x 14.2 x 5.0) on top of the board, under the skin, socket in the inner wall
+        lx, ly, _, _ = spots['link']; X, Y = Wp(lx, ly)
+        wall = (main_out.bounds[2]-2.5) if side == 'L' else (main_out.bounds[0]+2.5)
+        if side == 'L': x0, x1 = wall-20.4-0.3, wall-0.3; s0, s1 = x1-7.5, x1+1.0
+        else: x0, x1 = wall+0.3, wall+20.4+0.3; s0, s1 = x0-1.0, x0+7.5
+        M[f'usbc_{side}'] = [(box(x0, x1, Y-7.1, Y+7.1, PCB_T+0.3, PCB_T+1.9), '#222'), (box(s0, s1, Y-4.5, Y+4.5, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
+        link_cut = box(min(s0, s1)-(0 if side == 'L' else 6), max(s0, s1)+(6 if side == 'L' else 0), Y-4.9, Y+4.9, PCB_T+2.0, PCB_T+1.9+3.9)
+        tray -= link_cut
+        # ---- board ---------------------------------------------------------------------------
+        pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5) - notch_ctl
+        for k in h['keys']:
+            if not k['thumb']: pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
         for px, py in posts: pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
         M[f'pcb_{side}'] = [(pcb, PCB_C)]
         # ---- keys ------------------------------------------------------------------------------
@@ -277,8 +277,8 @@ def build():
             (tsw if th else sw).append((TL(body) if th else body, SWC))
             a, b = sorted((m*-2.0, m*7.0)); c_, d_ = sorted((m*2.5, m*7.0))
             skt = Rs(box(a, b, 3.7, 8.2, PCB_B-SOCK_H, PCB_B)+box(c_, d_, 1.5, 3.8, PCB_B-SOCK_H, PCB_B))
-            dxm = m*-8.0
-            dio = Rs(Pos(dxm, -1.0, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9))
+            dxm, dym = (m*-8.0, -1.0) if k.get('col') != 0 else (m*9.5, -6.0)     # inner column: diode moved to the outer side, clear of the controller strip
+            dio = Rs(Pos(dxm, dym, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9))
             if th: tsk += [(TL(skt), SOCKC), (TL(dio), '#b5523b')]
             else: sk.append((skt, SOCKC)); di.append((dio, '#b5523b'))
             cap = R(box(-k['w']/2, k['w']/2, -k['h']/2, k['h']/2, PCB_T+CAP_Z0, PCB_T+CAP_Z1)) - R(box(-k['w']/2+1.2, k['w']/2-1.2, -k['h']/2+1.2, k['h']/2-1.2, PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4))
@@ -301,73 +301,66 @@ def build():
         M[f'stick_{side}'] = st
         top = SENS_TOP+STICK_H+STICK_X
         M[f'stick_cap_{side}'] = [(cyl(sx, sy, top-TP_CAP_IN, top-TP_CAP_IN+TP_CAP_H, TP_CAP_R) - cyl(sx, sy, top-TP_CAP_IN-1, top, 1.15), RED)]
-        # driver/adapter board: placeholder space on the floor, in front of the sensor, under the sockets
-        dy = sy-24.0
-        M[f'stick_driver_{side}'] = [(box(sx-11.5, sx+11.5, dy-7.25, dy+7.25, FLOOR, FLOOR+1.0), BLUE), (box(sx-8, sx+5, dy-4, dy+4, FLOOR+1.0, FLOOR+2.2), CHIP),
-                                     (box(sx-3.0, sx+3.0, dy+7.25, sy-11.0, FLOOR+0.02, FLOOR+0.14), '#c8913a')]
-        # ---- Pico, upside down under the band, soldered flat by its castellated edge ------------------------
-        py1 = y1-1.0; py0 = py1-51.0
-        M[f'pico_{side}'] = [(box(pico_x-10.5, pico_x+10.5, py0, py1, PCB_B-1.0, PCB_B), '#1d5c3c'),
-                             (box(pico_x-3.5, pico_x+3.5, py0+18, py0+25, PCB_B-1.9, PCB_B-1.0), CHIP),
-                             (box(pico_x-4.0, pico_x+4.0, py1-5.0, py1+1.3, PCB_B-3.7, PCB_B-1.0), METAL)]
-        # ---- USB-C link board on two posts by the inner wall ------------------------------------
-        L0, L1 = (lx-20.4, lx-0.3) if side == 'L' else (lx+0.3, lx+20.4)
-        cx0, cx1 = (L1-7.5, L1+0.0) if side == 'L' else (L0, L0+7.5)
-        M[f'usbc_{side}'] = [(box(L0, L1, ly-7.1, ly+7.1, FLOOR+0.0, FLOOR+1.6), '#222'), (box(cx0, cx1, ly-4.5, ly+4.5, FLOOR+1.6+0.3, FLOOR+1.6+3.5), METAL)]
+        # stick driver/adapter board: placeholder size, on the floor under the board in a key-free spot
+        dx, dy = Wp(*spots['sdrv']); dz = PCB_T+1.2 if spots.get('sdrv_top') else FLOOR      # right: on top of the board on spacers, under the skin
+        M[f'stick_driver_{side}'] = [(box(dx-7.25, dx+7.25, dy-11.5, dy+11.5, dz, dz+1.0), BLUE), (box(dx-4, dx+4, dy-6, dy+4, dz+1.0, dz+2.2), CHIP)]
+        # ---- foot magnets (6 x 2 mm discs) in floor bosses, put in from inside: one per foot spot
+        mags = []
+        for mp in spots['mag']:
+            mx_, my_ = Wp(*mp); tray += cyl(mx_, my_, FLOOR-0.1, 2.6, 4.2) - cyl(mx_, my_, 0.6, 2.7, 3.05)
+            mags.append((cyl(mx_, my_, 0.6, 2.6, 3.0), METAL))
+        M[f'foot_magnets_{side}'] = mags
         # ---- screws ------------------------------------------------------------------------------------------
-        M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.5, PCB_T, 0.95), '#6f7478') for px, py in posts]
+        M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.0, PCB_T, 0.95), '#6f7478') for px, py in posts]
         M[f'inserts_{side}'] = [(cyl(px, py, PCB_B-3.0, PCB_B-0.05, 1.6)-cyl(px, py, PCB_B-3.1, PCB_B, 1.0), GOLD) for px, py in posts]
-        # ---- top cover over the band (and the knob corner on the right) --------------------------------------
+        # ---- top skin: one level surface with openings for the keys (and the bent thumb part, tilted) ------------
         def cap_plan(k):
             ol = accent_outline(k)
             return affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']) if ol is not None else srect(k['x'], k['y'], k['w'], k['h'], k['rot'])
-        keys_area = unary_union([cap_plan(k).buffer(0.5, join_style=2) for k in h['keys'] if not (tilted and k['thumb'])]).buffer(0.8, join_style=2)
-        cov = o.buffer(0.6, join_style=1).difference(keys_area)
-        cov = max(cov.geoms, key=lambda g: g.area) if cov.geom_type == 'MultiPolygon' else cov
-        cover = prism(cov, COVER_Z0, COVER_Z1)
-        # legs that stand on the board
-        for px, py in ((((bx0+bx1)/2, y0+20), ((bx0+bx1)/2, y1-2.5)) if side == 'R' else ()):
-            if cov.contains(SPoint(px, py)): cover += cyl(px, py, PCB_T, COVER_Z0+0.1, 1.6)
+        keys_area = unary_union([cap_plan(k).buffer(1.3, join_style=2) for k in h['keys'] if not k['thumb']])
+        cover = prism(main_out.difference(keys_area).difference(stick_opening(sx, sy).buffer(0.3)), COVER_Z0, COVER_Z1)
+        th_area = unary_union([cap_plan(k).buffer(1.3, join_style=2) for k in h['keys'] if k['thumb']])
+        cover += TL(prism(tout.difference(th_area), COVER_Z0, COVER_Z1))
+        cover -= TL(prism(th_area, COVER_Z0-3, COVER_Z1+3))       # the thumb openings run on into the bend
         if side == 'L':
-            scx, scy = bx0+BAND_L/2, y1-2.0-31.4
-            cover -= box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z0-1, COVER_Z1+1)          # screen pocket
-            cover += box(scx-21.9, scx+21.9, scy-31.9, scy+31.9, COVER_Z0, COVER_Z1) - box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z0-1, COVER_Z1+1)
-            cover += (box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, PCB_T, COVER_Z1-1.67)
-                      - box(scx-19.0, scx+19.0, scy-29.0, scy+29.0, PCB_T-1, COVER_Z0+1) - box(scx-4, scx+4, scy+29, scy+32, PCB_T-1, COVER_Z0+1))   # screen frame
-            cover -= box(scx-3.5, scx+3.5, scy+31.3, scy+33.3, COVER_Z0-1, COVER_Z1-1.4)   # slot for the screen cable
-            led = (scx, y0+4.0)               # centred under the screen (matches the hexagon-accent mockups)
-            cover -= cyl(bx0+35.0, y1-2.9, PCB_T-1, PCB_T+2.0, 2.1)          # room for the screw head under the frame
-            # notification light: hidden hexagon dot (owner 2026-12-29). From below, a hexagon pocket leaves a
-            # 0.6 mm skin of light-coloured print that the LED glows through; nothing shows when it is off
-            cover -= extrude(Pos(*led, COVER_Z0-1)*RegularPolygon(3.0, 6), amount=COVER_Z1-COVER_Z0+1-0.6)
-            M['screen'] = [(box(scx-21.41, scx+21.41, scy-31.4, scy+31.4, COVER_Z1-1.67, COVER_Z1), '#cfd6d4'),
-                           (box(scx-17.64, scx+17.64, scy-29.4+1.0, scy+29.4+1.0, COVER_Z1-0.02, COVER_Z1+0.01), '#b9c2bf'),
-                           (box(scx-3.25, scx+3.25, scy+31.4, scy+33.0, COVER_Z1-1.67, COVER_Z1-1.55)+box(scx-3.25, scx+3.25, scy+32.88, scy+33.0, PCB_B-1.0, COVER_Z1-1.55), '#c8913a')]
-            ax = bx0+BAND_L-10.0
-            M['fpc_adapter'] = [(box(ax-8, ax+8, y1-21, y1-5, PCB_B-1.6, PCB_B), '#23537a'), (box(ax-4, ax+4, y1-9, y1-5.5, PCB_B-1.6-2.0, PCB_B-1.6), WHITE)]
-            M['led'] = [(cyl(*led, PCB_B-1.0, PCB_B, 2.9) + cyl(*led, PCB_B, PCB_B+5.8, 2.5) + Pos(led[0], led[1], PCB_B+5.8)*Sphere(2.5) - box(led[0]-3, led[0]+3, led[1]-3, led[1]+3, PCB_B+7.9, PCB_B+10), '#eef2f0'),
-                        (box(led[0]-0.25, led[0]+0.25, led[1]-1.9, led[1]+1.9, PCB_B-5.0, PCB_B-1.0), METAL)]
+            sc = h['scr']; win, glass = sc['window'], sc['glass']
+            gz1 = COVER_Z1-1.2; gz0 = gz1-0.75
+            cover -= prism(win, COVER_Z0-1, COVER_Z1+1)                                   # hexagon window
+            cover -= prism(glass.buffer(0.2, join_style=2), COVER_Z0-1, gz1)               # glass pocket from below
+            M['screen'] = [(prism(glass, gz0, gz1), '#cfd6d4'), (prism(win.buffer(-0.3), gz1-0.02, gz1+0.01), '#b9c2bf')]
+            gb = glass.bounds        # ribbon folds back under the glass at its number-row end, to a ZIF connector on the board
+            gx = (gb[0]+gb[2])/2
+            M['screen'].append((box(gx-5.5, gx+5.5, gb[3]-0.6, gb[3]+0.9, PCB_T+1.5, gz1-0.1) - box(gx-6, gx+6, gb[3]-1.0, gb[3]+0.7, PCB_T+1.6, gz1-0.3), '#c8913a'))
+            M['zif'] = [(box(gx-7.0, gx+7.0, gb[3]-4.5, gb[3]-0.5, PCB_T, PCB_T+1.5), WHITE)]
+            # seven hidden lights: Adafruit NeoPixel Jewel (23 mm), on two pegs from the skin, turned 30 degrees
+            lx, ly = h['light']; bz1 = COVER_Z0-2.1; bz0 = bz1-1.6
+            leds = [(lx, ly)] + [(lx+7.3*math.cos(math.radians(30+60*i)), ly+7.3*math.sin(math.radians(30+60*i))) for i in range(6)]
+            lb = [(cyl(lx, ly, bz0, bz1, 11.5) - cyl(lx, ly, bz0-1, bz1+1, 2.0) if False else cyl(lx, ly, bz0, bz1, 11.5), '#1b1b1b')]
+            for ex, ey in leds: lb.append((box(ex-2.5, ex+2.5, ey-2.5, ey+2.5, bz1, bz1+1.6), WHITE))
+            M['light_board'] = lb
+            for ex, ey in leds:      # hexagon pockets from below leave a 0.6 mm skin the light shows through
+                cover -= extrude(Pos(ex, ey, COVER_Z0-1)*Rot(0, 0, 30)*RegularPolygon(3.2, 6), amount=COVER_Z1-COVER_Z0+1-0.6)
+            for a in (120, 300):     # two pegs from the skin hold the board by its edge
+                px, py = lx+12.6*math.cos(math.radians(a)), ly+12.6*math.sin(math.radians(a))
+                cover += cyl(px, py, bz0-0.6, COVER_Z0, 1.2)
         else:
             kx, ky = h['knob']
-            cover -= cyl(kx, ky, COVER_Z0-1, COVER_Z1+1, 3.6)       # bushing goes through; its nut clamps the cover
-            cover -= box(kx-6.6, kx+6.6, ky-7.1, ky+7.1, COVER_Z0-1, COVER_Z0+1.2)                  # pocket over the encoder body
-            enc_top = PCB_T+6.5
+            cover -= cyl(kx, ky, COVER_Z0-1, COVER_Z1+1, 3.6)       # bushing goes through; its nut clamps the skin
+            enc_top = PCB_T+5.4
             M['encoder'] = [(box(kx-5.9, kx+5.9, ky-6.6, ky+6.6, PCB_T, enc_top), CHIP),
-                            (cyl(kx, ky, enc_top, enc_top+5.0, 3.5), METAL),
-                            (cyl(kx, ky, enc_top+5.0, enc_top+SHAFT, 3.0) - box(kx+1.5, kx+4, ky-4, ky+4, enc_top+SHAFT-7, enc_top+SHAFT+1), '#d6d8d9')]
-            # shaft cut 6 mm short so the knob sits low; knob bottom 0.8 mm over the cover
-            kz0 = COVER_Z1+0.8; bush = enc_top+5.0
-            M['encoder'].append((cyl(kx, ky, COVER_Z1, COVER_Z1+2.0, 5.0)-cyl(kx, ky, COVER_Z1-1, COVER_Z1+3, 3.55), METAL))     # M7 nut
-            body = cyl(kx, ky, kz0, kz0+KNOB_H, KNOB_R) if KNOB_SHAPE == 'round' else extrude(Pos(kx, ky, kz0)*RegularPolygon(KNOB_R*1.08, 6), amount=KNOB_H)
-            M['knob'] = [(body - cyl(kx, ky, kz0-1, bush+0.4, 5.6) - cyl(kx, ky, kz0-1, kz0+KNOB_H-1.2, 3.05), '#3a3c3f')]
-            M['encoder'][2] = (cyl(kx, ky, bush, kz0+KNOB_H-1.2, 3.0), '#d6d8d9')
-            if HAPTIC:   # Adafruit 2305 DRV2605L board above the board in the strip, Adafruit 1201 motor disc glued to the board near the thumbs
-                hx = (bx0+bx1)/2
-                M['haptic_driver'] = [(box(hx-8.9, hx+8.9, -40.0, -14.2, PCB_T+0.6, PCB_T+2.2), BLUE), (box(hx-3, hx+3, -36, -32, PCB_T+2.2, PCB_T+4.6), WHITE), (box(hx-3, hx+3, -22.2, -18.2, PCB_T+2.2, PCB_T+4.6), WHITE),
-                                      (cyl(hx-6.4, -16.5, PCB_T, PCB_T+0.6, 1.2)+cyl(hx+6.4, -37.7, PCB_T, PCB_T+0.6, 1.2), WHITE)]
-                M['haptic_motor'] = [(cyl(hx, y0+12.0, PCB_T, PCB_T+2.7, 5.0), METAL)]
+                            (cyl(kx, ky, enc_top, COVER_Z1+2.0, 3.5), METAL)]
+            kz0 = COVER_Z1+2.0+0.3
+            body = cyl(kx, ky, kz0, kz0+KNOB_H, KNOB_R)
+            M['knob'] = [(cyl(kx, ky, COVER_Z1, COVER_Z1+2.0, 5.0)-cyl(kx, ky, COVER_Z1-1, COVER_Z1+3, 3.55), METAL),     # M7 nut, after the skin
+                         (body - cyl(kx, ky, kz0-1, kz0+KNOB_H-1.2, 3.05), '#3a3c3f')]
+            M['encoder'].append((cyl(kx, ky, COVER_Z1+2.0, kz0+KNOB_H-1.2, 3.0), '#d6d8d9'))
+            if HAPTIC:   # Adafruit 2305 DRV2605L board on the floor in the key-free strip by the thumbs; motor disc on the board top
+                hx, hy = Wp(*spots['hap'])
+                M['haptic_driver'] = [(box(hx-12.9, hx+12.9, hy-8.9, hy+8.9, FLOOR, FLOOR+1.6), BLUE), (box(hx-3, hx+3, hy-3, hy+3, FLOOR+1.6, FLOOR+2.6), CHIP)]
+                mx, my = Wp(*spots['mot'])
+                M['haptic_motor'] = [(cyl(mx, my, PCB_T, PCB_T+2.7, 5.0), METAL)]
         M[f'cover_{side}'] = [(cover, COVER_C)]
-        M[f'magsafe_{side}'] = [(cyl(*ring_c, -LIFT+0.05, -LIFT+0.75, 28.0) - cyl(*ring_c, -LIFT, -LIFT+0.8, 23.0), '#9aa0a4')]
+        M[f'magsafe_{side}'] = [(cyl(*ring_c, 0.05, 0.75, 28.0) - cyl(*ring_c, 0, 0.8, 23.0), '#9aa0a4')]
     if LIFT:      # stand everything up so the case underside is z = 0 again
         M = {k: [(Pos(0, 0, LIFT)*s, c) for s, c in v] for k, v in M.items()}
     return M

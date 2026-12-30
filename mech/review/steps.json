@@ -80,11 +80,11 @@
   }
  },
  {
-  "title": "Solder the Pico",
+  "title": "Solder the controllers",
   "bench": true,
   "adds": [
-   "pico_L",
-   "pico_R"
+   "controller_L",
+   "controller_R"
   ],
   "dir": [
    0,
@@ -97,18 +97,16 @@
    -1,
    -0.9
   ],
-  "do": "Lay the Pico upside down on the band of each board so its USB port meets the back edge. Tack two opposite corners, check it is square, then solder every castellated edge pad.",
+  "do": "Each Adafruit KB2040 goes on two rows of 2.5 mm headers on the underside, parts facing the floor side up, its USB-C end in the notch at the board edge. Solder the headers on the board top and trim the tails flush.",
   "tools": "Soldering iron, flux pen",
   "check": "USB port flush with the board edge. Plug it into the computer: it shows up as a drive (RPI-RP2)."
  },
  {
-  "title": "Fit the knob, notification light, haptic tick and screen adapter",
+  "title": "Fit the knob, screen connector and haptic motor",
   "bench": true,
   "adds": [
    "encoder",
-   "led",
-   "fpc_adapter",
-   "haptic_driver",
+   "zif",
    "haptic_motor"
   ],
   "dirs": {
@@ -117,17 +115,7 @@
     0,
     -1
    ],
-   "led": [
-    0,
-    0,
-    1
-   ],
-   "fpc_adapter": [
-    0,
-    0,
-    1
-   ],
-   "haptic_driver": [
+   "zif": [
     0,
     0,
     -1
@@ -161,7 +149,9 @@
    "inserts_L",
    "inserts_R",
    "magsafe_L",
-   "magsafe_R"
+   "magsafe_R",
+   "foot_magnets_L",
+   "foot_magnets_R"
   ],
   "fixed": [
    "tray_L",
@@ -177,6 +167,16 @@
     0,
     0,
     1
+   ],
+   "foot_magnets_L": [
+    0,
+    0,
+    -1
+   ],
+   "foot_magnets_R": [
+    0,
+    0,
+    -1
    ]
   },
   "dir": [
@@ -199,8 +199,7 @@
   "adds": [
    "stick_L",
    "stick_R",
-   "stick_driver_L",
-   "stick_driver_R"
+   "stick_driver_L"
   ],
   "dir": [
    0,
@@ -218,10 +217,9 @@
   "check": "Stick stands straight up. Cable not twisted or pinched."
  },
  {
-  "title": "Fit the USB-C link boards",
+  "title": "Fit the USB-C link boards and the haptic driver",
   "adds": [
-   "usbc_L",
-   "usbc_R"
+   "haptic_driver"
   ],
   "dir": [
    0,
@@ -248,17 +246,15 @@
    "diodes_R",
    "sockets_L",
    "sockets_R",
-   "pico_L",
-   "pico_R",
    "encoder",
-   "led",
-   "fpc_adapter",
-   "haptic_driver",
    "haptic_motor",
    "thumb_board_L",
    "thumb_board_R",
    "thumb_sockets_L",
-   "thumb_sockets_R"
+   "thumb_sockets_R",
+   "controller_L",
+   "controller_R",
+   "zif"
   ],
   "dir": [
    0,
@@ -279,7 +275,10 @@
   "title": "Screw the boards down",
   "adds": [
    "screws_L",
-   "screws_R"
+   "screws_R",
+   "usbc_L",
+   "usbc_R",
+   "stick_driver_R"
   ],
   "dir": [
    0,
@@ -332,8 +331,9 @@
   }
  },
  {
-  "title": "Screen and covers",
+  "title": "Lights, screen and top skin",
   "adds": [
+   "light_board",
    "screen",
    "cover_L",
    "cover_R"

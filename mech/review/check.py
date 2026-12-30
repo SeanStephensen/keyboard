@@ -100,7 +100,7 @@ for side in 'LR':
              key_top=round(model.PCB_T+model.CAP_Z1+model.LIFT, 1), **o_t)
     if h['knob']:
         o['knob_to_caps_plan'] = round(min_gap_plan(h['knob'], 10.5, rects), 2)
-        o['knob_top'] = round(model.COVER_Z1+0.8+model.KNOB_H, 1)
+        o['knob_top'] = round(model.COVER_Z1+2.3+model.KNOB_H, 1)
     for px, py in model.corner_posts(h):
         o.setdefault('screw_head_to_housing', []).append(round(min(Point(px, py).distance(model.srect(k['x'], k['y'], 13.8, 13.8, k['rot'])) for k in h['keys']) - 1.75, 2))
     from shapely.geometry import box as sb
