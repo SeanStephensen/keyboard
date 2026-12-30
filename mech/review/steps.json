@@ -161,12 +161,12 @@
    "magsafe_L": [
     0,
     0,
-    1
+    -1
    ],
    "magsafe_R": [
     0,
     0,
-    1
+    -1
    ],
    "foot_magnets_L": [
     0,
@@ -278,7 +278,8 @@
    "screws_R",
    "usbc_L",
    "usbc_R",
-   "stick_driver_R"
+   "stick_driver_R",
+   "host_usbc"
   ],
   "dir": [
    0,

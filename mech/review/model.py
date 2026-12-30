@@ -161,7 +161,8 @@ def corner_posts(h):
     k = h['keys']; m = h['m']; ox = h['ox']
     pts = [(k[i]['x']-m*5.5, k[i]['y']+G.P[1]/2) for i in (4*3+3, 4*5+2)]
     W = lambda x, y: (ox+x, -y)
-    if h['side'] == 'L': pts += [W(45.5, 7.5), W(22.0, 63.0)]
+    f = G.P[1]/19.05
+    if h['side'] == 'L': pts += [W(45.5*G.P[0]/19.05, 7.5*f), W(22.0*G.P[0]/19.05, 63.0*f)]
     if h['knob']: pts.append((h['knob'][0]+9.0, h['knob'][1]+5.0))
     return pts
 
@@ -187,7 +188,8 @@ def thumb_tray_local(h):
     outer = max(outer.geoms, key=lambda g: g.area) if outer.geom_type == 'MultiPolygon' else outer
     t = prism(outer, zf0, WALL_TOP) - prism(outer.buffer(-2.5, join_style=1), zf0+THUMB_FLOOR, WALL_TOP+1)
     x0, y0, x1, y1 = outer.buffer(1).bounds
-    t -= box(x0-1, x1+1, h['tilt']['pivot']-1.0, y1+60, zf0+THUMB_FLOOR, WALL_TOP+1)
+    inner = outer.buffer(-2.5, join_style=1)
+    t -= prism(affinity.translate(inner, 0, 3.5).intersection(sbox(-500, h['tilt']['fold']-3.5, 500, h['tilt']['fold']+1.5)), zf0+THUMB_FLOOR, WALL_TOP+1)
     return t, to, zf0, outer
 
 def thumb_lift():
@@ -202,14 +204,24 @@ LIFT = 0.0      # thin sheet: nothing is lifted; the thumb ends hang below the m
 
 def keyfree(h):
     """Spots for the controller, link, haptic and stick boards, in left-half layout coordinates (x, y of the page),
-    all in areas without keys above or sockets below (estimates until the board is drawn)."""
+    all in areas without keys above or sockets below (estimates until the board is drawn). Set at 19 mm, scaled with the pitch."""
+    d = _keyfree(h)
+    sc = lambda p: (p[0]*G.P[0]/19.05, p[1]*G.P[1]/19.05)
+    for k, v in d.items():
+        if k in ('ctl', 'link'): d[k] = sc(v[:2])+tuple(v[2:])
+        elif k == 'mag': d[k] = [sc(p) for p in v]
+        elif isinstance(v, tuple): d[k] = sc(v)
+    return d
+
+def _keyfree(h):
     if h['side'] == 'L':
-        return dict(ctl=(28.9, 5.5, 'v', 'back'),          # KB2040 on headers, USB-C end out of the back wall
+        return dict(ctl=(28.9, 6.7, 'v', None),            # KB2040 on headers; the computer socket is a separate board (host)
+                    host=(14.9, 0.0),                        # Adafruit 4090 on top under the skin, socket in the back wall
                     link=(36.5, 58.6, 'h', 'inner'),        # on top under the skin, socket in the inner wall
-                    sdrv=(31.5, 35.5),                       # stick driver on the floor under the board
-                    mag=[(42.5, -6.0), (-88.0, 62.0)])       # foot magnets: inner back corner, outer front corner
+                    sdrv=(31.5, 36.2),                       # stick driver on the floor under the board
+                    mag=[(-3.5, -3.5), (-88.0, 56.0)])       # foot magnets: inner back (under the 5 key), outer front
     return dict(ctl=(-13.1, 30.0, 'v', None), link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 23.5), sdrv_top=True, hap=(-9.1, 58.4), mot=(-11.0, 42.0),
-                mag=[(-15.0, -6.0), (112.0, 62.0)])
+                mag=[(-15.0, -6.0), (112.0, 47.0)])
 
 def build():
     M = {}
@@ -226,13 +238,23 @@ def build():
             tray += cyl(px, py, FLOOR-0.1, PCB_B, 2.3) - cyl(px, py, FLOOR+0.5, PCB_B+1, 1.6)
         for dx, dy in ((-4.75, -4.75), (4.75, -4.75), (-4.75, 4.75), (4.75, 4.75)):   # stick sensor posts
             tray += cyl(sx+dx, sy+dy, FLOOR-0.1, SENS_TOP-SENS_T, 1.5) - cyl(sx+dx, sy+dy, FLOOR, SENS_TOP, 0.7)
-        ring_c = (sum(k['x'] for k in h['keys'][:24])/24, sum(k['y'] for k in h['keys'][:24])/24)
-        # round MagSafe recess, 0.8 mm deep, floor thickened inside to keep 1.2 mm (owner 2026-12-30: round)
-        tray += cyl(*ring_c, FLOOR-0.1, 2.0, 29.0) - cyl(*ring_c, FLOOR, 2.1, 22.0)
-        tray -= cyl(*ring_c, -0.1, 0.8, 28.25) - cyl(*ring_c, -0.2, 0.9, 22.75)
+        # MagSafe: 54 x 46 x 1.5 mm magnet ring hidden inside on a 0.6 mm skin, with a 0.6 mm round recess outside
+        # (owner 2026-12-30). Centred on the stick, so the stick sensor sits in the ring's hole.
+        ring_c = (sx, sy)
+        if side == 'L':   # nudge 5 mm away from the key-field screw post that sits on the ring; the sensor stays inside the hole
+            px_, py_ = corner_posts(h)[0]; d_ = math.hypot(px_-sx, py_-sy)
+            ring_c = (sx - 5*(px_-sx)/d_, sy - 5*(py_-sy)/d_)
+        tray += cyl(*ring_c, FLOOR-0.1, 2.7, 28.5) - cyl(*ring_c, FLOOR-0.2, 2.8, 22.5)
+        tray -= cyl(*ring_c, 1.2, 2.8, 27.2) - cyl(*ring_c, 1.1, 2.9, 22.8)          # pocket for the ring, from inside
+        tray -= cyl(*ring_c, -0.1, 0.6, 28.3)                                          # shallow recess outside
         # ---- thumb end: the same sheet bent down; floor, walls, board ---------------------------------------
         tt, to, zf0, tout = thumb_tray_local(h)
-        tray = tray + TL(tt)
+        # open the main shell's wall along the fold, where it joins the bent thumb part
+        tray -= prism(affinity.translate(tray_in, 0, -3.5).intersection(sbox(-500, fold-1.5, 500, fold+3.0)), FLOOR, WALL_TOP+1)
+        # the bent part ends on the bend's bisecting plane, so its inside corner doesn't poke into the main cavity
+        tt_w = TL(tt); tp = h['tilt']
+        half_space = box(-500, 500, fold-400, fold, -200, 200).rotate(Axis((0, tp['pivot'], tp['pz']), (1, 0, 0)), tp['deg']/2)
+        tray = tray + (tt_w & half_space)
         tray -= prism(o.buffer(0.5, join_style=1), PCB_B-0.3, WALL_TOP+1)       # keep the bent part off the main board's edge
         tpcb = prism(to, PCB_B, PCB_T)
         for k in h['keys']:
@@ -246,9 +268,12 @@ def build():
         usb_top = z1+3.2
         ctl.append((box(X-4.5, X+4.5, Y+17.5-7.3, Y+17.5+1.0, z1, usb_top), METAL))      # USB-C at the back end
         M[f'controller_{side}'] = ctl
-        # board notch over the USB-C socket, so it can rise beside the board
-        notch_ctl = box(X-5.2, X+5.2, Y+17.5-7.8, Y+30, PCB_B-1, PCB_T+1)
-        if out == 'back': tray -= box(X-4.9, X+4.9, Y+17.5-1, Y+40, z1-0.4, usb_top+0.4)
+        notch_ctl = box(X-5.2, X+5.2, Y+17.5-7.8, Y+17.5+1.5, PCB_B-1, PCB_T+1)      # board cut-out over the KB2040's own USB-C socket (unused), which stands taller than the headers
+        if side == 'L':      # computer socket: Adafruit 4090 on top of the board under the skin, wired to the KB2040's USB pads
+            hx, hy = Wp(*spots['host']); back = main_out.bounds[3]-2.5
+            hb = [(box(hx-7.1, hx+7.1, back-20.7, back-0.3, PCB_T+0.3, PCB_T+1.9), '#222'), (box(hx-4.5, hx+4.5, back-7.8, back+0.7, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
+            M['host_usbc'] = hb
+            tray -= box(hx-4.9, hx+4.9, back-1, back+6, PCB_T+2.0, PCB_T+1.9+3.9)
         # ---- USB-C link board (Adafruit 4090, 20.4 x 14.2 x 5.0) on top of the board, under the skin, socket in the inner wall
         lx, ly, _, _ = spots['link']; X, Y = Wp(lx, ly)
         wall = (main_out.bounds[2]-2.5) if side == 'L' else (main_out.bounds[0]+2.5)
@@ -258,7 +283,8 @@ def build():
         link_cut = box(min(s0, s1)-(0 if side == 'L' else 6), max(s0, s1)+(6 if side == 'L' else 0), Y-4.9, Y+4.9, PCB_T+2.0, PCB_T+1.9+3.9)
         tray -= link_cut
         # ---- board ---------------------------------------------------------------------------
-        pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5) - notch_ctl
+        pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
+        if notch_ctl is not None: pcb -= notch_ctl
         for k in h['keys']:
             if not k['thumb']: pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
         for px, py in posts: pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
@@ -306,10 +332,14 @@ def build():
         M[f'stick_driver_{side}'] = [(box(dx-7.25, dx+7.25, dy-11.5, dy+11.5, dz, dz+1.0), BLUE), (box(dx-4, dx+4, dy-6, dy+4, dz+1.0, dz+2.2), CHIP)]
         # ---- foot magnets (6 x 2 mm discs) in floor bosses, put in from inside: one per foot spot
         mags = []
-        for mp in spots['mag']:
-            mx_, my_ = Wp(*mp); tray += cyl(mx_, my_, FLOOR-0.1, 2.6, 4.2) - cyl(mx_, my_, 0.6, 2.7, 3.05)
-            mags.append((cyl(mx_, my_, 0.6, 2.6, 3.0), METAL))
+        for i_, mp in enumerate(spots["mag"]):
+            mx_, my_ = Wp(*mp); tray += cyl(mx_, my_, FLOOR-0.1, 2.5, 4.2) - cyl(mx_, my_, 1.0, 2.6, 3.05)   # 0.4 recess + 0.6 skin under a 6 x 1.5 disc
+            mags.append((cyl(mx_, my_, 1.0, 2.5, 3.0), METAL))
+            tray -= cyl(mx_, my_, 1.0, 2.6, 3.05)
+            rw, rd = (14.4, 11.4) if i_ == 1 else (14.4, 6.4)      # flat 0.4 mm recess outside (hex thread's sizes); ramps not drawn
+            tray -= box(mx_-rw/2, mx_+rw/2, my_-rd/2, my_+rd/2, -0.1, 0.4)
         M[f'foot_magnets_{side}'] = mags
+        M[f'tray_{side}'] = [(tray, CASE_C)]
         # ---- screws ------------------------------------------------------------------------------------------
         M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.0, PCB_T, 0.95), '#6f7478') for px, py in posts]
         M[f'inserts_{side}'] = [(cyl(px, py, PCB_B-3.0, PCB_B-0.05, 1.6)-cyl(px, py, PCB_B-3.1, PCB_B, 1.0), GOLD) for px, py in posts]
@@ -360,7 +390,7 @@ def build():
                 mx, my = Wp(*spots['mot'])
                 M['haptic_motor'] = [(cyl(mx, my, PCB_T, PCB_T+2.7, 5.0), METAL)]
         M[f'cover_{side}'] = [(cover, COVER_C)]
-        M[f'magsafe_{side}'] = [(cyl(*ring_c, 0.05, 0.75, 28.0) - cyl(*ring_c, 0, 0.8, 23.0), '#9aa0a4')]
+        M[f'magsafe_{side}'] = [(cyl(*ring_c, 1.25, 2.7, 27.0) - cyl(*ring_c, 1.2, 2.8, 23.0), '#9aa0a4')]
     if LIFT:      # stand everything up so the case underside is z = 0 again
         M = {k: [(Pos(0, 0, LIFT)*s, c) for s, c in v] for k, v in M.items()}
     return M
