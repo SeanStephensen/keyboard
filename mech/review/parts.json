@@ -448,7 +448,7 @@
    "g": "Boards",
    "pn": "ELEC011",
    "q": 1,
-   "what": "Joins the halves with an ordinary USB-C cable. On top of the board under the skin, socket in the inner wall; four wires to the main board.",
+   "what": "Joins the halves with an ordinary USB-C cable. Screwed to two bosses in the shell with its socket in the inner wall window, so plug force goes into the shell; four wires to the board.",
    "maker": "Adafruit 4090 USB-C breakout",
    "made": "Adafruit",
    "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
@@ -471,7 +471,7 @@
    "g": "Boards",
    "pn": "ELEC011",
    "q": 1,
-   "what": "Joins the halves with an ordinary USB-C cable. On top of the board under the skin, socket in the inner wall; four wires to the main board.",
+   "what": "Joins the halves with an ordinary USB-C cable. Screwed to two bosses in the shell with its socket in the inner wall window, so plug force goes into the shell; four wires to the board.",
    "maker": "Adafruit 4090 USB-C breakout",
    "made": "Adafruit",
    "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
@@ -494,7 +494,7 @@
    "g": "Fixings",
    "pn": "HW001",
    "q": 4,
-   "what": "M2 × 4 low-head screws hold each board to the tray posts. Two are in the gaps between rows, where no housing sits above and no socket below.",
+   "what": "M2 × 4 low-head screw from the board top into each brass spacer. Two are in the gaps between rows, where no housing sits above.",
    "made": "Screw kit",
    "shop": "Amazon.ca",
    "price": "kit about 12",
@@ -513,7 +513,7 @@
    "g": "Fixings",
    "pn": "HW001",
    "q": 4,
-   "what": "M2 × 4 low-head screws hold each board to the tray posts. Two are in the gaps between rows, where no housing sits above and no socket below.",
+   "what": "M2 × 4 low-head screw from the board top into each brass spacer. Two are in the gaps between rows, where no housing sits above.",
    "made": "Screw kit",
    "shop": "Amazon.ca",
    "price": "kit about 12",
@@ -977,7 +977,7 @@
    "g": "Boards",
    "pn": "ELEC011",
    "q": 1,
-   "what": "A third Adafruit 4090, on top of the left board under the skin, socket in the back wall about 10.7 mm above the desk. Wired to the KB2040’s USB pads.",
+   "what": "Computer socket: a third Adafruit 4090, screwed to the shell with its socket in the back wall window about 10.7 mm above the desk. Wired to the KB2040’s USB pads.",
    "maker": "Adafruit 4090 USB-C breakout",
    "made": "Adafruit",
    "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
@@ -1036,6 +1036,252 @@
    "st": "proposed",
    "basis": "maker page",
    "basisNote": "Adafruit page gives 23 mm; thickness guessed"
+  },
+  "shell_L": {
+   "n": "Top shell, left",
+   "g": "Case",
+   "pn": "MECH001",
+   "q": 1,
+   "what": "Proposed (not approved): skin and side walls printed as one piece across the 15° bend, top face up, supports only inside. Hexagon screen window, seven 0.6 mm light spots, key openings, USB-C windows and two skin posts that hold the board.",
+   "mat": "Printed PETG",
+   "made": "3D printed (friend or local service)",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    40
+   ],
+   "shop": "Friend’s printer",
+   "price": "about 20 for both halves with the floor plates",
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; print tolerances not tried yet"
+  },
+  "floor_L": {
+   "n": "Main floor plate, left",
+   "g": "Case",
+   "pn": "MECH004",
+   "q": 1,
+   "what": "Proposed: flat 2.3 mm plate printed outside face up, so the MagSafe recess, foot recesses, ramps and label recess come out clean. Pockets inside hold the ring, the foot magnets, the stick sensor and clear the controller. Fixed by countersunk screws into the brass spacers.",
+   "mat": "Printed PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -40
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "floor_thumb_L": {
+   "n": "Thumb floor plate, left",
+   "g": "Case",
+   "pn": "MECH005",
+   "q": 1,
+   "what": "Proposed: small flat plate under the thumb keys, meeting the main plate under the bend. How it is held (a lip in the thumb walls) is not drawn yet.",
+   "mat": "Printed PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    -40
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; fixing not drawn"
+  },
+  "spacers_L": {
+   "n": "Brass spacer, left",
+   "g": "Fixings",
+   "pn": "HW005",
+   "q": 4,
+   "what": "M2 × 3 female-female hex spacer between board and floor plate at each old post spot. Carries the typing load to the floor.",
+   "maker": "M2 × 3 F-F brass hex spacer (kit)",
+   "shop": "Amazon.ca (M2 spacer kit)",
+   "price": "in a kit, about 12 (est.)",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -30
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size, kit not picked"
+  },
+  "floor_screws_L": {
+   "n": "Floor screw, left",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 4,
+   "what": "M2 × 5 countersunk screw from underneath into each spacer, head flush with the floor.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -50
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard ISO 10642 size"
+  },
+  "skin_inserts_L": {
+   "n": "Skin post insert, left",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 heat-set insert in each of the two skin posts.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    30
+   ],
+   "stage": 3,
+   "basis": "guessed",
+   "basisNote": "Kit not picked"
+  },
+  "skin_screws_L": {
+   "n": "Skin post screw, left",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 6 low-head screw from the board underside into each skin post.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -30
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "shell_R": {
+   "n": "Top shell, right",
+   "g": "Case",
+   "pn": "MECH001",
+   "q": 1,
+   "what": "Proposed (not approved): skin and side walls printed as one piece across the 15° bend, top face up, supports only inside. Hexagon screen window, seven 0.6 mm light spots, key openings, USB-C windows and two skin posts that hold the board.",
+   "mat": "Printed PETG",
+   "made": "3D printed (friend or local service)",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    40
+   ],
+   "shop": "Friend’s printer",
+   "price": "about 20 for both halves with the floor plates",
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; print tolerances not tried yet"
+  },
+  "floor_R": {
+   "n": "Main floor plate, right",
+   "g": "Case",
+   "pn": "MECH004",
+   "q": 1,
+   "what": "Proposed: flat 2.3 mm plate printed outside face up, so the MagSafe recess, foot recesses, ramps and label recess come out clean. Pockets inside hold the ring, the foot magnets, the stick sensor and clear the controller. Fixed by countersunk screws into the brass spacers.",
+   "mat": "Printed PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -40
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "floor_thumb_R": {
+   "n": "Thumb floor plate, right",
+   "g": "Case",
+   "pn": "MECH005",
+   "q": 1,
+   "what": "Proposed: small flat plate under the thumb keys, meeting the main plate under the bend. How it is held (a lip in the thumb walls) is not drawn yet.",
+   "mat": "Printed PETG",
+   "made": "3D printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    -10,
+    -40
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design; fixing not drawn"
+  },
+  "spacers_R": {
+   "n": "Brass spacer, right",
+   "g": "Fixings",
+   "pn": "HW005",
+   "q": 3,
+   "what": "M2 × 3 female-female hex spacer between board and floor plate at each old post spot. Carries the typing load to the floor.",
+   "maker": "M2 × 3 F-F brass hex spacer (kit)",
+   "shop": "Amazon.ca (M2 spacer kit)",
+   "price": "in a kit, about 12 (est.)",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -30
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size, kit not picked"
+  },
+  "floor_screws_R": {
+   "n": "Floor screw, right",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 3,
+   "what": "M2 × 5 countersunk screw from underneath into each spacer, head flush with the floor.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -50
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard ISO 10642 size"
+  },
+  "skin_inserts_R": {
+   "n": "Skin post insert, right",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 heat-set insert in each of the two skin posts.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    30
+   ],
+   "stage": 3,
+   "basis": "guessed",
+   "basisNote": "Kit not picked"
+  },
+  "skin_screws_R": {
+   "n": "Skin post screw, right",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 6 low-head screw from the board underside into each skin post.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -30
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
   }
  },
  "notModelled": [

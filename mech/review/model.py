@@ -162,7 +162,7 @@ def corner_posts(h):
     pts = [(k[i]['x']-m*5.5, k[i]['y']+G.P[1]/2) for i in (4*3+3, 4*5+2)]
     W = lambda x, y: (ox+x, -y)
     f = G.P[1]/19.05
-    if h['side'] == 'L': pts += [W(45.5*G.P[0]/19.05, 7.5*f), W(22.0*G.P[0]/19.05, 63.0*f)]
+    if h['side'] == 'L': pts += [W(44.8*G.P[0]/19.05, 7.5*f), W(22.0*G.P[0]/19.05, 63.0*f)]
     if h['knob']: pts.append((h['knob'][0]+9.0, h['knob'][1]+5.0))
     return pts
 
@@ -255,6 +255,95 @@ def _keyfree(h):
     return dict(ctl=(-13.1, 30.0, 'v', None), link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 23.5), sdrv_top=True, hap=(-9.1, 58.4), mot=(-11.0, 42.0),
                 mag=[(-15.7, -3.5), (112.0, 47.0)])
 
+SPLIT = os.environ.get('LIM_SPLIT', 'shell')   # 'shell' (proposed 2026-12-30): top shell + flat floor plates; 'tray': floor tray + skin
+PLATE = 2.3                                    # floor plate thickness in the shell split: flat inside, so it prints outside face up
+FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
+
+def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_space, TL, posts, ring_c, spots, Wp, sx, sy):
+    """Proposed print split (coordinator's call, 2026-12-30, not approved by the owner): one top shell (skin and walls,
+    printed top face up), and two flat floor plates (main and thumb) that print outside face up. Brass M2 x 3 spacers
+    replace the floor posts; the shell holds the board by two skin posts; the stick sensor sits in a pocket in the plate."""
+    tp = h['tilt']; inner_t = tout.buffer(-2.5, join_style=1)
+    tx0, _, tx1, _ = inner_t.bounds          # strips only where the thumb part joins, not under the plain front wall
+    fold_strip = affinity.translate(tray_in, 0, -3.5).intersection(sbox(tx0, fold-1.5, tx1, fold+3.0))
+    back_strip = affinity.translate(inner_t, 0, 3.5).intersection(sbox(tx0, fold-3.5, tx1, fold+1.5))
+    # shell = walls of the old tray (with their socket windows) + the skin
+    wall_reg = prism(main_out.difference(tray_in), -1, 40) + (TL(prism(tout.difference(inner_t).difference(sbox(tx0, fold-3.0, tx1, fold+1.0)), -40, 40)) & half_space)
+    shell = (tray & wall_reg) - prism(fold_strip, -1, WALL_TOP+1) - TL(prism(back_strip, -5, WALL_TOP+1))
+    shell = shell + cover
+    # floor plates
+    fpm = unary_union([tray_in, fold_strip]).buffer(-0.2, join_style=1)
+    fpt = unary_union([inner_t, back_strip]).buffer(-0.2, join_style=1)
+    hs_main = half_space.translate((0, 0.1, 0)); hs_thumb = half_space.translate((0, -0.1, 0))
+    fl = prism(fpm, 0, PLATE) - hs_main
+    flt = TL(prism(fpt, 0, PLATE)) & hs_thumb
+    # MagSafe ring: pocket from inside down to a 0.6 mm skin, 0.6 mm recess and ramp outside
+    fl -= cyl(*ring_c, 1.2, PLATE+1, 27.2) - cyl(*ring_c, 1.1, PLATE+2, 22.8)
+    fl -= cyl(*ring_c, -0.1, 0.6, MAGSAFE_D/2)
+    fl -= ramp_cut(*ring_c, 1 if side == 'R' else -1, 0, MAGSAFE_D, 20.0, 42.0, 0.6)
+    sg = 1 if side == 'R' else -1
+    for i_, mp in enumerate(spots['mag']):
+        mx_, my_ = Wp(*mp)
+        fl -= cyl(mx_, my_, 1.0, PLATE+1, 3.05)
+        rw, rd = (14.4, 11.4) if i_ == 1 else (6.4, 14.4)
+        fl -= box(mx_-rw/2, mx_+rw/2, my_-rd/2, my_+rd/2, -0.1, 0.4)
+        fl -= ramp_cut(mx_, my_, 0, 1, 14.4, 5.0, 11.5, 0.4) if i_ == 1 else ramp_cut(mx_, my_, sg, 0, 14.4, 2.5, 9.0, 0.4)
+    lx, ly = Wp(*(LABEL_19 if PITCH == '19' else LABEL_18)[side])
+    hexl = SPoly([(lx + 13.9*math.sin(math.radians(60*i)), ly + 13.9*math.cos(math.radians(60*i))) for i in range(6)]).buffer(-0.8, join_style=1).buffer(0.8, join_style=1)
+    fl -= prism(hexl, -0.1, 0.3)
+    # pockets in the inside face for parts that hang lower than the plate top (they print as voids on the bed)
+    for key in (f'stick_{side}', f'controller_{side}'):
+        bb = Compound(children=[q for q, _ in M[key]]).bounding_box()
+        if bb.min.Z < PLATE + 0.3:
+            fl -= box(bb.min.X-0.3, bb.max.X+0.3, bb.min.Y-0.3, bb.max.Y+0.3, max(0.9, bb.min.Z-0.3), PLATE+1)
+    # brass spacers at the old post spots, screwed to the board from the top and to the plate from below (countersunk)
+    sp, fs = [], []
+    for px, py in posts:
+        sp.append((extrude(Pos(px, py, PLATE)*Rot(0, 0, 30)*RegularPolygon(1.85, 6), amount=PCB_B-PLATE) - cyl(px, py, PLATE-1, PCB_B+1, 1.0), GOLD))
+        cs = Solid.make_cone(1.95, 1.0, 1.2, Plane((px, py, 0))) + cyl(px, py, 1.1, PLATE+1.4, 0.95)   # M2 x 4 countersunk
+        fs.append((cs, '#6f7478'))
+        fl -= Solid.make_cone(2.05, 1.1, 1.25, Plane((px, py, -0.05))) + cyl(px, py, -1, PLATE+1, 1.1)
+    M[f'spacers_{side}'] = sp; M[f'floor_screws_{side}'] = fs
+    M.pop(f'inserts_{side}', None)
+    # two skin posts hold the shell to the board: screws from the board underside into inserts in the posts
+    top_parts = [k for k in M if (k.endswith('_'+side) or k in (('screen', 'zif', 'host_usbc', 'light_board') if side == 'L' else ('encoder', 'haptic_motor')))
+                 and not k.startswith(('tray', 'cover', 'pcb', 'thumb', 'floor', 'spacers', 'magsafe', 'foot', 'stick_cap', 'keycaps'))]
+    blocked = []
+    for k in top_parts:
+        for q, _ in M[k]:
+            b = q.bounding_box()
+            if b.max.Z > PCB_T + 0.05 and b.min.Z < COVER_Z0: blocked.append(sbox(b.min.X, b.min.Y, b.max.X, b.max.Y))
+    for px, py in posts: blocked.append(SPoint(px, py).buffer(3.5))
+    skin_solid = main_out.buffer(-2.5).intersection(outline(h).buffer(-1.0))
+    solid_top = Compound(children=[cover]).bounding_box()
+    free = skin_solid.difference(unary_union(blocked).buffer(3.0))
+    cands = []
+    x0, y0, x1, y1 = free.bounds
+    import numpy as _np
+    for x in _np.arange(x0, x1, 1.5):
+        for y in _np.arange(y0, y1, 1.5):
+            if free.contains(SPoint(x, y)): cands.append((x, y))
+    # the skin must be solid above: test with a thin slice of the cover
+    probe = []
+    for c in cands:
+        if (cover & cyl(c[0], c[1], COVER_Z0+0.1, COVER_Z0+0.3, 2.6)).volume > 0.9*math.pi*2.6**2*0.2: probe.append(c)
+    best = max(((a, b) for a in probe for b in probe), key=lambda ab: math.dist(*ab)) if len(probe) > 1 else None
+    if best is None: raise RuntimeError('no room for skin posts on ' + side)
+    si, ss = [], []
+    for px, py in best:
+        shell += cyl(px, py, PCB_T+0.2, COVER_Z0+0.01, 2.5) - cyl(px, py, PCB_T, PCB_T+3.2, 1.6)
+        si.append((cyl(px, py, PCB_T+0.2, PCB_T+3.2, 1.6) - cyl(px, py, PCB_T, PCB_T+3.3, 1.0), GOLD))
+        ss.append((cyl(px, py, PCB_B-1.3, PCB_B, 1.75) + cyl(px, py, PCB_B, PCB_T+3.0, 0.95), '#6f7478'))
+    M[f'skin_inserts_{side}'] = si; M[f'skin_screws_{side}'] = ss
+    M[f'pcb_{side}'] = [(M[f'pcb_{side}'][0][0] - cyl(best[0][0], best[0][1], PCB_B-1, PCB_T+1, 1.1) - cyl(best[1][0], best[1][1], PCB_B-1, PCB_T+1, 1.1), PCB_C)]
+    M.pop(f'tray_{side}', None); M.pop(f'cover_{side}', None)
+    M[f'shell_{side}'] = [(shell, COVER_C)]
+    M[f'floor_{side}'] = [(fl, CASE_C)]
+    M[f'floor_thumb_{side}'] = [(flt, CASE_C)]
+    SKIN_POSTS[side] = best
+
+SKIN_POSTS = {}
+
 def build():
     M = {}
     for side in ('L', 'R'):
@@ -304,6 +393,8 @@ def build():
             hb = [(box(hx-7.1, hx+7.1, back-20.7, back-0.3, PCB_T+0.3, PCB_T+1.9), '#222'), (box(hx-4.5, hx+4.5, back-7.8, back+0.7, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
             M['host_usbc'] = hb
             tray -= box(hx-4.9, hx+4.9, back-1, back+6, PCB_T+2.0, PCB_T+1.9+3.9)
+            if SPLIT == 'shell':   # it rises into place with the board: a hidden groove inside the back wall, 1 mm of wall left outside
+                tray -= box(hx-4.9, hx+4.9, back-1, back+1.5, -1, PCB_T+2.1)
         # ---- USB-C link board (Adafruit 4090, 20.4 x 14.2 x 5.0) on top of the board, under the skin, socket in the inner wall
         lx, ly, _, _ = spots['link']; X, Y = Wp(lx, ly)
         wall = (main_out.bounds[2]-2.5) if side == 'L' else (main_out.bounds[0]+2.5)
@@ -358,7 +449,7 @@ def build():
         top = SENS_TOP+STICK_H+STICK_X
         M[f'stick_cap_{side}'] = [(cyl(sx, sy, top-TP_CAP_IN, top-TP_CAP_IN+TP_CAP_H, TP_CAP_R) - cyl(sx, sy, top-TP_CAP_IN-1, top, 1.15), '#2a2a2a')]   # black cap (owner prefers black)
         # stick driver/adapter board: placeholder size, on the floor under the board in a key-free spot
-        dx, dy = Wp(*spots['sdrv']); dz = PCB_T+1.2 if spots.get('sdrv_top') else FLOOR      # right: on top of the board on spacers, under the skin
+        dx, dy = Wp(*spots['sdrv']); dz = PCB_T+1.2 if spots.get('sdrv_top') else FLOOR_TOP      # right: on top of the board on spacers, under the skin
         M[f'stick_driver_{side}'] = [(box(dx-7.25, dx+7.25, dy-11.5, dy+11.5, dz, dz+1.0), BLUE), (box(dx-4, dx+4, dy-6, dy+4, dz+1.0, dz+2.2), CHIP)]
         # ---- foot magnets (6 x 2 mm discs) in floor bosses, put in from inside: one per foot spot
         mags = []
@@ -377,7 +468,7 @@ def build():
         tray -= prism(hexl, -0.1, 0.3)
         M[f'tray_{side}'] = [(tray, CASE_C)]
         # ---- screws ------------------------------------------------------------------------------------------
-        M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.0, PCB_T, 0.95), '#6f7478') for px, py in posts]
+        M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-(1.4 if SPLIT == 'shell' else 3.0), PCB_T, 0.95), '#6f7478') for px, py in posts]   # shell split: M2 x 3 into the spacer
         M[f'inserts_{side}'] = [(cyl(px, py, PCB_B-3.0, PCB_B-0.05, 1.6)-cyl(px, py, PCB_B-3.1, PCB_B, 1.0), GOLD) for px, py in posts]
         # ---- top skin: one level surface with openings for the keys (and the bent thumb part, tilted) ------------
         def cap_plan(k):
@@ -422,11 +513,13 @@ def build():
             M['encoder'].append((cyl(kx, ky, COVER_Z1+2.0, kz0+KNOB_H-1.2, 3.0), '#d6d8d9'))
             if HAPTIC:   # Adafruit 2305 DRV2605L board on the floor in the key-free strip by the thumbs; motor disc on the board top
                 hx, hy = Wp(*spots['hap'])
-                M['haptic_driver'] = [(box(hx-12.9, hx+12.9, hy-8.9, hy+8.9, FLOOR, FLOOR+1.6), BLUE), (box(hx-3, hx+3, hy-3, hy+3, FLOOR+1.6, FLOOR+2.6), CHIP)]
+                M['haptic_driver'] = [(box(hx-12.9, hx+12.9, hy-8.9, hy+8.9, FLOOR_TOP, FLOOR_TOP+1.6), BLUE), (box(hx-3, hx+3, hy-3, hy+3, FLOOR_TOP+1.6, FLOOR_TOP+2.6), CHIP)]
                 mx, my = Wp(*spots['mot'])
                 M['haptic_motor'] = [(cyl(mx, my, PCB_T, PCB_T+2.7, 5.0), METAL)]
         M[f'cover_{side}'] = [(cover, COVER_C)]
         M[f'magsafe_{side}'] = [(cyl(*ring_c, 1.25, 2.7, 27.0) - cyl(*ring_c, 1.2, 2.8, 23.0), '#9aa0a4')]
+        if SPLIT == 'shell':
+            split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_space, TL, posts, ring_c, spots, Wp, sx, sy)
     if LIFT:      # stand everything up so the case underside is z = 0 again
         M = {k: [(Pos(0, 0, LIFT)*s, c) for s, c in v] for k, v in M.items()}
     return M

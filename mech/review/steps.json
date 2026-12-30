@@ -142,103 +142,88 @@
   "check": "Encoder sits flat. Light points straight up. Adapter connector latch opens. Haptic driver pins all soldered."
  },
  {
-  "title": "Prepare the trays",
+  "title": "Prepare the top shells",
   "adds": [
-   "tray_L",
-   "tray_R",
-   "inserts_L",
-   "inserts_R",
-   "magsafe_L",
-   "magsafe_R",
-   "foot_magnets_L",
-   "foot_magnets_R"
+   "shell_L",
+   "shell_R",
+   "skin_inserts_L",
+   "skin_inserts_R",
+   "light_board",
+   "usbc_L",
+   "usbc_R"
   ],
   "fixed": [
-   "tray_L",
-   "tray_R"
+   "shell_L",
+   "shell_R"
   ],
-  "dirs": {
-   "magsafe_L": [
-    0,
-    0,
-    -1
-   ],
-   "magsafe_R": [
-    0,
-    0,
-    -1
-   ],
-   "foot_magnets_L": [
-    0,
-    0,
-    -1
-   ],
-   "foot_magnets_R": [
-    0,
-    0,
-    -1
-   ]
-  },
   "dir": [
    0,
    0,
-   -1
+   1
   ],
   "dist": 12,
   "view": [
    0.7,
    -1,
-   0.9
+   -0.9
   ],
-  "do": "Press an M2 heat-set insert into each post with the iron at about 200 °C. Glue the MagSafe ring into its pocket inside the floor and a disc magnet into each foot pocket (check the poles with the foot first).",
-  "tools": "Soldering iron with insert tip",
-  "check": "Inserts flush and square; a screw turns in by hand. Ring sits below the floor surface."
+  "tools": "Soldering iron with insert tip, small screwdriver",
+  "dirs": {
+   "usbc_L": [
+    1,
+    0,
+    0
+   ],
+   "usbc_R": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "do": "Lay each shell top face down. Press an M2 insert into each of the two skin posts. Left: clip the light disc onto its two pegs. Slide each USB-C link board outwards until its socket sits in the wall window and screw it to its two shell bosses (M2 × 4), so a plug pushes against the shell, not the board.",
+  "check": "Sockets sit square in the windows; light disc can’t rattle."
  },
  {
-  "title": "Fit the pointing sticks",
+  "title": "Spacers, screen and top boards on the main boards",
   "adds": [
-   "stick_L",
-   "stick_R",
-   "stick_driver_L"
+   "spacers_L",
+   "spacers_R",
+   "screws_L",
+   "screws_R",
+   "screen",
+   "stick_driver_R",
+   "host_usbc"
   ],
+  "bench": true,
   "dir": [
    0,
    0,
    -1
   ],
-  "dist": 20,
+  "dist": 10,
   "view": [
-   1,
-   -1.2,
-   0.9
-  ],
-  "do": "Screw the 4 mm extension onto each stick. Set each sensor onto its four posts and melt the post tips over it with the iron. Left: lay the stick driver on the floor and connect its flat cable.",
-  "tools": "Soldering iron with a flat tip",
-  "check": "Stick stands straight up. Cable not twisted or pinched."
- },
- {
-  "title": "Fit the USB-C link boards and the haptic driver",
-  "adds": [
-   "haptic_driver"
-  ],
-  "dir": [
-   0,
-   0,
-   -1
-  ],
-  "dist": 15,
-  "view": [
-   0,
+   0.6,
    -1,
-   0.5
+   0.9
   ],
-  "do": "Right: lay the haptic driver flat on the floor in its spot. Solder its wires (and every board-to-board wire) now, with plenty of slack across the bend.",
-  "tools": "Soldering iron, wire strippers",
-  "check": "A cable plugs in without pushing the board back."
+  "tools": "Small screwdriver, 5.5 mm nut driver",
+  "dirs": {
+   "spacers_L": [
+    0,
+    0,
+    1
+   ],
+   "spacers_R": [
+    0,
+    0,
+    1
+   ]
+  },
+  "do": "Screw a brass M2 × 3 spacer under each post hole with an M2 × 3 low-head screw from the top. Left: set the screen in its frame on the board (frame not drawn yet) and latch its cable into the connector. Right: stand the stick driver on the board top. Left: screw the computer USB-C board to the board top on two 2 mm nylon spacers.",
+  "warn": "The screen frame on the board is the fix for oversight: the cable must not tie the shell to the board. Not drawn yet."
  },
  {
-  "title": "Drop the boards in",
-  "adds": [],
+  "title": "Board into the shell",
   "moves": [
    "pcb_L",
    "pcb_R",
@@ -254,47 +239,86 @@
    "thumb_sockets_R",
    "controller_L",
    "controller_R",
-   "zif"
-  ],
-  "dir": [
-   0,
-   0,
-   -1
-  ],
-  "dist": 15,
-  "view": [
-   1,
-   -1.2,
-   0.9
-  ],
-  "do": "Solder the stick, haptic and thumb wires to their pads, then lower each board into its tray so the stick passes through the round hole and the thumb tab lies on the bent part.",
-  "tools": "Soldering iron",
-  "check": "Board rests on all posts; stick doesn’t touch the edge of its hole."
- },
- {
-  "title": "Screw the boards down",
-  "adds": [
+   "zif",
+   "spacers_L",
+   "spacers_R",
    "screws_L",
    "screws_R",
-   "usbc_L",
-   "usbc_R",
+   "screen",
    "stick_driver_R",
    "host_usbc"
   ],
+  "adds": [
+   "skin_screws_L",
+   "skin_screws_R"
+  ],
   "dir": [
    0,
    0,
-   -1
+   1
   ],
-  "dist": 10,
+  "dist": 15,
   "view": [
-   1,
-   -1.2,
-   0.9
+   0.7,
+   -1,
+   -0.9
   ],
-  "do": "M2 × 4 low-head screws into every post, snug, not tight. Then the USB-C boards on top: each socket into its wall notch, held by two M2 screws so a plug can’t push it in. Right stick driver on top.",
-  "tools": "1.5 mm hex key or small Phillips",
-  "check": "Board doesn’t rattle."
+  "tools": "Small screwdriver, soldering iron",
+  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, thumb tab onto the bent part, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 6 screws from the board underside into the skin posts."
+ },
+ {
+  "title": "Floor plates in",
+  "adds": [
+   "floor_L",
+   "floor_R",
+   "floor_thumb_L",
+   "floor_thumb_R",
+   "magsafe_L",
+   "magsafe_R",
+   "foot_magnets_L",
+   "foot_magnets_R",
+   "stick_L",
+   "stick_R",
+   "stick_driver_L",
+   "haptic_driver",
+   "floor_screws_L",
+   "floor_screws_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 14,
+  "view": [
+   0.7,
+   -1,
+   -0.9
+  ],
+  "tools": "Glue (CA or epoxy), double-sided tape, small screwdriver",
+  "do": "On the bench: glue the MagSafe ring into its pocket and a disc magnet into each foot pocket (check the poles with the foot first), screw the 4 mm extension onto each stick and set each sensor in its pocket on a dot of tape; left driver board and right haptic driver on the floor. Plug the stick cables and solder the haptic wires. Lift each main plate into the walls so the stick rises through the board hole, and fix it with M2 × 4 countersunk screws into the spacers.",
+  "check": "Foot snaps to both spots; ring holds the stand; stick moves the pointer."
+ },
+ {
+  "title": "Thumb floor plates",
+  "moves": [
+   "floor_thumb_L",
+   "floor_thumb_R"
+  ],
+  "adds": [],
+  "dir": [
+   0,
+   -0.2588,
+   0.9659
+  ],
+  "dist": 12,
+  "view": [
+   0.3,
+   -1,
+   -0.7
+  ],
+  "tools": "None",
+  "do": "Push each thumb plate into the bent part until it meets the main plate under the bend; the thumb wall lip holds it (detail not drawn yet)."
  },
  {
   "title": "Press in the switches",
@@ -330,30 +354,6 @@
     -0.9659
    ]
   }
- },
- {
-  "title": "Lights, screen and top skin",
-  "adds": [
-   "light_board",
-   "screen",
-   "cover_L",
-   "cover_R"
-  ],
-  "dir": [
-   0,
-   0,
-   -1
-  ],
-  "dist": 14,
-  "view": [
-   0.6,
-   -1.1,
-   1.0
-  ],
-  "do": "Left: clip the light disc onto its two pegs under the skin, slide the screen cable into its connector and close the latch, set the screen in its pocket. Lay each skin on and fix it.",
-  "tools": "Plastic spudger",
-  "check": "Screen shows the test image; covers sit flush with the key tops.",
-  "warn": "Proposed change: hold the screen on the board, not in the skin, so the skin lifts off without unlatching its cable (oversight 3)."
  },
  {
   "title": "Keycaps, stick caps and knob",

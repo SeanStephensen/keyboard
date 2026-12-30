@@ -68,6 +68,9 @@ probs = [
  dict(t='The knob stands above the keys', lvl='Proposed', p=['knob', 'encoder', 'cover_R'], view=[1, -0.4, 0.3], slice=['y', None],
       d='The encoder body and its threaded bushing stand about 11.5 mm above the board.',
       s=f'The nut clamps the skin and the knob is 8 mm tall: its top is {R["knob_top"]-L["key_top"]:.1f} mm above the key tops, {R["knob_to_caps_plan"]:.1f} mm clear of the nearest caps.'),
+ dict(t='Thumb key size is still open', lvl='Open', p=['thumb_keycaps_L', 'thumb_keycaps_R'], view=[0.2, -1, 0.6],
+      d='You asked whether the hexagon thumb keys could be a little smaller. Options are being drawn in the overall shape thread.',
+      s='The model keeps the current size until you pick. A smaller cap only changes the printed caps and the thumb openings in the shell; the switches and board stay where they are.'),
  dict(t='Heights are estimates until we hold one switch', lvl='Open', p=['switches_R', 'keycaps_R'], view=[1, -0.5, 0.4],
       d=f'Kailh doesn\u2019t publish a readable drawing of the Choc v2 heights, and the keycaps are our own print. The model allows the full 2.8 mm press; key tops are {L["key_top"]:.1f} mm above the desk.',
       s='The case and caps get their final heights from a switch in hand. They are printed, so nothing has to be re-ordered.'),
@@ -82,7 +85,7 @@ probs = [
       s='Two short ribs under the skin press each tab down at its corners, plus two printed pegs through holes in the tab. No extra screws or parts.'),
  dict(t='A plug would push the USB-C boards in', lvl='Proposed fix', p=['usbc_L', 'usbc_R', 'host_usbc'], view=[0.4, -0.6, 0.8],
       d='The three USB-C boards sit on top of the main boards under the skin. Nothing stops them sliding inwards when a cable goes in.',
-      s='Each Adafruit 4090 is screwed to the main board through its two holes with M2 × 4 screws and 2 mm nylon spacers (in the M2 kit), so the plug force goes into the board.'),
+      s='The two link boards are screwed to bosses in the shell (bosses not drawn yet), so a plug pushes against the shell. The computer one is screwed to the main board on 2 mm nylon spacers and slides up a hidden groove inside the back wall as the board goes in; on the way in it would otherwise have hit the screen glass.'),
  dict(t='The 5 V parts talk to a 3.3 V controller', lvl='Proposed fix', p=['light_board', 'stick_L', 'controller_L'], view=[0.2, -0.8, 0.9],
       d='The KB2040 runs at 3.3 V. The seven lights want a 5 V signal, and the stick sensor speaks PS/2 at 5 V.',
       s='One TI SN74AHCT125N (through-hole, about CAD 1) on the left board for the lights. For the sticks, check the holykeebs adapter first; if it doesn\u2019t shift levels, two BSS138 transistors per stick on our board.'),
@@ -100,10 +103,11 @@ for p in probs:
 
 G = sorted({(info['parts'][k]['n'].replace(', left', '').replace(', right', ''), info['parts'][k].get('basisNote', '')) for k in info['parts'] if info['parts'][k].get('basis') == 'guessed'})
 info['notes'] = [
- dict(h='How to make the case: printing', p='The model draws each half as a floor tray and a top skin. That split can\u2019t print well, because both pieces bend 15\u00b0 downwards, so one end would hang below the print bed. Proposed split, three printed pieces per half:',
+ dict(h='How to make the case: printing', p='A floor tray and a separate skin can\u2019t print well, because both pieces bend 15\u00b0 downwards, so one end would hang below the print bed. The model now draws the proposed split instead (not approved yet), three printed pieces per half:',
       li=['Top shell: skin and side walls in one piece across the bend, printed top face up, with supports only inside where nobody sees them. Fine layers (about 0.1 mm) over the bend so it reads as one smooth sheet. No visible seam on top.',
           'Main floor plate and thumb floor plate: flat, printed outside face up, so the MagSafe recess, foot recesses and ramps come out clean. They meet under the bend, where only the desk sees the joint.',
-          'Key-field screw posts become M2 brass spacers on the board resting on the floor, and the stick sensor is held on the board, so the floor is plain inside apart from the ring and magnet pockets.',
+          'The plates are 2.3 mm and flat inside, so nothing sticks out of the face on the bed. Brass M2 \u00d7 3 spacers replace the printed posts: screwed to the board from the top and to the plate from below with flush countersunk screws. The stick sensor sits in a pocket in the plate. Two skin posts hold the shell to the board.',
+          'Seams: none on top or on the sides; the shell runs unbroken over the bend. Underneath, a 0.2 mm line runs 2.5 mm in from the edge all round where each plate meets the walls, one line under the bend where the main and thumb plates meet, and the flush screw heads. None of them show from above or the sides.',
           'Material: PETG (recycled if the printer allows). The 1.2 mm skin and floor are 6 layers; the 0.6 mm spots over the lights, ring and magnets are 3 layers, enough for glue and light, not for pressing on. Print one test coupon first: a light spot, a magnet pocket and a 15\u00b0 bend.',
           'Size: each half is under 160 \u00d7 110 mm and about 25 mm tall, so any printer with a 180 mm bed works.',
           'Who: the friend\u2019s printer (model still unknown), True North Studios in Kelowna (takes files by email, PETG), Solidyn in Kelowna, or the Vernon library\u2019s Bambu X1C (PLA only, reopens 2 January). About 80 g of plastic for both halves.']),
