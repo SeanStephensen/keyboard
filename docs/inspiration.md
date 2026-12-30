@@ -13,7 +13,7 @@ Lim still needs one feature that makes it its own product, the way the alarm clo
 
 Candidates:
 - **Stick dips** (for concept review): the four caps around each pointing stick need a notch for the stick anyway. Shape that notch as a gentle dip towards the stick, so fingers find it without looking and the dip doubles as the home-row cue. The two mirrored dips become Lim's mark. Test with the first printed caps. Keep them subtle: just enough to find the stick, better felt than seen (owner, 2026-12-23). Start about 0.5 mm deep at the corner nearest the stick and tune by touch on the first prints. Most caps are bought; only the thumb caps and the eight or so around the sticks are printed, so matching their colour and texture to the bought caps is a risk to check.
-- **Hexagon corners** (owner, 2026-12-29): Escape, 5, 6, Backspace and both Shifts are hexagons, the edge keys between them line up with the hexagon edges, and all other keys are square. The openings around both sticks are hexagons too. A finger can feel the corners of the board. The stick dips can still slope inside the hexagon opening.
+- **Hexagons where they help** (owner, 2026-12-30): "all the keyboard features are generally normal, but hex profiles are used where needed to make it a smoother integration overall." So far: full hexagon thumb keys, cut corners where the bottom row meets them, and hexagon openings around both sticks. The stick dips can still slope inside the hexagon opening. Replaces the hexagon corner keys of 2026-12-29.
 
 ## Moments
 Short scenes of the product in daily life. Accepted as a start (owner, 2026-12-20).
