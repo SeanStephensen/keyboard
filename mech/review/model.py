@@ -211,7 +211,30 @@ def keyfree(h):
         if k in ('ctl', 'link'): d[k] = sc(v[:2])+tuple(v[2:])
         elif k == 'mag': d[k] = [sc(p) for p in v]
         elif isinstance(v, tuple): d[k] = sc(v)
+    if PITCH != '19':   # 18 x 17 is tighter: these spots are set by hand, not scaled
+        for k, v in _keyfree_18.get(h['side'], {}).items():
+            d[k] = v + d[k][2:] if k in ('ctl', 'link') else v
     return d
+
+_keyfree_18 = {'L': dict(ctl=(28.9, 8.6), sdrv=(31.5, 39.0), host=(13.4, 0.0)),
+               'R': dict(ctl=(-12.4, 24.5))}
+
+MAGSAFE_D = 56.6     # outside recess diameter; owner to measure his MagSafe mounts (hex thread, 2026-12-30)
+
+def ring_centre(h, posts, mags, sx, sy, main_out):
+    """MagSafe ring (54 x 46 x 1.5) centre: as near the stick as possible, with the stick sensor inside the ring's hole
+    and the ring clear of screw posts, foot bosses and the case wall."""
+    best = None
+    for dx in range(-10, 11):
+        for dy in range(-10, 11):
+            cx, cy = sx+dx, sy+dy
+            if math.hypot(dx, dy) + 11.6 > 22.0: continue                       # sensor corners inside the hole
+            ok = all(math.hypot(px-cx, py-cy) > 27.0+2.3+0.4 or math.hypot(px-cx, py-cy) < 23.0-2.3-0.4 for px, py in posts)
+            ok = ok and all(math.hypot(mx-cx, my-cy) > MAGSAFE_D/2+4.2+0.4 for mx, my in mags)
+            ok = ok and SPoint(cx, cy).buffer(MAGSAFE_D/2+0.4).within(main_out.buffer(-2.5))
+            if ok and (best is None or math.hypot(dx, dy) < best[0]): best = (math.hypot(dx, dy), (cx, cy))
+    if best is None: raise RuntimeError('no room for the MagSafe ring on ' + h['side'])
+    return best[1]
 
 def _keyfree(h):
     if h['side'] == 'L':
@@ -240,13 +263,10 @@ def build():
             tray += cyl(sx+dx, sy+dy, FLOOR-0.1, SENS_TOP-SENS_T, 1.5) - cyl(sx+dx, sy+dy, FLOOR, SENS_TOP, 0.7)
         # MagSafe: 54 x 46 x 1.5 mm magnet ring hidden inside on a 0.6 mm skin, with a 0.6 mm round recess outside
         # (owner 2026-12-30). Centred on the stick, so the stick sensor sits in the ring's hole.
-        ring_c = (sx, sy)
-        if side == 'L':   # nudge 5 mm away from the key-field screw post that sits on the ring; the sensor stays inside the hole
-            px_, py_ = corner_posts(h)[0]; d_ = math.hypot(px_-sx, py_-sy)
-            ring_c = (sx - 5*(px_-sx)/d_, sy - 5*(py_-sy)/d_)
-        tray += cyl(*ring_c, FLOOR-0.1, 2.7, 28.5) - cyl(*ring_c, FLOOR-0.2, 2.8, 22.5)
+        ring_c = ring_centre(h, posts, [Wp(*p) for p in spots['mag']], sx, sy, main_out)
+        tray += cyl(*ring_c, FLOOR-0.1, 2.7, MAGSAFE_D/2+0.2) - cyl(*ring_c, FLOOR-0.2, 2.8, 22.5)
         tray -= cyl(*ring_c, 1.2, 2.8, 27.2) - cyl(*ring_c, 1.1, 2.9, 22.8)          # pocket for the ring, from inside
-        tray -= cyl(*ring_c, -0.1, 0.6, 28.3)                                          # shallow recess outside
+        tray -= cyl(*ring_c, -0.1, 0.6, MAGSAFE_D/2)                                          # shallow recess outside
         # ---- thumb end: the same sheet bent down; floor, walls, board ---------------------------------------
         tt, to, zf0, tout = thumb_tray_local(h)
         # open the main shell's wall along the fold, where it joins the bent thumb part
