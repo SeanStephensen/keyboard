@@ -347,7 +347,7 @@ def build():
                 cap -= prism(band, PCB_T+CAP_Z0-1, PCB_T+SW_FL+2.8+0.1)
             cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+3.0, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
             if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
-            (tcaps if th else caps).append((TL(cap) if th else cap, ACC if k['lab'] in ACCENT_KEYS else CAPC))
+            (tcaps if th else caps).append((TL(cap) if th else cap, {'Esc': '#2F5D4A', 'L click': '#B5653F'}.get(k['lab'], CAPC)))   # accents: pine Escape, clay left click (owner)
         M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
         if tilted: M[f'thumb_switches_{side}'] = tsw; M[f'thumb_sockets_{side}'] = tsk; M[f'thumb_keycaps_{side}'] = tcaps
         # ---- pointing stick: sensor on four printed posts, stick through the board, rubber cap ------
@@ -356,7 +356,7 @@ def build():
               (cyl(sx, sy, SENS_TOP+1.0, SENS_TOP+STICK_H+STICK_X, 1.0), METAL)]
         M[f'stick_{side}'] = st
         top = SENS_TOP+STICK_H+STICK_X
-        M[f'stick_cap_{side}'] = [(cyl(sx, sy, top-TP_CAP_IN, top-TP_CAP_IN+TP_CAP_H, TP_CAP_R) - cyl(sx, sy, top-TP_CAP_IN-1, top, 1.15), RED)]
+        M[f'stick_cap_{side}'] = [(cyl(sx, sy, top-TP_CAP_IN, top-TP_CAP_IN+TP_CAP_H, TP_CAP_R) - cyl(sx, sy, top-TP_CAP_IN-1, top, 1.15), '#2a2a2a')]   # black cap (owner prefers black)
         # stick driver/adapter board: placeholder size, on the floor under the board in a key-free spot
         dx, dy = Wp(*spots['sdrv']); dz = PCB_T+1.2 if spots.get('sdrv_top') else FLOOR      # right: on top of the board on spacers, under the skin
         M[f'stick_driver_{side}'] = [(box(dx-7.25, dx+7.25, dy-11.5, dy+11.5, dz, dz+1.0), BLUE), (box(dx-4, dx+4, dy-6, dy+4, dz+1.0, dz+2.2), CHIP)]
