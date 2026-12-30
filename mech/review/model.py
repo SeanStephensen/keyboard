@@ -135,7 +135,7 @@ def half(side):
 
 def outline(h):
     """Shapely outline of the main board: the case inside, minus 1 mm, up to the fold (the thumb boards are separate)."""
-    u = h['case'].buffer(-3.5, join_style=1).intersection(sbox(-500, h['tilt']['fold']+2.6, 500, 500))   # front edge 8 mm past the bottom row centres
+    u = h['case'].buffer(-3.5, join_style=1).intersection(sbox(-500, h['tilt']['fold']+3.1, 500, 500))   # front edge 7.55 mm past the bottom row centres (trimmed 0.5 for the close 19 mm thumbs)
     u = max(u.geoms, key=lambda g: g.area) if u.geom_type == 'MultiPolygon' else u
     return u.simplify(0.05)
 
@@ -145,7 +145,7 @@ def thumb_outline(h):
     u = unary_union([srect(k['x'], k['y'], 16.0, 16.0, k['rot']) for k in th]).convex_hull.buffer(1.0, join_style=1)
     # back edge only 7.5 mm behind the switch centres (the thumb sockets face the typist), so the tilted board's
     # underside clears the main board at the fold
-    u = u.intersection(sbox(-500, -500, 500, max(k['y'] for k in th)+7.5))
+    u = u.intersection(sbox(-500, -500, 500, max(k['y'] for k in th)+7.0))   # back edge 7.0 mm behind the top thumb centres (trimmed 0.5)
     return u.simplify(0.05)
 
 def is_accent(k):
@@ -424,7 +424,7 @@ def build():
             (tsw if th else sw).append((TL(body) if th else body, SWC))
             a, b = sorted((m*-2.0, m*7.0)); c_, d_ = sorted((m*2.5, m*7.0))
             skt = Rs(box(a, b, 3.7, 8.2, PCB_B-SOCK_H, PCB_B)+box(c_, d_, 1.5, 3.8, PCB_B-SOCK_H, PCB_B))
-            dxm, dym = (m*-8.0, -1.0) if k.get('col') != 0 else (m*9.5, -6.0)     # inner column: diode moved to the outer side, clear of the controller strip
+            dxm, dym = (m*-8.0, -1.0) if k.get('col') != 0 else (m*9.5, -6.0 if k.get('row') != 3 else -4.5)     # inner column: diode on the outer side; bottom row 1.5 mm further in, clear of the trimmed front edge
             dio = Rs(Pos(dxm, dym, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9))
             if th: tsk += [(TL(skt), SOCKC), (TL(dio), '#b5523b')]
             else: sk.append((skt, SOCKC)); di.append((dio, '#b5523b'))

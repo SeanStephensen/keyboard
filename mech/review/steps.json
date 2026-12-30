@@ -233,10 +233,6 @@
    "sockets_R",
    "encoder",
    "haptic_motor",
-   "thumb_board_L",
-   "thumb_board_R",
-   "thumb_sockets_L",
-   "thumb_sockets_R",
    "controller_L",
    "controller_R",
    "zif",
@@ -264,7 +260,30 @@
    -0.9
   ],
   "tools": "Small screwdriver, soldering iron",
-  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, thumb tab onto the bent part, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 5 screws from the board underside into the skin posts."
+  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 5 screws from the board underside into the skin posts."
+ },
+ {
+  "title": "Thumb tabs into the bent part",
+  "moves": [
+   "thumb_board_L",
+   "thumb_board_R",
+   "thumb_sockets_L",
+   "thumb_sockets_R"
+  ],
+  "adds": [],
+  "dir": [
+   0,
+   -0.2588,
+   0.9659
+  ],
+  "dist": 12,
+  "view": [
+   0.3,
+   -1,
+   -0.7
+  ],
+  "tools": "None",
+  "do": "Snap off each thumb tab (after testing it on the main board) and set it into the bent part square to its own surface, not straight up: the front wall leans over its edge. Its five wires stay soldered to the main board."
  },
  {
   "title": "Floor plates in",

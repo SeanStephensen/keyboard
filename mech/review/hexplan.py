@@ -1,5 +1,6 @@
-"""Copied from the hexagon-accents work (2026-12-30, scene6.py) for its plan outlines: plan() gives every cap outline, the case outline, the thumb block, the screen, the light board and the knob spot.
-Lim concepts with hexagon accents, 3D top view. python3 scene.py A esc full 1.0 48
+# Copied from the hexagon-accents work (scene8.py, 19 mm thumb keys close to the letter keys, owner 2026-12-30) for its plan outlines: plan() gives every cap outline, the case outline, the thumb block, the screen, the light board and the knob spot. Re-copy when that scene changes.
+from shapely.geometry import MultiPoint
+"""Lim concepts with hexagon accents, 3D top view. python3 scene.py A esc full 1.0 48
 Geometry from mech/lim_geom.py. Heights and case shape are illustrative; only plan sizes are real."""
 import sys,math,os
 sys.path.insert(0,os.environ.get('LIM','/tmp/pl/mech'))
@@ -16,6 +17,7 @@ CON={'A':dict(th=['Enter','Space','L click','R click']),
 def hexa(afl,rot=0):   # afl = across flats, points up at rot 0
     r=afl/math.sqrt(3); return Polygon([(r*math.sin(math.radians(60*i+rot)),-r*math.cos(math.radians(60*i+rot))) for i in range(6)])
 TILT=float(os.environ.get('TILT','15')); TSHIFT=2.0   # thumb plane falls away from the bottom row; 2 mm extra gap so tilted caps clear the row above when pressed
+THS=float(os.environ.get('THS','9.5')); THP=os.environ.get('THP','19.95')      # thumb hexagon: centre to side; distance between thumb switches (default: hexagon + normal key gap)
 SLANT=10.05   # mm, key centre to slanted side: Choc v2 top-housing corner 8.75 (est.) + 0.3 clearance + 1.0 wall
 def half(kind,w=KW,h=KH,A=SLANT):
     """Square beside its neighbours, true hexagon sides (60 degree) on the open edges."""
@@ -64,12 +66,12 @@ def plan(side,con,acc):
     six='six' in acc; flat='flat' in acc or ('combo' in acc and side=='R')
     tri=acc&{'tri','diag','row','quad'}; shp={}
     if tri:      # three nesting thumb keys; the resting key sits right below the index finger's home key (J / F)
-        m=1 if side=='R' else -1; g=P[0]-KW; p=2*SLANT+g; t3=math.sqrt(3)
+        m=1 if side=='R' else -1; g=P[0]-KW; p=float(THP) if THP else 2*THS+g; t3=math.sqrt(3)
         x0=ks[25][0]; tilt='tilt' in acc; y0=3*P[1]+KH/2+g+KW/2+(TSHIFT if tilt else 0)+(2*SLANT/math.sqrt(3)-KW/2-1.0 if 'fullhex' in acc else 0)      # flush under the bottom row
-        full=hexa(2*SLANT) if 'diag' not in tri else hexa(2*SLANT,30)
+        full=hexa(2*THS) if 'diag' not in tri else hexa(2*SLANT,30)
         cut=full.union(sbox(-SLANT,-KW/2,SLANT,0)).intersection(sbox(-30,-KW/2,30,30)) if 'diag' not in tri else full.intersection(sbox(-30,-KW/2,30,30))
         if 'fullhex' in acc: cut=full
-        if 'near' in acc: y0=3*P[1]+19.6      # points nest into the cut corners of the bottom row; limited by the gap between the two circuit boards
+        if 'near' in acc: y0=3*P[1]+float(os.environ.get('THD','18.4'))      # points nest into the cut corners of the bottom row; limited by the gap between the two circuit boards
         if 'tri' in tri: pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut)]                 # inner low, rest, outer
         elif 'quad' in tri: x0=ks[3][0]+(m*(P[0]/2-p) if 'near' in acc else -p/2*m); pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut),(p/2*m,p*t3/2,full)]   # top pair either side of B / N
         elif 'row' in tri: pos=[(-p*m,0,cut),(0,0,cut),(p*m,0,cut)]
@@ -201,6 +203,9 @@ def plan(side,con,acc):
             cl=lambda g,r:g.buffer(r,quad_segs=int(r)).buffer(-r,quad_segs=int(r))
             m=1 if side=='R' else -1; big=300
             th=cl(unary_union([k['p'] for k in caps if k['thumb']]).buffer(5.5,quad_segs=12),70)          # thumb end without scallops
+            if (THS,THP)!=(10.05,None):      # smaller thumb keys: the two sides of the case stay where the screen, lights and boards need them
+                m=1 if side=='R' else -1; p0=2*SLANT+P[0]-KW; e=ks[3][0]+m*(P[0]/2-1.5*p0)-m*(SLANT+5.5); yk=ks[24 if side=='R' else 24][1]
+                th=cl(th.union(sbox(min(e,e+m*12),yk-8,max(e,e+m*12),yk+3)),28)
             xo=ks[20][0]; outb=sbox(xo,-big,big,big) if side=='R' else sbox(-big,-big,xo,big)
             parts=[g,th,cl(g.intersection(outb),110)]                                                     # outer edge without the row steps
             if 'strout' in acc: parts.append(unary_union([k['p'].buffer(5.5,quad_segs=12) for k in caps[20:24]]).convex_hull)      # outer edge as one straight line
@@ -250,6 +255,7 @@ if __name__=='__main__':
     def mat(n,col,r=.6,e=0):
         m=bpy.data.materials.new(n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*lin(col),1);b.inputs['Roughness'].default_value=r;return m
     M=dict(case=mat('case','#B9B4A8',.7),cap=mat('cap','#EFECE4',.6),mod=mat('mod','#EFECE4',.6),ink=mat('ink','#1E1F1D',.55),pine=mat('pine','#2F5D4A',.6),leg=mat('leg','#55564F',.8),pap=mat('pap','#F3F0E8',.8),lcd=mat('lcd','#C9CFC8',.35),desk=mat('desk','#A9A294',.75),well=mat('well','#3A3A37',.9))
+    M.update(clay=mat('clay','#B5653F',.6),oak=mat('oak','#C9A877',.6),frost=mat('frost','#B4CCD8',.6))
     g=bpy.data.materials.new('glow');g.use_nodes=True;b=g.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*lin('#D6B43E'),1);b.inputs['Emission Color'].default_value=(*lin('#E8A200'),1);b.inputs['Emission Strength'].default_value=.75;M['glow']=g
     def prism(poly,z0,z1,m,bev=0,taper=0):
         import mathutils
@@ -282,17 +288,30 @@ if __name__=='__main__':
                 bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,-(y0+L*i/16)*S,0),plane_no=(0,1,0),dist=1e-7)
             for v in bm.verts:
                 t=-v.co.y/S-y0; h=v.co.z/S-top
-                if t<=0: continue
+                if t<=0:
+                    if not TH: v.co.z=max(0,v.co.z)
+                    continue
                 f=min(t,L)/R; e=max(0,t-L)
-                v.co.y=-(y0+R*math.sin(f)+e*math.cos(f))*S; v.co.z=(top+h-R*(1-math.cos(f))-e*math.sin(f))*S     # side walls stay upright
+                if TH:      # true sheet bend: every depth turns about the same centre
+                    v.co.y=-(y0+(R+h)*math.sin(f)+e*math.cos(f))*S; v.co.z=(top-R+(R+h)*math.cos(f)-e*math.sin(f))*S; continue
+                v.co.y=-(y0+R*math.sin(f)+e*math.cos(f))*S; v.co.z=max(0,(top+h-R*(1-math.cos(f))-e*math.sin(f))*S)     # side walls stay upright
             bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4]); bm.to_mesh(me); bm.free(); o.data=me
-    TOP=14.3+(((4.7 if TILT==12 else 6.8)-(.8 if 'near' in acc else 0)) if 'fullhex' in acc else 5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+4.2
+    RV=float(os.environ.get('RV','4.2' if os.environ.get('FORM','block')=='block' else '2.7'))
+    TOP=14.3+(((4.7 if TILT==12 else 6.8)-(.8 if 'near' in acc else 0)) if 'fullhex' in acc else 5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+RV
+    FORM=os.environ.get('FORM','block'); TH=0 if FORM=='block' else float(os.environ.get('TH','13.6'))
+    if FORM=='block': TOP=21.4; CT=TOP+RV
+    if FORM=='base': TOP=TH+float(os.environ.get('FOOT','11.4')); CT=TOP+RV
+    if FORM=='off': TOP=TH+float(os.environ.get('FOOT','11.4'))+22; CT=TOP+RV
+    if FORM=='stand': TOP+=float(os.environ.get('UP','45')); CT=TOP+RV
+    if FORM in('mag','magoff','fold','shut','pos1','tent','bare') : TOP=20.3; CT=TOP+RV
     pl={s:plan(s,con,acc) for s in 'LR'}
     full=lambda p:unary_union([p['case'],p['mod'][1]]) if p['mod'] else p['case']
     lb,rb=full(pl['L']).bounds,full(pl['R']).bounds
     off={'L':-17-lb[2],'R':17-rb[0]}; cy=(min(lb[1],rb[1])+max(lb[3],rb[3]))/2
-    A=set(acc.split('+')); focus={}; side=view.startswith('side')
+    A=set(acc.split('+')); focus={}; side=view.startswith('side') or view in('under','corner','footc','ringc','innerc')
+    HALF={}; REST=[]
     for s in 'LR':
+        before=set(bpy.data.objects)
         if (side or view=='join') and s=='L': continue
         p=pl[s]; T=lambda g:af.translate(g,off[s],-cy); tg=[]; allcaps=p['caps']
         if p['mod']: p=dict(p,case=max(getattr(p['case'].difference(p['mod'][1]),'geoms',[p['case'].difference(p['mod'][1])]),key=lambda g:g.area))
@@ -303,7 +322,7 @@ if __name__=='__main__':
         ring=body if body.geom_type=='Polygon' else max(body.geoms,key=lambda g:g.area)
         outer=Polygon(ring.exterior)
         import bmesh
-        sheet=[]; rimo=prism(T(Polygon(p['case'].exterior) if 'six' in A else outer),-30 if 'bend' in A else 0 if 'six' in A else TOP-3,TOP,M['case'],1.2)[0]
+        sheet=[]; rimo=prism(T(Polygon(p['case'].exterior) if 'six' in A else outer),TOP-TH if TH else -30 if 'bend' in A else 0 if 'six' in A else TOP-3,TOP,M['case'],1.2)[0]
         well=unary_union([c['p'].buffer(1.0,join_style=1) for c in mainc]+[p['hole']]).buffer(1).buffer(-1)
         if 'kring' in A and p['knob']:
             ch=prism(T(af.translate(rr(hexa(25,30),.8),*p['knob'])),TOP-1.8,TOP+5,M['well'])[0]; b=rimo.modifiers.new('k','BOOLEAN');b.object=ch;b.operation='DIFFERENCE';b.solver='EXACT';ch.hide_render=True
@@ -328,18 +347,67 @@ if __name__=='__main__':
             tg+=[b0,cut]+prism(T(w),TOP-2,TOP-1.2,M['case'])
             tp=min(c['p'].bounds[1] for c in th)
         for c in p['caps']:
-            col=M['pine'] if c['hex'] else M['cap']
+            nm=c['lab']; LAY=os.environ.get('LAY','')
+            hue='pine' if nm=='Esc' or (c['hex'] and not LAY) else 'cap'
+            if LAY and nm=='L click': hue='clay'
+            if 'thumbs' in LAY and c['thumb'] and nm!='L click': hue='frost'
+            if 'outer' in LAY and not c['thumb'] and nm in('Tab','Ctrl','Shift','-',"'",'Bksp'): hue='oak'
+            if 'layer' in LAY and nm in('Lower','Raise'): hue='frost'
+            if 'rc' in LAY and nm=='R click': hue='oak'
+            col=M[hue]
             obs=prism(T(c['p']),TOP-.8,CT,col,.55)
             x,y=c['x']+off[s],c['y']-cy
             lx,ly=x,y
-            ink=M['pap'] if c['hex'] else M['leg']; lab=c['lab']
-            obs.append(text(lab,lx,ly,CT+.03,3.7 if len(lab)>1 else 5.6,ink,c['rot']))
+            ink=M['pap'] if hue=='pine' else M['ink'] if hue!='cap' else M['leg']; lab=c['lab']
+            if not(LAY and c['thumb']): obs.append(text(lab,lx,ly,CT+.03,3.7 if len(lab)>1 else 5.6,ink,c['rot']))
             if c['thumb'] and not p['mod'] and 'bend' not in A and not CON[con].get('hinge'):
                 a=math.radians(-c['rot']); ax=Vector((math.cos(a),math.sin(a),0)); o=Vector((x*S,-y*S,CT*S))
                 turn(obs,Matrix.Translation(o)@Matrix.Rotation(math.radians(7),4,ax)@Matrix.Translation(-o))
             if c['thumb']: tg+=obs
             if lab=='Esc': focus['esc']=(x,-y)
             if lab in('L click','Click'): focus['click']=(x,-y)
+        if FORM in('mag','magoff','fold','shut','pos1','tent','bare') or os.environ.get('MARK'):
+            zb=TOP-TH; oc=max((c for c in p['caps'] if not c['thumb'] and c['y']>2.5*P[1]),key=lambda c:(1 if s=='R' else -1)*c['x'])
+            fx,fy=oc['x']+off[s],oc['y']-cy+(-3 if s=='R' else 3); focus['foot'+s]=(fx,-fy,zb)
+            box_=lambda a,b,c,d:sbox(fx+a,fy+b,fx+c,fy+d)
+            sg=1 if s=='R' else -1
+            A1=(oc['x']+off[s]-3*sg,(47 if s=='R' else 56)-cy); A2=((-15.7 if s=='R' else -3.5)+off[s],-3.5-cy)
+            REC=os.environ.get('REC')
+            def ramp(cx,cy_,dx,dy,w,a,b,dep):      # wedge cut: full depth at a, zero at b, along (dx,dy)
+                nx,ny=-dy,dx; P_=lambda t,v,z:((cx+dx*t+nx*v)*S,-(cy_+dy*t+ny*v)*S,z*S)
+                vs_=[P_(0,-w/2,zb-1),P_(0,w/2,zb-1),P_(b+1,w/2,zb-1),P_(b+1,-w/2,zb-1),P_(0,-w/2,zb+dep),P_(0,w/2,zb+dep),P_(a,w/2,zb+dep),P_(a,-w/2,zb+dep),P_(b+1,w/2,zb-dep/(b-a)),P_(b+1,-w/2,zb-dep/(b-a))]
+                fs_=[(0,1,2,3),(4,5,6,7),(6,7,9,8),(0,1,5,4),(2,3,9,8),(1,2,8,6,5),(0,3,9,7,4)]
+                me=bpy.data.meshes.new('w'); me.from_pydata(vs_,[],fs_); o=bpy.data.objects.new('w',me); sc.collection.objects.link(o); me.materials.append(M['case']); import bmesh as bm_; b_=bm_.new(); b_.from_mesh(me); bm_.ops.recalc_face_normals(b_,faces=b_.faces); b_.to_mesh(me); b_.free(); o.hide_render=True; return o
+            if REC and FORM in('pos1','tent','bare'):
+                fx,fy=A1 if FORM=='pos1' else A2; focus['foot'+s]=(fx,-fy,zb); rcc=(p['spot'][0]+off[s]-(5 if s=='L' else 0),p['spot'][1]-cy); focus['ring'+s+'x']=(rcc[0],-rcc[1])
+                CUTS=[prism(rr(sbox(A1[0]-7.2,A1[1]-5.7,A1[0]+7.2,A1[1]+5.7),1.1),zb-3,zb+.4,M['case'])[0],ramp(A1[0],A1[1],0,-1,14.4,5,11.5,.4),
+                      prism(rr(sbox(A2[0]-3.2,A2[1]-7.2,A2[0]+3.2,A2[1]+7.2),1.1),zb-3,zb+.4,M['case'])[0],ramp(A2[0],A2[1],sg,0,14.4,2.5,9,.4)]
+                for ck in CUTS: ck.hide_render=True
+                if FORM!='bare': prism(rr(box_(-7,-5.5,7,5.5) if FORM=='pos1' else box_(-3,-7,3,7),1),zb-14,zb+.35,M['leg'],.4)
+            elif FORM in('pos1','tent','bare'):
+                CUTS=[]
+                for q9 in(A1,A2):
+                    ck=prism(Point(q9).buffer(3.2,quad_segs=16),zb-3,zb+.25,M['well'])[0]; ck.hide_render=True; CUTS.append(ck)
+                    prism(Point(q9).buffer(3.1,quad_segs=16),zb+.1,zb+1,M['leg'])
+                fx,fy=A1 if FORM=='pos1' else A2; focus['foot'+s]=(fx,-fy,zb)
+                prism(rr(box_(-7,-5.8,7,5.8) if FORM=='pos1' else box_(-3.2,-7,3.2,7),1),zb-14,zb,M['leg'],.4)
+            elif FORM in('fold','shut'):
+                ck=prism(rr(box_(-8.6,-6,8.6,5.4),.8).union(Point(fx,fy-6).buffer(4.5)),zb-3,zb+2.5,M['well'])[0]; ck.hide_render=True; CUTS=[ck]
+                pad=prism(rr(box_(-8,-5,8,4.8),.6),zb+.05,zb+2.3,M['leg'],.4) if FORM=='shut' else prism(box_(-8,2.4,8,4.6),zb-9,zb+2,M['leg'],.4)
+                FEET_=pad
+            else:
+                ck=prism(Point(fx,fy).buffer(3.2,quad_segs=16),zb-3,zb+.25,M['well'])[0]; ck.hide_render=True; CUTS=[ck]
+                dz=-16 if FORM=='magoff' else 0
+                FEET_=(prism(Point(fx,fy).buffer(3.1,quad_segs=16),zb+.1,zb+1,M['leg'])+prism(Point(fx,fy).buffer(7,quad_segs=24),zb-9+dz,zb+dz,M['leg'],.5)+prism(Point(fx,fy).buffer(3.1,quad_segs=16),zb+dz-.1,zb+dz+.2,M['lcd']))
+            cring=prism(T(Point(0,0)).buffer(.01),0,.1,M['well']); [bpy.data.objects.remove(o) for o in cring]
+            rcc=(p['spot'][0]+off[s]-(5 if s=='L' else 0),p['spot'][1]-cy)
+            rg=prism(Point(rcc).buffer(28,quad_segs=32).difference(Point(rcc).buffer(23,quad_segs=32)).buffer(0),zb-3,zb+.4,M['well']) if 0 else []
+            if REC:
+                rk=prism(Point(rcc).buffer(28.3,quad_segs=48),zb-3,zb+.6,M['case'])[0]; rk.hide_render=True; CUTS+=[rk,ramp(rcc[0],rcc[1],sg,0,56.6,20,42,.6)]
+            else: rk=prism(Point(rcc).buffer(28.3,quad_segs=32),zb-3,zb+.6,M['well'])[0]; rk.hide_render=True; CUTS.append(rk)
+            pl_=[] if REC else prism(Point(rcc).buffer(28,quad_segs=32),zb+.15,zb+1,M['leg'])+prism(Point(rcc).buffer(22.5,quad_segs=32),zb+.05,zb+.5,M['case'])
+            for ck in CUTS:
+                b=rimo.modifiers.new('u','BOOLEAN'); b.object=ck; b.operation='DIFFERENCE'; b.solver='EXACT'
         if 'bend' in A:
             yc=3*P[1]+KH/2+1.6-cy; th=math.radians(TILT); y0=yc-RB*math.tan(th/2); L=RB*th
             bend(sheet,y0,L,RB,TOP)
@@ -352,6 +420,13 @@ if __name__=='__main__':
             a=math.radians(-tc[0]['rot']); ax=Vector((math.cos(a),math.sin(a),0))
             m=tc[1]; o=Vector(((m['x']+off[s])*S,-(m['y']-cy)*S,TOP*S))+Vector((math.sin(a),-math.cos(a),0))*(-9*S)
             turn(tg,Matrix.Translation(Vector((0,0,1.5*S)))@Matrix.Translation(o)@Matrix.Rotation(math.radians(-16),4,ax)@Matrix.Translation(-o))
+        rc=(p['spot'][0]+off[s]-(5 if s=='L' else 0),p['spot'][1]-cy); focus['ring'+s]=rc
+        HALF[s]=(before,sheet,rimo)
+        if FORM in('base','off'):      # removable foot that sits on the ring: the body's outline without the thumb end, set back 9 mm
+            b_=T(p['case']).intersection(sbox(-300,-300,300,3*P[1]+KH/2-cy+1)).buffer(-14).buffer(6,quad_segs=12); b_=max(getattr(b_,'geoms',[b_]),key=lambda g:g.area)
+            if os.environ.get('OFF') is None: (prism(b_,0,TOP-TH+.2,M['leg'],1) if FORM=='base' else prism(b_,0,float(os.environ.get('FOOT','11.4')),M['leg'],1))
+        if FORM=='stand':
+            prism(Point(rc).buffer(29,quad_segs=24),TOP-TH-7,TOP-TH,M['leg'],1); prism(Point(rc).buffer(7,quad_segs=16),4,TOP-TH-6,M['leg']); prism(Point(rc).buffer(38,quad_segs=24),0,5,M['leg'],1.2)
         sx,sy=p['spot'][0]+off[s],p['spot'][1]-cy
         if s=='R': focus['stick']=(sx,-sy)
         prism(Point(sx,sy).buffer(2),TOP-2,CT-1,M['ink']); prism(Point(sx,sy).buffer(3.6,quad_segs=16),CT-1.8,CT+.9,M['ink'],1)
@@ -372,7 +447,62 @@ if __name__=='__main__':
     for s_ in 'LR':
         p=pl[s_]; c=p['pan'][0] if p['pan'] else p['scr']
         if c: focus['screen']=(c[0]+off[s_],-(c[1]-cy)-(24 if SCR in 'BCE' else -14 if SCR in 'FGH' else 0))
-    me=bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.data.materials.append(M['desk'])
+    bpy.context.view_layer.update()
+    vs=[o.matrix_world@v.co for o in sc.objects if o.type=='MESH' and not o.hide_render for v in o.data.vertices]; print('ZMIN mm',round(min(v.z for v in vs)*100,2),'ZMAX',round(max(v.z for v in vs)*100,2),'TOP',TOP,'CT',CT)
+    CUTD=float(os.environ.get('CUTD','.5'))
+    seen=set()
+    for s in ([k for k in HALF] if FORM in('thin','mag','magoff','fold','shut','pos1','tent','bare') else []):
+        rimo=HALF[s][2]; bpy.context.view_layer.update()
+        nxt=[k for k in HALF if k!=s and k>s]; mine=[o for o in sc.objects if o not in seen and o.type!='CAMERA' and (not nxt or (o.matrix_world@Vector(o.bound_box[0])).x<0)]; seen|=set(mine)
+        import numpy as np
+        V=np.array([tuple(rimo.matrix_world@v.co) for v in rimo.data.vertices]); zz=(TOP-TH)*S; bot=V[V[:,2]<zz+1e-5]; flat=bot[abs(bot[:,2]-zz)<1e-5]
+        sg=1 if s=='R' else -1; PL={}
+        def plane(u,n):
+            d=(bot[:,:2]-u)@n; dr=zz-bot[:,2]; m=(dr>1e-4)&(d>.05); k=(dr[m]/d[m]).max(); N=Vector((k*n[0],k*n[1],1)).normalized(); return Vector((u[0],u[1],zz)),N,math.degrees(math.atan(k))
+        PL['pos1']=plane(np.array([0,flat[:,1].max()]),np.array([0.,-1.]))
+        hc=list(MultiPoint([tuple(q) for q in flat[:,:2]]).convex_hull.simplify(1e-4).exterior.coords); xm=flat[:,0].mean()
+        e=max(((a,b) for a,b in zip(hc,hc[1:]) if sg*((a[0]+b[0])/2-xm)>.4 and abs(a[1]-b[1])>abs(a[0]-b[0])),key=lambda e:math.dist(*e))
+        n=np.array([e[1][1]-e[0][1],-(e[1][0]-e[0][0])]); n/=np.linalg.norm(n); n=-n if n[0]*sg>0 else n
+        PL['tent']=plane(np.array(e[0]),n); print(s,{k:round(v[2],2) for k,v in PL.items()})
+        cutters=[]
+        for k_ in ('pos1','tent'):
+            pt,N,_=PL[k_]; ck=prism(sbox(-400,-400,400,400),-30,0,M['case'])[0]; ck.hide_render=True; seen.add(ck)
+            ck.matrix_world=Matrix.Translation(pt+N*CUTD*S)@Vector((0,0,1)).rotation_difference(N).to_matrix().to_4x4(); cutters.append(ck)
+        pt,N,_=PL['tent' if FORM in('tent','bare') else 'pos1']; Q_=N.rotation_difference(Vector((0,0,1))).to_matrix().to_4x4()
+        R_=Matrix.Translation((pt.x,pt.y,-CUTD*S))@Q_@Matrix.Translation(-pt); mine=mine+cutters
+        for o in mine:
+            if o.parent is None: o.matrix_world=R_@o.matrix_world
+        bpy.context.view_layer.update()
+        if 'foot'+s in focus:
+            f=focus['foot'+s]; q_=R_@Vector((f[0]*S,f[1]*S,f[2]*S)); print(s,'underside height at foot',round(q_.z*100,2))
+        act=cutters[1 if FORM in('tent','bare') else 0]
+        for o in mine:
+            if o.type=='MESH' and o.data.materials and o.data.materials[0]==M['leg'] and FORM!='magoff' and not o.hide_render:
+                b=o.modifiers.new('f','BOOLEAN'); b.object=act; b.operation='DIFFERENCE'; b.solver='EXACT'
+        for ck in cutters:
+            b=rimo.modifiers.new('f','BOOLEAN'); b.object=ck; b.operation='DIFFERENCE'; b.solver='EXACT'
+        bpy.context.view_layer.update()
+        ev=rimo.evaluated_get(bpy.context.evaluated_depsgraph_get()); me_=ev.to_mesh(); W_=[rimo.matrix_world@v.co for v in me_.vertices]
+        for ck,nm in zip(cutters,('pos1','tent')):
+            Mi=ck.matrix_world.inverted(); on=[Mi@v for v in W_]; on=[(v.x*100,v.y*100) for v in on if abs(v.z)<3e-5]; c_=sum(p_[0] for p_ in on)/max(1,len(on))
+            from shapely.geometry import LineString
+            big=MultiPoint(on).convex_hull; 
+            grp=[]; pts_=set(on)
+            while pts_:
+                q0=[pts_.pop()]; k=0
+                while k<len(q0):
+                    nb=[p_ for p_ in pts_ if math.dist(p_,q0[k])<(9 if nm=='pos1' else 9)]; [pts_.discard(p_) for p_ in nb]; q0+=nb; k+=1
+                grp.append(q0)
+            faces=[[tuple((Mi@(rimo.matrix_world@me_.vertices[i_].co))[:2]) for i_ in f.vertices] for f in me_.polygons if all(abs((Mi@(rimo.matrix_world@me_.vertices[i_].co)).z)<3e-5 for i_ in f.vertices)]
+            U=unary_union([Polygon([(x*100,y*100) for x,y in f]).buffer(.01) for f in faces if len(f)>2])
+            for gg in getattr(U,'geoms',[U]):
+                if gg.area<3: continue
+                bb=gg.bounds; print(s,nm,'flat w x d',round(bb[2]-bb[0],1),round(bb[3]-bb[1],1))
+                hs=gg.buffer(-.7); hs=max(getattr(hs,'geoms',[hs]),key=lambda q:q.area)
+                if hs.area>1:
+                    st=prism(af.scale(Polygon(hs.exterior),1,-1,origin=(0,0)),-.35,.01,M['well'],0); seen|=set(st)
+                    for o in st: o.matrix_world=ck.matrix_world@o.matrix_world
+    if view not in('under','footc','ringc','innerc'): bpy.ops.mesh.primitive_plane_add(size=60,location=(0,0,-.0035 if FORM in('thin','mag','magoff','fold','shut','pos1','tent','bare') else 0)); bpy.context.object.data.materials.append(M['desk'])
     def area(loc,size,p,col):
         d=bpy.data.lights.new('a','AREA');d.energy=p;d.size=size;d.color=col;o=bpy.data.objects.new('a',d);o.location=loc;o.rotation_euler=(-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)
     area((-3.5,3.2,4.2),1.6,170,(1,.97,.92)); area((4,-1.5,4),4,60,(.88,.94,1))
@@ -381,6 +511,23 @@ if __name__=='__main__':
     if view=='full': mx=((lb[0]+off['L'])+(rb[2]+off['R']))/2*S;t=(mx,.02,.1);d=Vector((0,-3.4,8.2));cam.lens=82;X,Y=1800,820
     elif view=='join':
         f=focus['click']; t=Vector(((f[0]-32)*S,(f[1]+8)*S,.16)); d=Vector((-4.4,-3.6,3.4)); cam.lens=190; X,Y=1600,900
+    elif view=='sideelev':      # true side elevation of the right half, seen from its inner edge
+        t=Vector((0,0,.42)); d=Vector((-9,0,0)); cam.type='ORTHO'; cam.ortho_scale=1.9; X,Y=1900,1000
+    elif view=='under':
+        f=focus['footR']; sc.camera=co; t=Vector((.92,-.03,.06)); d=Vector((2.0,-3.0,-5.6)); cam.lens=108; X,Y=1500,1150; area((3,-3,-5),3,150 if not os.environ.get('REC') else 45,(1,.98,.95)); os.environ.get('REC') and area((-6,3,-1.0),.5,230,(1,.98,.95))
+    elif view=='frontelev':
+        t=Vector((((lb[0]+off['L'])+(rb[2]+off['R']))/2*S,0,.25)); d=Vector((0,-9,0)); cam.type='ORTHO'; cam.ortho_scale=3.6; X,Y=1900,420
+    elif view=='frontlow':
+        t=Vector((((lb[0]+off['L'])+(rb[2]+off['R']))/2*S,-.05,.1)); d=Vector((0,-8,2.0)); cam.lens=84; X,Y=1900,640
+    elif view in('ringc','innerc'):
+        W.node_tree.nodes['Background'].inputs[1].default_value=.42
+        f=focus['ringRx'] if view=='ringc' else focus['footR']; t=Vector(((f[0]+(9 if view=='ringc' else 6))*S,f[1]*S,.05)); d=Vector((2.0,-3.0,-5.6)); cam.lens=190 if view=='ringc' else 330; X,Y=1200,800; area((3,-3,-5),3,40,(1,.98,.95)); area((-6,3,-1.0),.5,260,(1,.98,.95))
+    elif view=='footc':
+        f=focus['footR']; t=Vector(((f[0]-8)*S,(f[1]+2)*S,.05)); d=Vector((2.6,-4.4,-3.6)); cam.lens=250; X,Y=1200,800; area((3,-3,-5),3,150,(1,.98,.95))
+    elif view=='corner':
+        f=focus['footR']; t=Vector(((f[0]-34)*S,(f[1]+8)*S,.10)); d=Vector((3.6,-5.6,.7)); cam.lens=165; X,Y=1500,700
+    elif view=='sidelow':
+        f=focus['click']; t=Vector(((f[0]+14)*S,(f[1]+22)*S,(TOP-9)*S)); d=Vector((-4.6,-5.2,.85)); cam.lens=100; X,Y=1600,800
     elif side:
         f=focus['click']; t=Vector(((f[0]-14)*S,(f[1]+16)*S,.13)); d=Vector((-6,-1.6,1.15) if view=='side' else (-4.2,-5.2,2.6)); cam.lens=128; X,Y=1600,900
     else:
@@ -389,6 +536,12 @@ if __name__=='__main__':
     r=sc.render;r.resolution_x=int(X*q);r.resolution_y=int(Y*q);r.engine='CYCLES';sc.cycles.samples=smp;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5
     sc.view_settings.view_transform='AgX';sc.view_settings.exposure=.45;sc.view_settings.look='AgX - Medium High Contrast';r.image_settings.file_format='JPEG';r.image_settings.quality=88
     if os.environ.get('LITBOX'): r.use_border=True;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=.40,.49,.24,.37   # only the light
+    if os.environ.get('REC') and side and view!='sideelev':
+        from bpy_extras.object_utils import world_to_camera_view as wc2; bpy.context.view_layer.update()
+        ox,oy=off['R'],-cy; pp=dict(ringc=(pl['R']['spot'][0]+ox,pl['R']['spot'][1]-cy),rampend=(pl['R']['spot'][0]+42+ox,pl['R']['spot'][1]-cy),edge=(116+ox,28.6-cy),a1=(104.2+ox,47-cy),a1e=(104.2+ox,35.5-cy),a2=(-15.7+ox,-3.5-cy),a2e=(-6.7+ox,-3.5-cy))
+        print('PT spot',pl['R']['spot'],pl['L']['spot'])
+        for k_,(x_,y_) in pp.items():
+            v_=wc2(sc,co,R_@Vector((x_*S,-y_*S,(TOP-TH)*S))); print('PT',view,FORM,k_,round(v_.x*X),round((1-v_.y)*Y))
     r.filepath=f'/home/user/hexw/out/{os.environ["OUT"]}.jpg'
     if view=='cells':
         import json; from bpy_extras.object_utils import world_to_camera_view as wc; bpy.context.view_layer.update()
