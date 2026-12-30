@@ -73,11 +73,12 @@ def stick_opening(sx, sy):
 # Left half's hexagons point up, right half's flat side up. Three thumb keys per side on a block tilted THUMB_TILT
 # degrees, turning about the top edge of the nearest thumb cap. Thumb switch positions are NOT fixed yet: they come
 # from hexplan's plan(), so moving them there moves everything here.
+HEXACC = os.environ.get('LIM_HEXACC', 'six+four+flat+hstick+quad+tilt')   # hexplan accents (owner 2026-12-30, keyboard PR 31)
 THUMB_TILT = float(os.environ.get('LIM_TILT', '15'))
 os.environ.setdefault('LIM', os.path.join(HERE, '..')); os.environ['TILT'] = str(THUMB_TILT)
 sys.path.insert(0, HERE)
 import hexplan
-PLAN = {s: hexplan.plan(s, 'A', 'six+combo+hstick+tri+tilt') for s in 'LR'} if ACCENTS == 'hex' else None
+PLAN = {s: hexplan.plan(s, 'A', HEXACC) for s in 'LR'} if ACCENTS == 'hex' else None
 THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
 HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
@@ -132,7 +133,9 @@ def half(side):
     if PLAN:      # fold line and pivot: top edge of the nearest thumb cap, at key-top height
         th = [k for k in keys if k['thumb']]
         tilt = dict(fold=-PLAN[side]['mod'][0], pivot=max(k['y']+k['ol'].bounds[3] for k in th), deg=THUMB_TILT)
-    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, y_front-3.0, y_back), knob=knob, tilt=tilt)
+    by0 = y_front-3.0
+    if tilt and any(k['thumb'] and bx0-12 < k['x'] < bx1+12 for k in keys): by0 = tilt['fold']+0.5   # thumb block under the band: band stops at the fold
+    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, by0, y_back), knob=knob, tilt=tilt)
 
 def outline(h):
     """Shapely outline of the board (and the tray's inside, 1 mm bigger)."""
@@ -195,6 +198,7 @@ def thumb_tray_local(h):
     t = prism(to.buffer(3.5, join_style=1), zf0, WALL_TOP) - prism(to.buffer(1.0, join_style=1), zf0+THUMB_FLOOR, WALL_TOP+1)
     x0, y0, x1, y1 = to.buffer(4).bounds
     t -= box(x0-1, x1+1, h['tilt']['pivot']-1.0, y1+60, zf0+THUMB_FLOOR, WALL_TOP+1)
+    t -= box(x0-1, x1+1, to.bounds[3]+0.5, y1+60, zf0-1, WALL_TOP+1)      # floor stops at the board's back edge
     return t, to, zf0
 
 def thumb_lift():
@@ -233,12 +237,13 @@ def build():
             tt, to, zf0 = thumb_tray_local(h)
             tx0, ty0, tx1, ty1 = to.buffer(3.5).bounds; fold = h['tilt']['fold']
             tray -= box(tx0, tx1, fold-80, fold, FLOOR, WALL_TOP+1)
-            tray -= box(tx0, tx1, fold-80, fold-3.0, -1, WALL_TOP+1)
+            tray -= box(tx0, tx1, fold-80, fold, -1, WALL_TOP+1)
             tray += prism(tray_out, -LIFT, 0)
             ttw = TL(tt); b = ttw.bounding_box()
             under = TL(box(tx0-5, tx1+5, ty0-5, ty1+5, zf0, zf0+80))
-            wedge = box(tx0, tx1, b.min.Y, fold-1.0, -LIFT, b.max.Z) & prism(to.buffer(3.5, join_style=1).union(sbox(tx0, fold-6, tx1, fold-1.0)).convex_hull, -LIFT, b.max.Z)
+            wedge = box(tx0, tx1, b.min.Y, fold, -LIFT, b.max.Z) & prism(to.buffer(3.5, join_style=1).union(sbox(tx0, fold-6, tx1, fold)).convex_hull, -LIFT, b.max.Z)
             tray = tray + ttw + (wedge - under)
+            tray -= prism(o.buffer(0.5, join_style=1), PCB_B-0.3, WALL_TOP+1)       # keep the tilted parts off the main board's edge
             tpcb = prism(to, PCB_B, PCB_T)
             for k in h['keys']:
                 if k['thumb']: tpcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)

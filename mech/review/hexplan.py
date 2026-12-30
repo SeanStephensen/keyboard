@@ -60,17 +60,20 @@ def plan(side,con,acc):
     light=None; CLK=2.6; lay=layout(side,LT if side=='L' else c['th'],mirrored=c.get('mir',False),hinge=c.get('hinge',False))
     ks=lay['keys']; caps=[]
     six='six' in acc; flat='flat' in acc or ('combo' in acc and side=='R')
-    tri=acc&{'tri','diag'}; shp={}
+    tri=acc&{'tri','diag','row','quad'}; shp={}
     if tri:      # three nesting thumb keys; the resting key sits right below the index finger's home key (J / F)
         m=1 if side=='R' else -1; g=P[0]-KW; p=2*SLANT+g; t3=math.sqrt(3)
         x0=ks[25][0]; tilt='tilt' in acc; y0=3*P[1]+KH/2+g+KW/2+(TSHIFT if tilt else 0)      # flush under the bottom row
-        full=hexa(2*SLANT) if 'tri' in tri else hexa(2*SLANT,30)
-        cut=full.union(sbox(-SLANT,-KW/2,SLANT,0)).intersection(sbox(-30,-KW/2,30,30)) if 'tri' in tri else full.intersection(sbox(-30,-KW/2,30,30))
+        full=hexa(2*SLANT) if 'diag' not in tri else hexa(2*SLANT,30)
+        cut=full.union(sbox(-SLANT,-KW/2,SLANT,0)).intersection(sbox(-30,-KW/2,30,30)) if 'diag' not in tri else full.intersection(sbox(-30,-KW/2,30,30))
         if 'tri' in tri: pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut)]                 # inner low, rest, outer
+        elif 'quad' in tri: x0=ks[3][0]-p/2*m; pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut),(p/2*m,p*t3/2,full)]   # top pair either side of B / N
+        elif 'row' in tri: pos=[(-p*m,0,cut),(0,0,cut),(p*m,0,cut)]
         else: pos=[(-p*t3/2*m,p,full),(0,p/2,full),(p*t3/2*m,0,cut)]
         labs=['Enter','Space','L click'] if side=='R' else ['Mute','Lower','Raise']
+        if 'quad' in tri: labs=['Enter','Space','L click','R click'] if side=='R' else ['Mute','Raise','Lower','Bksp']   # B sits 9.5 mm further in than N, so the left thumb rests on the outer key
         ks[24:]=[(x0+dx,y0+dy,KW,KH,0,lb,False,'') for (dx,dy,_),lb in zip(pos,labs)]
-        for i in range(3): shp[24+i]=pos[i][2]
+        for i in range(len(pos)): shp[24+i]=pos[i][2]
     if six:
         cb=corner(flat).bounds; gx,gy=-cb[0]-KW/2,-cb[1]-KH/2      # how far the hexagons reach past a normal cap
         if lay['knob']: lay['knob']=(lay['knob'][0],lay['knob'][1]-gy)
@@ -110,6 +113,7 @@ def plan(side,con,acc):
         elif six:
             col,row=(i//4,i%4); hx=lab=='Esc'; q=None
             C6={('L',5,0):(1,1),('L',0,0):(-1,1),('L',5,3):(1,-1),('R',0,0):(1,1),('R',5,0):(-1,1),('R',5,3):(-1,-1)}
+            if 'four' in acc: C6={k:v for k,v in C6.items() if k[1:]!=(0,0)}      # 5 and 6 stay square, level with the row
             if not thumb and (side,col,row) in C6: q=af.scale(corner(flat),*C6[(side,col,row)],origin=(0,0))
             elif not thumb and row==0: q=sbox(-w/2,-h/2-gy,w/2,h/2)
             elif not thumb and col==5: q=sbox(-w/2-(gx if side=='L' else 0),-h/2,w/2+(gx if side=='R' else 0),h/2)
@@ -135,7 +139,8 @@ def plan(side,con,acc):
         caps.append(dict(p=p,x=x,y=y,rot=rot,lab=lab,thumb=thumb,hex=hx))
     shapes=list(base); scr=None
     if side=='L':
-        sy=30; inner=[k for k in ks if abs(k[1]-sy)<58.8/2+KH/2]; sx=max(k[0]+k[2]/2 for k in inner)+5+35.3/2+(gx if six and c.get('mir') else 0)
+        sy=30-(3 if 'quad' in acc and KH<17 else 0);     # at 18 x 17 the screen moves up 3 mm to clear the thumb keys
+        inner=[k for k in ks if abs(k[1]-sy)<58.8/2+KH/2]; sx=max(k[0]+k[2]/2 for k in inner)+5+35.3/2+(gx if six and c.get('mir') else 0)
         scr=(sx,sy); shapes.append(sbox(sx-19.65,sy-31.4,sx+19.65,sy+31.4+5)); light=(sx,sy+31.4+5.2)
     if lay['knob']: shapes.append(Point(lay['knob']).buffer(12))
     f=lambda s:rr(unary_union([q.buffer(1,join_style=2) for q in s]).buffer(9).buffer(-4),0.1)
@@ -191,7 +196,7 @@ if __name__=='__main__':
         o=bpy.data.objects.new('t',c);o.location=(x*S,-y*S,z*S);o.rotation_euler=(0,0,-math.radians(rot));sc.collection.objects.link(o);return o
     def turn(obs,M4):
         for o in obs: bpy.context.view_layer.update(); o.matrix_world=M4@o.matrix_world
-    TOP=14.3+(4.5 if 'tilt' in acc else 0); CT=TOP+4.2
+    TOP=14.3+(5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+4.2
     pl={s:plan(s,con,acc) for s in 'LR'}
     full=lambda p:unary_union([p['case'],p['mod'][1]]) if p['mod'] else p['case']
     lb,rb=full(pl['L']).bounds,full(pl['R']).bounds
@@ -251,7 +256,7 @@ if __name__=='__main__':
             x,y=p['light'][0]+off[s],p['light'][1]-cy; focus['light']=(x,-y+5)
             if 'lit' in A: prism(af.translate(rr(hexa(6),.3),x,y),TOP-.5,TOP+.03,M['glow'])
         if p['knob']:
-            focus['bksp']=next((c['x']+off[s]-6,-(c['y']-cy)) for c in p['caps'] if c['lab']=='Bksp')
+            focus['bksp']=next((c['x']+off[s]-6,-(c['y']-cy)) for c in p['caps'] if c['lab']=='Bksp' and not c['thumb'])
             x,y=p['knob'][0]+off[s],p['knob'][1]-cy; focus['knob']=(x,-y)
             kn=af.translate(rr(hexa(20),1.2),x,y) if 'knob' in A else Point(x,y).buffer(10.5,quad_segs=24)
             prism(kn,TOP+.6,TOP+9,M['ink'],.8)
