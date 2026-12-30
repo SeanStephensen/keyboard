@@ -73,7 +73,7 @@ def stick_opening(sx, sy):
 # Left half's hexagons point up, right half's flat side up. Three thumb keys per side on a block tilted THUMB_TILT
 # degrees, turning about the top edge of the nearest thumb cap. Thumb switch positions are NOT fixed yet: they come
 # from hexplan's plan(), so moving them there moves everything here.
-HEXACC = os.environ.get('LIM_HEXACC', 'six+four+flat+hstick+quad+tilt')   # hexplan accents (owner 2026-12-30, keyboard PR 31)
+HEXACC = os.environ.get('LIM_HEXACC', 'six+flat+onlyesc+hstick+quad+fullhex+tilt+bend')   # hexplan accents (owner 2026-12-30, keyboard PR 32)
 THUMB_TILT = float(os.environ.get('LIM_TILT', '15'))
 os.environ.setdefault('LIM', os.path.join(HERE, '..')); os.environ['TILT'] = str(THUMB_TILT)
 sys.path.insert(0, HERE)
@@ -132,7 +132,10 @@ def half(side):
     tilt = None
     if PLAN:      # fold line and pivot: top edge of the nearest thumb cap, at key-top height
         th = [k for k in keys if k['thumb']]
-        tilt = dict(fold=-PLAN[side]['mod'][0], pivot=max(k['y']+k['ol'].bounds[3] for k in th), deg=THUMB_TILT)
+        if PLAN[side]['mod']: tilt = dict(fold=-PLAN[side]['mod'][0], pivot=max(k['y']+k['ol'].bounds[3] for k in th), pz=PCB_T+CAP_Z1, deg=THUMB_TILT)
+        else:   # "bend": the case top bends 15 deg, 30 mm radius, centred 1.6 mm past the bottom row's cap edge; the
+                # thumb plane turns about the bend's virtual sharp on the case top surface (the tray wall top here)
+            yb = -(3*G.P[1]+G.KH/2+1.6); tilt = dict(fold=yb, pivot=yb, pz=WALL_TOP, deg=THUMB_TILT)
     by0 = y_front-3.0
     if tilt and any(k['thumb'] and bx0-12 < k['x'] < bx1+12 for k in keys): by0 = tilt['fold']+0.5   # thumb block under the band: band stops at the fold
     return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, by0, y_back), knob=knob, tilt=tilt)
@@ -188,7 +191,7 @@ def tilter(h):
     """Turns a shape from the untilted thumb frame onto the thumb block: about the x axis through the pivot (top edge of
     the nearest thumb cap, at key-top height), so the block falls away towards the typist."""
     if not h.get('tilt'): return lambda s: s
-    t = h['tilt']; ax = Axis((0, t['pivot'], PCB_T+CAP_Z1), (1, 0, 0))
+    t = h['tilt']; ax = Axis((0, t['pivot'], t['pz']), (1, 0, 0))
     return lambda s: s.rotate(ax, t['deg'])
 
 def thumb_tray_local(h):

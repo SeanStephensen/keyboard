@@ -63,9 +63,10 @@ def plan(side,con,acc):
     tri=acc&{'tri','diag','row','quad'}; shp={}
     if tri:      # three nesting thumb keys; the resting key sits right below the index finger's home key (J / F)
         m=1 if side=='R' else -1; g=P[0]-KW; p=2*SLANT+g; t3=math.sqrt(3)
-        x0=ks[25][0]; tilt='tilt' in acc; y0=3*P[1]+KH/2+g+KW/2+(TSHIFT if tilt else 0)      # flush under the bottom row
+        x0=ks[25][0]; tilt='tilt' in acc; y0=3*P[1]+KH/2+g+KW/2+(TSHIFT if tilt else 0)+(2*SLANT/math.sqrt(3)-KW/2-1.0 if 'fullhex' in acc else 0)      # flush under the bottom row
         full=hexa(2*SLANT) if 'diag' not in tri else hexa(2*SLANT,30)
         cut=full.union(sbox(-SLANT,-KW/2,SLANT,0)).intersection(sbox(-30,-KW/2,30,30)) if 'diag' not in tri else full.intersection(sbox(-30,-KW/2,30,30))
+        if 'fullhex' in acc: cut=full
         if 'tri' in tri: pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut)]                 # inner low, rest, outer
         elif 'quad' in tri: x0=ks[3][0]-p/2*m; pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut),(p/2*m,p*t3/2,full)]   # top pair either side of B / N
         elif 'row' in tri: pos=[(-p*m,0,cut),(0,0,cut),(p*m,0,cut)]
@@ -76,7 +77,8 @@ def plan(side,con,acc):
         for i in range(len(pos)): shp[24+i]=pos[i][2]
     if six:
         cb=corner(flat).bounds; gx,gy=-cb[0]-KW/2,-cb[1]-KH/2      # how far the hexagons reach past a normal cap
-        if lay['knob']: lay['knob']=(lay['knob'][0],lay['knob'][1]-gy)
+        if 'nohex' in acc or ('onlyesc' in acc and side=='R'): gx=gy=0   # nothing to line up with
+        if lay['knob']: lay['knob']=(lay['knob'][0],lay['knob'][1]-gy-(2.5 if 'kring' in acc else 0))     # hexagon recess needs a 1.2 mm wall beside the 8 and 9 keys
         info={'reach':(round(gx,2),round(gy,2))}
     if acc&{'equal','edge'}:   # left click moves 2.6 mm towards the user, its neighbours 1.2 mm aside
         ii=[i for i,k in enumerate(ks) if k[5] in('L click','Click')]
@@ -113,11 +115,15 @@ def plan(side,con,acc):
         elif six:
             col,row=(i//4,i%4); hx=lab=='Esc'; q=None
             C6={('L',5,0):(1,1),('L',0,0):(-1,1),('L',5,3):(1,-1),('R',0,0):(1,1),('R',5,0):(-1,1),('R',5,3):(-1,-1)}
-            if 'four' in acc: C6={k:v for k,v in C6.items() if k[1:]!=(0,0)}      # 5 and 6 stay square, level with the row
+            if 'nohex' in acc: C6={}
+            elif 'onlyesc' in acc: C6={k:v for k,v in C6.items() if k==('L',5,0)}
+            elif 'four' in acc: C6={k:v for k,v in C6.items() if k[1:]!=(0,0)}      # 5 and 6 stay square, level with the row
             if not thumb and (side,col,row) in C6: q=af.scale(corner(flat),*C6[(side,col,row)],origin=(0,0))
             elif not thumb and row==0: q=sbox(-w/2,-h/2-gy,w/2,h/2)
-            elif not thumb and col==5: q=sbox(-w/2-(gx if side=='L' else 0),-h/2,w/2+(gx if side=='R' else 0),h/2)
+            elif not thumb and col==5 and 'onlyesc' not in acc: q=sbox(-w/2-(gx if side=='L' else 0),-h/2,w/2+(gx if side=='R' else 0),h/2)
             if i in shp: q=shp[i]
+            elif 'soft4' in acc and (side,col,row) in C6:      # rounder hexagon corners, square side unchanged
+                fx,fy=C6[(side,col,row)]; q=rr(q,4.5).union(rr(af.scale(sbox(-3,-3,KW/2,KH/2),fx,fy,origin=(0,0)),1.2))
             p=(rr(af.translate(q,x,y),1.0 if i in shp or (side,col,row) in C6 else 2) if q is not None else rr(base[i],2)).difference(hole)
         elif 'edge' in acc:
             hx=lab=='Esc' or lab in('L click','Click')
@@ -142,14 +148,32 @@ def plan(side,con,acc):
         sy=30-(3 if 'quad' in acc and KH<17 else 0);     # at 18 x 17 the screen moves up 3 mm to clear the thumb keys
         inner=[k for k in ks if abs(k[1]-sy)<58.8/2+KH/2]; sx=max(k[0]+k[2]/2 for k in inner)+5+35.3/2+(gx if six and c.get('mir') else 0)
         scr=(sx,sy); shapes.append(sbox(sx-19.65,sy-31.4,sx+19.65,sy+31.4+5)); light=(sx,sy+31.4+5.2)
-    if lay['knob']: shapes.append(Point(lay['knob']).buffer(12))
+    if lay['knob']: shapes.append(af.translate(hexa(24.6,30),*lay['knob']) if 'kcase' in acc else Point(lay['knob']).buffer(12))
     f=lambda s:rr(unary_union([q.buffer(1,join_style=2) for q in s]).buffer(9).buffer(-4),0.1)
     mod=None
     if six:
-        tl='tilt' in acc; shapes=[k['p'] for k in caps if not(tl and k['thumb'])]+[q for q in shapes if q not in base]
+        tl='tilt' in acc and 'bend' not in acc; shapes=[k['p'] for k in caps if not(tl and k['thumb'])]+[q for q in shapes if q not in base]
         f=lambda s:unary_union(s).buffer(14,quad_segs=10).buffer(-8.5,quad_segs=10).simplify(.06)
+        if 'kcase' in acc and lay['knob']:      # crisp hexagon round the knob
+            kx=af.translate(rr(hexa(35.5,30),1.8),*lay['knob']); g0=f; f=lambda s:g0([q for q in s if not q.equals(shapes[-1])]).union(kx).buffer(3).buffer(-3).simplify(.04)
         if tl:
             fold=3*P[1]+KH/2+.5; mod=(fold,f([k['p'] for k in caps if k['thumb']]).intersection(sbox(-200,fold,300,300)))
+    if 'bend' in acc:      # one sheet: wide fillets where the thumb block leaves the body
+        def fair(g):
+            cl=lambda g,r:g.buffer(r,quad_segs=int(r)).buffer(-r,quad_segs=int(r))
+            m=1 if side=='R' else -1; big=300
+            th=cl(unary_union([k['p'] for k in caps if k['thumb']]).buffer(5.5,quad_segs=12),70)          # thumb end without scallops
+            xo=ks[20][0]; outb=sbox(xo,-big,big,big) if side=='R' else sbox(-big,-big,xo,big)
+            parts=[g,th,cl(g.intersection(outb),110)]                                                     # outer edge without the row steps
+            if side=='R': parts.append(cl(unary_union([g,th]).intersection(sbox(-big,-big,ks[3][0]-4,big)),95))   # inner edge: one long curve from the number row to the thumb keys
+            h=cl(unary_union(parts),28)
+            return max(getattr(h,'geoms',[h]),key=lambda q:q.area).buffer(-6,quad_segs=16).buffer(6,quad_segs=16)
+        g1=f; f=lambda s:fair(g1(s)).simplify(.04)
+        if acc&{'kflat','kpoint'} and lay['knob']:      # hexagon round the knob that ends at its side flats, running into the case
+            kx,ky=lay['knob']; t3=math.sqrt(3); low=ky+14; g2=f
+            if 'kflat' in acc: a=17.0; w=a/t3; bump=Polygon([(kx-w,ky-a),(kx+w,ky-a),(kx+w+(low-ky+a)/t3,low),(kx-w-(low-ky+a)/t3,low)])
+            else: a=16.5; bump=Polygon([(kx,ky-2*a/t3),(kx+a,ky-a/t3),(kx+a,low),(kx-a,low),(kx-a,ky-a/t3)])
+            f=lambda s:g2(s[:-1]).union(rr(bump,3)).buffer(9,quad_segs=16).buffer(-9,quad_segs=16).simplify(.03)
     if 'equal' in acc: shapes=shapes+[k['p'] for k in caps]
     if 'edge' in acc:      # the case follows the zigzag at an even margin
         shapes=[k['p'].buffer(1) for k in caps]+[q for q in shapes if q not in base]
@@ -196,14 +220,29 @@ if __name__=='__main__':
         o=bpy.data.objects.new('t',c);o.location=(x*S,-y*S,z*S);o.rotation_euler=(0,0,-math.radians(rot));sc.collection.objects.link(o);return o
     def turn(obs,M4):
         for o in obs: bpy.context.view_layer.update(); o.matrix_world=M4@o.matrix_world
-    TOP=14.3+(5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+4.2
+    RB=30.0      # mm, bend radius of the case's top surface
+    def bend(obs,y0,L,R,top):
+        import bmesh
+        bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+        new=[bpy.data.meshes.new_from_object(o.evaluated_get(dg)) for o in obs]
+        for o,me in zip(obs,new):
+            o.modifiers.clear(); bm=bmesh.new(); bm.from_mesh(me)
+            for i in range(17):
+                bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,-(y0+L*i/16)*S,0),plane_no=(0,1,0),dist=1e-7)
+            for v in bm.verts:
+                t=-v.co.y/S-y0; h=v.co.z/S-top
+                if t<=0: continue
+                f=min(t,L)/R; e=max(0,t-L)
+                v.co.y=-(y0+R*math.sin(f)+e*math.cos(f))*S; v.co.z=(top+h-R*(1-math.cos(f))-e*math.sin(f))*S     # side walls stay upright
+            bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4]); bm.to_mesh(me); bm.free(); o.data=me
+    TOP=14.3+(6.5 if 'fullhex' in acc else 5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+4.2
     pl={s:plan(s,con,acc) for s in 'LR'}
     full=lambda p:unary_union([p['case'],p['mod'][1]]) if p['mod'] else p['case']
     lb,rb=full(pl['L']).bounds,full(pl['R']).bounds
     off={'L':-17-lb[2],'R':17-rb[0]}; cy=(min(lb[1],rb[1])+max(lb[3],rb[3]))/2
     A=set(acc.split('+')); focus={}; side=view.startswith('side')
     for s in 'LR':
-        if side and s=='L': continue
+        if (side or view=='join') and s=='L': continue
         p=pl[s]; T=lambda g:af.translate(g,off[s],-cy); tg=[]; allcaps=p['caps']
         if p['mod']: p=dict(p,case=max(getattr(p['case'].difference(p['mod'][1]),'geoms',[p['case'].difference(p['mod'][1])]),key=lambda g:g.area))
         mainc=[c for c in allcaps if not(p['mod'] and c['thumb'])]
@@ -213,11 +252,14 @@ if __name__=='__main__':
         ring=body if body.geom_type=='Polygon' else max(body.geoms,key=lambda g:g.area)
         outer=Polygon(ring.exterior)
         import bmesh
-        rimo=prism(T(Polygon(p['case'].exterior) if 'six' in A else outer),0 if 'six' in A else TOP-3,TOP,M['case'],1.2)[0]
+        sheet=[]; rimo=prism(T(Polygon(p['case'].exterior) if 'six' in A else outer),-30 if 'bend' in A else 0 if 'six' in A else TOP-3,TOP,M['case'],1.2)[0]
         well=unary_union([c['p'].buffer(1.0,join_style=1) for c in mainc]+[p['hole']]).buffer(1).buffer(-1)
+        if 'kring' in A and p['knob']:
+            ch=prism(T(af.translate(rr(hexa(25,30),.8),*p['knob'])),TOP-1.8,TOP+5,M['well'])[0]; b=rimo.modifiers.new('k','BOOLEAN');b.object=ch;b.operation='DIFFERENCE';b.solver='EXACT';ch.hide_render=True
         for g in ([well] if well.geom_type=='Polygon' else well.geoms):
             cut=prism(T(Polygon(g.exterior)),TOP-1.8,TOP+5,M['well'])[0]; b=rimo.modifiers.new('c','BOOLEAN');b.object=cut;b.operation='DIFFERENCE';b.solver='EXACT';cut.hide_render=True
-            prism(T(Polygon(g.exterior)),TOP-2,TOP-1.2 if 'six' in A else TOP-1.7,M['case' if 'six' in A else 'well'])
+            sheet+=prism(T(Polygon(g.exterior)),TOP-2,TOP-1.2 if 'six' in A else TOP-1.7,M['case' if 'six' in A else 'well'])
+        sheet.append(rimo)
         if p['mod']:      # the thumb block: same section as the case, tilted about the top edge of its keys
             fold,mp=p['mod']; th=[c for c in allcaps if c['thumb']]
             b0=prism(T(mp),-25,TOP,M['case'],1.2)[0]; w=unary_union([c['p'].buffer(1.0,join_style=1) for c in th]).buffer(1).buffer(-1)
@@ -231,12 +273,16 @@ if __name__=='__main__':
             lx,ly=x,y
             ink=M['pap'] if c['hex'] else M['leg']; lab=c['lab']
             obs.append(text(lab,lx,ly,CT+.03,3.7 if len(lab)>1 else 5.6,ink,c['rot']))
-            if c['thumb'] and not p['mod'] and not CON[con].get('hinge'):
+            if c['thumb'] and not p['mod'] and 'bend' not in A and not CON[con].get('hinge'):
                 a=math.radians(-c['rot']); ax=Vector((math.cos(a),math.sin(a),0)); o=Vector((x*S,-y*S,CT*S))
                 turn(obs,Matrix.Translation(o)@Matrix.Rotation(math.radians(7),4,ax)@Matrix.Translation(-o))
             if c['thumb']: tg+=obs
             if lab=='Esc': focus['esc']=(x,-y)
             if lab in('L click','Click'): focus['click']=(x,-y)
+        if 'bend' in A:
+            yc=3*P[1]+KH/2+1.6-cy; th=math.radians(TILT); y0=yc-RB*math.tan(th/2); L=RB*th
+            bend(sheet,y0,L,RB,TOP)
+            o=Vector((0,-yc*S,TOP*S)); turn(tg,Matrix.Translation(o)@Matrix.Rotation(th,4,'X')@Matrix.Translation(-o))
         if p['mod']:
             o=Vector((0,-(tp-cy)*S,CT*S)); turn(tg,Matrix.Translation(o)@Matrix.Rotation(math.radians(TILT),4,'X')@Matrix.Translation(-o))
         if p['thumbcase']:
@@ -258,8 +304,8 @@ if __name__=='__main__':
         if p['knob']:
             focus['bksp']=next((c['x']+off[s]-6,-(c['y']-cy)) for c in p['caps'] if c['lab']=='Bksp' and not c['thumb'])
             x,y=p['knob'][0]+off[s],p['knob'][1]-cy; focus['knob']=(x,-y)
-            kn=af.translate(rr(hexa(20),1.2),x,y) if 'knob' in A else Point(x,y).buffer(10.5,quad_segs=24)
-            prism(kn,TOP+.6,TOP+9,M['ink'],.8)
+            kn=af.translate(rr(hexa(18,30+24),1.2),x,y) if 'knob' in A else Point(x,y).buffer(10.5,quad_segs=24)
+            prism(kn,TOP+(-1.2 if 'kring' in A else .6),TOP+9,M['ink'],.8)
     me=bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.data.materials.append(M['desk'])
     def area(loc,size,p,col):
         d=bpy.data.lights.new('a','AREA');d.energy=p;d.size=size;d.color=col;o=bpy.data.objects.new('a',d);o.location=loc;o.rotation_euler=(-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)
@@ -267,6 +313,8 @@ if __name__=='__main__':
     W=bpy.data.worlds.new('W');sc.world=W;W.use_nodes=True;W.node_tree.nodes['Background'].inputs[0].default_value=(1,.98,.95,1);W.node_tree.nodes['Background'].inputs[1].default_value=.55
     cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.sensor_fit='HORIZONTAL'
     if view=='full': mx=((lb[0]+off['L'])+(rb[2]+off['R']))/2*S;t=(mx,.02,.1);d=Vector((0,-3.4,8.2));cam.lens=82;X,Y=1800,820
+    elif view=='join':
+        f=focus['click']; t=Vector(((f[0]-32)*S,(f[1]+8)*S,.16)); d=Vector((-4.4,-3.6,3.4)); cam.lens=190; X,Y=1600,900
     elif side:
         f=focus['click']; t=Vector(((f[0]-14)*S,(f[1]+16)*S,.13)); d=Vector((-6,-1.6,1.15) if view=='side' else (-4.2,-5.2,2.6)); cam.lens=128; X,Y=1600,900
     else:
