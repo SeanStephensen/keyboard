@@ -6,11 +6,15 @@
    "pcb_L",
    "pcb_R",
    "diodes_L",
-   "diodes_R"
+   "diodes_R",
+   "thumb_board_L",
+   "thumb_board_R"
   ],
   "fixed": [
    "pcb_L",
-   "pcb_R"
+   "pcb_R",
+   "thumb_board_L",
+   "thumb_board_R"
   ],
   "dir": [
    0,
@@ -25,14 +29,28 @@
   ],
   "do": "Lay each board top side down. Bend each 1N4148 diode’s legs to 7.6 mm, push it in from the underside with the black band towards the square pad, solder on the top and trim the legs flush. 28 per half.",
   "tools": "Soldering iron, solder, flush cutters, bending gauge (printed)",
-  "check": "Every band faces the same way as the drawing on the board. No leg sticks up more than 1 mm on the top side."
+  "check": "Every band faces the same way as the drawing on the board. No leg sticks up more than 1 mm on the top side.",
+  "dirs": {
+   "thumb_board_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_board_R": [
+    0,
+    -0.2588,
+    0.9659
+   ]
+  }
  },
  {
   "title": "Solder the hot-swap sockets",
   "bench": true,
   "adds": [
    "sockets_L",
-   "sockets_R"
+   "sockets_R",
+   "thumb_sockets_L",
+   "thumb_sockets_R"
   ],
   "dir": [
    0,
@@ -47,7 +65,19 @@
   ],
   "do": "Sockets go on the underside, one per key. Tin one pad, hold the socket flat with tweezers and reflow it, then solder the second pad.",
   "tools": "Soldering iron, tweezers",
-  "check": "Each socket sits flat and doesn’t rock. 28 per half."
+  "check": "Each socket sits flat and doesn’t rock. 28 per half.",
+  "dirs": {
+   "thumb_sockets_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_sockets_R": [
+    0,
+    -0.2588,
+    0.9659
+   ]
+  }
  },
  {
   "title": "Solder the Pico",
@@ -224,7 +254,11 @@
    "led",
    "fpc_adapter",
    "haptic_driver",
-   "haptic_motor"
+   "haptic_motor",
+   "thumb_board_L",
+   "thumb_board_R",
+   "thumb_sockets_L",
+   "thumb_sockets_R"
   ],
   "dir": [
    0,
@@ -266,7 +300,9 @@
   "title": "Press in the switches",
   "adds": [
    "switches_L",
-   "switches_R"
+   "switches_R",
+   "thumb_switches_L",
+   "thumb_switches_R"
   ],
   "dir": [
    0,
@@ -281,7 +317,19 @@
   ],
   "do": "Press each switch straight down into its socket, supporting the board from below at that key.",
   "tools": "None",
-  "check": "Every switch clicks in flat. Test each key in the firmware tester."
+  "check": "Every switch clicks in flat. Test each key in the firmware tester.",
+  "dirs": {
+   "thumb_switches_L": [
+    0,
+    0.2588,
+    -0.9659
+   ],
+   "thumb_switches_R": [
+    0,
+    0.2588,
+    -0.9659
+   ]
+  }
  },
  {
   "title": "Screen and covers",
@@ -312,7 +360,9 @@
    "keycaps_R",
    "stick_cap_L",
    "stick_cap_R",
-   "knob"
+   "knob",
+   "thumb_keycaps_L",
+   "thumb_keycaps_R"
   ],
   "dir": [
    0,
@@ -327,6 +377,18 @@
   ],
   "do": "Press on the keycaps; the four around each stick have a cut-out and go in their marked places. Push the rubber caps onto the sticks and the knob onto its cut shaft.",
   "tools": "None",
-  "check": "No keycap touches a stick cap when pressed. Knob turns and clicks."
+  "check": "No keycap touches a stick cap when pressed. Knob turns and clicks.",
+  "dirs": {
+   "thumb_keycaps_L": [
+    0,
+    0.2588,
+    -0.9659
+   ],
+   "thumb_keycaps_R": [
+    0,
+    0.2588,
+    -0.9659
+   ]
+  }
  }
 ]

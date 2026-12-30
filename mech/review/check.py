@@ -80,12 +80,24 @@ for side in 'LR':
     for k in h['keys']:
         ol = model.accent_outline(k)
         q = model.affinity.translate(model.affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']) if ol is not None else model.srect(k['x'], k['y'], k['w'], k['h'], k['rot'])
-        caps.append((k['lab'], q, ol is not None))
+        caps.append((k['lab'], q, model.is_accent(k)))
     acc_gap = {lab: round(min(q.distance(q2) for l2, q2, _ in caps if l2 != lab), 2) for lab, q, a in caps if a}
-    sq_gap = round(min(q.distance(q2) for (l1, q, a), (l2, q2, b) in itertools.combinations(caps, 2) if not a and not b), 2)
+    o_t = {}
+    if h.get('tilt'):   # tilted thumb block: pressed thumb caps against the bottom row, board gap at the fold, heights
+        M_ = M; side_ = side
+        def sol(key): return [s for s, _ in M_[key]]
+        import math as _m
+        t = _m.radians(h['tilt']['deg']); dn = (0, _m.sin(t)*2.8, -_m.cos(t)*2.8)
+        main_caps = sol(f'keycaps_{side_}'); thumbs = sol(f'thumb_keycaps_{side_}')
+        o_t['thumb_cap_pressed_to_bottom_row'] = round(min(min((Pos(*dn)*a).distance(b) for b in main_caps) for a in thumbs), 2)
+        o_t['thumb_cap_to_bottom_row'] = round(min(min(a.distance(b) for b in main_caps) for a in thumbs), 2)
+        o_t['thumb_board_to_main_board'] = round(sol(f'thumb_board_{side_}')[0].distance(sol(f'pcb_{side_}')[0]), 2)
+        o_t['lift'] = model.LIFT
+        o_t['thumb_key_top_low'] = round(min(a.bounding_box().max.Z for a in thumbs), 1)
+    sq_gap = round(min([q.distance(q2) for (l1, q, a), (l2, q2, b) in itertools.combinations(caps, 2) if not a and not b] or [9]), 2)
     o = dict(stick_rod_to_switch_flange=round(rod, 2), stick_cap_to_uncut_caps=round(cap, 2), notch_depth_max=round(depth, 2), stick_cap_to_opening=round(o_clear, 2), accent_gap=acc_gap, square_cap_gap=sq_gap,
              stick_cap_top_above_keys=round(model.SENS_TOP+model.STICK_H+model.STICK_X-model.TP_CAP_IN+model.TP_CAP_H-(model.PCB_T+model.CAP_Z1), 2), stick_extension=round(model.STICK_X, 1),
-             key_top=round(model.PCB_T+model.CAP_Z1, 1))
+             key_top=round(model.PCB_T+model.CAP_Z1+model.LIFT, 1), **o_t)
     if h['knob']:
         o['knob_to_caps_plan'] = round(min_gap_plan(h['knob'], 10.5, rects), 2)
         o['knob_top'] = round(model.COVER_Z1+0.8+model.KNOB_H, 1)

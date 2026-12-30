@@ -46,6 +46,7 @@ def accent_outline(k):
     W, H = k['w']/2, k['h']/2; r3 = math.sqrt(3)
     A = SLANT   # slanted sides at 60 degrees, this far from the key centre: housing corner 8.75 + 0.3 clearance + 1.0 wall
     if ACCENTS != 'hex': return None
+    if k.get('ol') is not None: return k['ol']
     if k['lab'] == 'Esc':       # open edge on the outer (left) side
         return SPoly([(W, H), (-(2*A-H)/r3, H), (-2*A/r3, 0), (-(2*A-H)/r3, -H), (W, -H)])
     if k['lab'] == 'L click':   # open edge towards the typist
@@ -68,6 +69,16 @@ def stick_opening(sx, sy):
     pts = [(r*math.cos(math.radians(a)), r*math.sin(math.radians(a))) for a in (90, 30, -30, -90, -150, 150)]
     pts[0] = (pts[0][0]-d, pts[0][1]); pts[3] = (pts[3][0]+d, pts[3][1])
     return SPoly([(sx+x, sy+y) for x, y in pts])
+# Hexagon keys and the tilted thumb block (owner, 2026-12-30, keyboard PR 27/28): outlines come from hexplan.py.
+# Left half's hexagons point up, right half's flat side up. Three thumb keys per side on a block tilted THUMB_TILT
+# degrees, turning about the top edge of the nearest thumb cap. Thumb switch positions are NOT fixed yet: they come
+# from hexplan's plan(), so moving them there moves everything here.
+THUMB_TILT = float(os.environ.get('LIM_TILT', '15'))
+os.environ.setdefault('LIM', os.path.join(HERE, '..')); os.environ['TILT'] = str(THUMB_TILT)
+sys.path.insert(0, HERE)
+import hexplan
+PLAN = {s: hexplan.plan(s, 'A', 'six+combo+hstick+tri+tilt') for s in 'LR'} if ACCENTS == 'hex' else None
+THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
 HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
 
@@ -92,6 +103,7 @@ def srect(x, y, w, h, rot=0):
     return affinity.rotate(sbox(x-w/2, y-h/2, x+w/2, y+h/2), rot, origin=(x, y))
 
 THUMBS = {'L': ['Bksp', 'Lower', 'Win/Mute', 'Raise'], 'R': ['Enter', 'Space', 'L click', 'R click']}
+ACCENT_KEYS = ('L click', 'R click', 'Win/Mute', 'Mute')
 
 def half(side):
     """Plan geometry of one half in world coordinates."""
@@ -104,25 +116,51 @@ def half(side):
     ox = (GAP/2 - band[0]) if side == 'R' else (-GAP/2 - band[1])
     W = lambda x, y: (ox+x, -y)
     keys = []
-    for x, y, w, h, rot, lab, acc, sub in lay['keys']:
-        X, Y = W(x, y); keys.append(dict(x=X, y=Y, w=w, h=h, rot=-rot, lab=lab, thumb=len(keys) >= 24))
+    if PLAN:      # cap outlines (hexagons, widened edge keys, three thumb keys) from hexplan, in the key's own frame
+        for c in PLAN[side]['caps']:
+            X, Y = W(c['x'], c['y']); ol = affinity.scale(affinity.translate(c['p'], -c['x'], -c['y']), 1, -1, origin=(0, 0))
+            keys.append(dict(x=X, y=Y, w=G.KW, h=G.KH, rot=-c['rot'], lab=c['lab'], thumb=c['thumb'], ol=ol))
+    else:
+        for x, y, w, h, rot, lab, acc, sub in lay['keys']:
+            X, Y = W(x, y); keys.append(dict(x=X, y=Y, w=w, h=h, rot=-rot, lab=lab, thumb=len(keys) >= 24))
     sx, sy = W(*lay['spots']['C'])
     y_back = -(-G.KH/2-1.0)               # back edge of the rows (world y)
     y_front = -(3*G.P[1]+G.KH/2+1.0)      # front edge of the bottom row
     bx0, bx1 = ox+band[0], ox+band[1]
-    knob = W(*lay['knob']) if lay['knob'] else None
-    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, y_front-3.0, y_back), knob=knob)
+    knob = W(*(PLAN[side]['knob'] if PLAN else lay['knob'])) if lay['knob'] else None
+    tilt = None
+    if PLAN:      # fold line and pivot: top edge of the nearest thumb cap, at key-top height
+        th = [k for k in keys if k['thumb']]
+        tilt = dict(fold=-PLAN[side]['mod'][0], pivot=max(k['y']+k['ol'].bounds[3] for k in th), deg=THUMB_TILT)
+    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), band=(bx0, bx1, y_front-3.0, y_back), knob=knob, tilt=tilt)
 
 def outline(h):
     """Shapely outline of the board (and the tray's inside, 1 mm bigger)."""
-    shapes = [srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in h['keys']]
-    for k in h['keys']:
+    ks = [k for k in h['keys'] if not (h.get('tilt') and k['thumb'])]
+    shapes = [srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in ks]
+    for k in ks:
         ol = accent_outline(k)
         if ol is not None: shapes.append(affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']).buffer(0.5, join_style=2))
     bx0, bx1, y0, y1 = h['band']; shapes.append(sbox(bx0, y0, bx1, y1))
     if h['knob']: shapes.append(SPoint(*h['knob']).buffer(13.5))
     u = unary_union(shapes).buffer(2.0, join_style=1).buffer(-2.0, join_style=1)
     return u.simplify(0.05)
+
+def thumb_outline(h):
+    """Board outline of the tilted thumb block, in its own (untilted) frame: 8 mm round each thumb switch centre."""
+    th = [k for k in h['keys'] if k['thumb']]
+    u = unary_union([srect(k['x'], k['y'], 16.0, 16.0, k['rot']) for k in th]).convex_hull.buffer(1.0, join_style=1)
+    # back edge only 7.5 mm behind the switch centres (the thumb sockets face the typist), so the tilted board's
+    # underside clears the main board at the fold
+    u = u.intersection(sbox(-500, -500, 500, max(k['y'] for k in th)+7.5))
+    return u.simplify(0.05)
+
+def is_accent(k):
+    """True for a cap that isn't a plain KW x KH rectangle (hexagons, widened edge keys)."""
+    ol = accent_outline(k)
+    if ol is None: return False
+    x0, y0, x1, y1 = ol.bounds
+    return abs((x1-x0)-k['w']) > 0.3 or abs((y1-y0)-k['h']) > 0.3
 
 def corner_posts(h):
     """M2 screw posts that hold the board down: two in the band, one or two in the key field."""
@@ -143,10 +181,36 @@ def socket_and_diode(k, m):
     def T(px, py): return (k['x']+(m*px)*c-py*s, k['y']+(m*px)*s+py*c)
     return T, k['rot']
 
+def tilter(h):
+    """Turns a shape from the untilted thumb frame onto the thumb block: about the x axis through the pivot (top edge of
+    the nearest thumb cap, at key-top height), so the block falls away towards the typist."""
+    if not h.get('tilt'): return lambda s: s
+    t = h['tilt']; ax = Axis((0, t['pivot'], PCB_T+CAP_Z1), (1, 0, 0))
+    return lambda s: s.rotate(ax, t['deg'])
+
+def thumb_tray_local(h):
+    """Thumb tray before tilting: 1.2 mm floor under the sockets, side and front walls, open at the back (towards
+    the main keys), where it joins the main tray."""
+    to = thumb_outline(h); zf0 = PCB_B-SOCK_H-0.4-THUMB_FLOOR
+    t = prism(to.buffer(3.5, join_style=1), zf0, WALL_TOP) - prism(to.buffer(1.0, join_style=1), zf0+THUMB_FLOOR, WALL_TOP+1)
+    x0, y0, x1, y1 = to.buffer(4).bounds
+    t -= box(x0-1, x1+1, h['tilt']['pivot']-1.0, y1+60, zf0+THUMB_FLOOR, WALL_TOP+1)
+    return t, to, zf0
+
+def thumb_lift():
+    """How far the whole half must stand up so the low end of the tilted thumb tray clears the desk."""
+    z = 0
+    for side in 'LR':
+        h = half(side)
+        if not h.get('tilt'): return 0.0
+        t, _, _ = thumb_tray_local(h); z = min(z, tilter(h)(t).bounding_box().min.Z)
+    return round(-z + 0.05, 2)
+LIFT = thumb_lift() if ACCENTS == 'hex' else 0.0
+
 def build():
     M = {}
     for side in ('L', 'R'):
-        h = half(side); m = h['m']; o = outline(h)
+        h = half(side); m = h['m']; o = outline(h); TL = tilter(h); tilted = bool(h.get('tilt'))
         tray_in = o.buffer(1.0, join_style=1); tray_out = o.buffer(3.5, join_style=1)
         posts = corner_posts(h)
         sx, sy = h['stick']
@@ -158,7 +222,6 @@ def build():
             tray += cyl(sx+dx, sy+dy, FLOOR-0.1, SENS_TOP-SENS_T, 1.5) - cyl(sx+dx, sy+dy, FLOOR, SENS_TOP, 0.7)
         # MagSafe ring recess under the key field
         ring_c = (sum(k['x'] for k in h['keys'][:24])/24, sum(k['y'] for k in h['keys'][:24])/24)
-        tray -= cyl(*ring_c, -0.1, 0.8, 28.25) - cyl(*ring_c, -0.2, 0.9, 22.75)
         bx0, bx1, y0, y1 = h['band']
         pico_x = bx0+12.5 if side == 'L' else (bx0+bx1)/2
         # openings: Pico micro-USB in the back wall, USB-C link in the inner wall
@@ -166,28 +229,50 @@ def build():
         lx = bx1 if side == 'L' else bx0           # inner wall
         ly = y0+14.0
         tray -= box(lx-4 if side == 'L' else lx-6, lx+6 if side == 'L' else lx+4, ly-5.0, ly+5.0, FLOOR+1.6+0.2, FLOOR+1.6+3.6)
+        if tilted:      # the tilted thumb block: tray, wedge underneath, board; the main tray is open towards it
+            tt, to, zf0 = thumb_tray_local(h)
+            tx0, ty0, tx1, ty1 = to.buffer(3.5).bounds; fold = h['tilt']['fold']
+            tray -= box(tx0, tx1, fold-80, fold, FLOOR, WALL_TOP+1)
+            tray -= box(tx0, tx1, fold-80, fold-3.0, -1, WALL_TOP+1)
+            tray += prism(tray_out, -LIFT, 0)
+            ttw = TL(tt); b = ttw.bounding_box()
+            under = TL(box(tx0-5, tx1+5, ty0-5, ty1+5, zf0, zf0+80))
+            wedge = box(tx0, tx1, b.min.Y, fold-1.0, -LIFT, b.max.Z) & prism(to.buffer(3.5, join_style=1).union(sbox(tx0, fold-6, tx1, fold-1.0)).convex_hull, -LIFT, b.max.Z)
+            tray = tray + ttw + (wedge - under)
+            tpcb = prism(to, PCB_B, PCB_T)
+            for k in h['keys']:
+                if k['thumb']: tpcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)
+            M[f'thumb_board_{side}'] = [(TL(tpcb), PCB_C)]
+        else:
+            if LIFT: tray += prism(tray_out, -LIFT, 0)
+        tray -= cyl(*ring_c, -LIFT-0.1, -LIFT+0.8, 28.25) - cyl(*ring_c, -LIFT-0.2, -LIFT+0.9, 22.75)
         M[f'tray_{side}'] = [(tray, CASE_C)]
         # ---- board ---------------------------------------------------------------------------
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
-        for k in h['keys']: pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
+        for k in h['keys']:
+            if not (tilted and k['thumb']): pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
         if side == 'L': pcb -= box(h['band'][0]+BAND_L/2-4, h['band'][0]+BAND_L/2+4, h['band'][3]-1.0, h['band'][3]-0.2, PCB_B-1, PCB_T+1)   # screen cable slot
         if side == 'L': pcb -= cyl(h['band'][0]+BAND_L/2, h['band'][2]+4.0, PCB_B-1, PCB_T+1, 2.6)     # notification light hole
         for px, py in posts: pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
         M[f'pcb_{side}'] = [(pcb, PCB_C)]
         # ---- keys ------------------------------------------------------------------------------
-        sw, sk, di, caps = [], [], [], []
+        sw, sk, di, caps = [], [], [], []; tsw, tsk, tcaps = [], [], []
         notch = prism(stick_opening(sx, sy), PCB_T, PCB_T+CAP_Z1+1)
         for k in h['keys']:
             T, r = socket_and_diode(k, m)
             R = lambda shape: Pos(k['x'], k['y'], 0)*Rot(0, 0, k['rot'])*shape
+            Rs = (lambda shape: Pos(k['x'], k['y'], 0)*Rot(0, 0, k['rot']+180)*shape) if (tilted and k['thumb']) else R   # thumb sockets face the typist
             body = (R(box(-6.9, 6.9, -6.9, 6.9, PCB_T, PCB_T+SW_LO)) + R(box(-7.5, 7.5, -7.5, 7.5, PCB_T+SW_LO, PCB_T+SW_FL))
                     + R(box(-6.4, 6.4, -6.4, 6.4, PCB_T+SW_FL, PCB_T+SW_TOP)) + R(box(-2.2, 2.2, -2.2, 2.2, PCB_T+SW_TOP, PCB_T+SW_STEM))
                     + R(cyl(0, 0, PCB_B-1.05, PCB_T, 2.4)))
-            sw.append((body, SWC))
+            th = tilted and k['thumb']
+            (tsw if th else sw).append((TL(body) if th else body, SWC))
             a, b = sorted((m*-2.0, m*7.0)); c_, d_ = sorted((m*2.5, m*7.0))
-            sk.append((R(box(a, b, 3.7, 8.2, PCB_B-SOCK_H, PCB_B)+box(c_, d_, 1.5, 3.8, PCB_B-SOCK_H, PCB_B)), SOCKC))
+            skt = Rs(box(a, b, 3.7, 8.2, PCB_B-SOCK_H, PCB_B)+box(c_, d_, 1.5, 3.8, PCB_B-SOCK_H, PCB_B))
             dxm = m*-8.0
-            di.append((R(Pos(dxm, -1.0, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9)), '#b5523b'))
+            dio = Rs(Pos(dxm, -1.0, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9))
+            if th: tsk += [(TL(skt), SOCKC), (TL(dio), '#b5523b')]
+            else: sk.append((skt, SOCKC)); di.append((dio, '#b5523b'))
             cap = R(box(-k['w']/2, k['w']/2, -k['h']/2, k['h']/2, PCB_T+CAP_Z0, PCB_T+CAP_Z1)) - R(box(-k['w']/2+1.2, k['w']/2-1.2, -k['h']/2+1.2, k['h']/2-1.2, PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4))
             ol = accent_outline(k)
             if ol is not None:
@@ -198,8 +283,9 @@ def build():
                 cap -= prism(band, PCB_T+CAP_Z0-1, PCB_T+SW_FL+2.8+0.1)
             cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+3.0, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
             if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
-            caps.append((cap, ACC if k['lab'] in ('L click', 'R click', 'Win/Mute') else CAPC))
+            (tcaps if th else caps).append((TL(cap) if th else cap, ACC if k['lab'] in ACCENT_KEYS else CAPC))
         M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
+        if tilted: M[f'thumb_switches_{side}'] = tsw; M[f'thumb_sockets_{side}'] = tsk; M[f'thumb_keycaps_{side}'] = tcaps
         # ---- pointing stick: sensor on four printed posts, stick through the board, rubber cap ------
         st = [(box(sx-6.6, sx+6.6, sy-11.0, sy+7.6, SENS_TOP-SENS_T, SENS_TOP), BLUE),
               (box(sx-1.2, sx+1.2, sy-1.2, sy+1.2, SENS_TOP, SENS_TOP+1.0), CHIP),
@@ -224,7 +310,10 @@ def build():
         M[f'screws_{side}'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-3.5, PCB_T, 0.95), '#6f7478') for px, py in posts]
         M[f'inserts_{side}'] = [(cyl(px, py, PCB_B-3.0, PCB_B-0.05, 1.6)-cyl(px, py, PCB_B-3.1, PCB_B, 1.0), GOLD) for px, py in posts]
         # ---- top cover over the band (and the knob corner on the right) --------------------------------------
-        keys_area = unary_union([srect(k['x'], k['y'], k['w']+1.0, k['h']+1.0, k['rot']) for k in h['keys']]).buffer(0.8, join_style=2)
+        def cap_plan(k):
+            ol = accent_outline(k)
+            return affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y']) if ol is not None else srect(k['x'], k['y'], k['w'], k['h'], k['rot'])
+        keys_area = unary_union([cap_plan(k).buffer(0.5, join_style=2) for k in h['keys'] if not (tilted and k['thumb'])]).buffer(0.8, join_style=2)
         cov = o.buffer(0.6, join_style=1).difference(keys_area)
         cov = max(cov.geoms, key=lambda g: g.area) if cov.geom_type == 'MultiPolygon' else cov
         cover = prism(cov, COVER_Z0, COVER_Z1)
@@ -270,7 +359,9 @@ def build():
                                       (cyl(hx-6.4, -16.5, PCB_T, PCB_T+0.6, 1.2)+cyl(hx+6.4, -37.7, PCB_T, PCB_T+0.6, 1.2), WHITE)]
                 M['haptic_motor'] = [(cyl(hx, y0+12.0, PCB_T, PCB_T+2.7, 5.0), METAL)]
         M[f'cover_{side}'] = [(cover, COVER_C)]
-        M[f'magsafe_{side}'] = [(cyl(*ring_c, 0.05, 0.75, 28.0) - cyl(*ring_c, 0, 0.8, 23.0), '#9aa0a4')]
+        M[f'magsafe_{side}'] = [(cyl(*ring_c, -LIFT+0.05, -LIFT+0.75, 28.0) - cyl(*ring_c, -LIFT, -LIFT+0.8, 23.0), '#9aa0a4')]
+    if LIFT:      # stand everything up so the case underside is z = 0 again
+        M = {k: [(Pos(0, 0, LIFT)*s, c) for s, c in v] for k, v in M.items()}
     return M
 
 if __name__ == '__main__':
