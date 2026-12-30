@@ -73,7 +73,7 @@ def stick_opening(sx, sy):
 # Left half's hexagons point up, right half's flat side up. Three thumb keys per side on a block tilted THUMB_TILT
 # degrees, turning about the top edge of the nearest thumb cap. Thumb switch positions are NOT fixed yet: they come
 # from hexplan's plan(), so moving them there moves everything here.
-HEXACC = os.environ.get('LIM_HEXACC', 'six+flat+onlyesc+hstick+quad+fullhex+tilt+bend')   # hexplan accents (owner 2026-12-30, keyboard PR 32)
+HEXACC = os.environ.get('LIM_HEXACC', 'six+flat+nohex+hstick+quad+fullhex+tilt+bend+near+cutall+nosteep+kflat')   # hexplan accents (owner 2026-12-30, keyboard PR 36)
 THUMB_TILT = float(os.environ.get('LIM_TILT', '15'))
 os.environ.setdefault('LIM', os.path.join(HERE, '..')); os.environ['TILT'] = str(THUMB_TILT)
 sys.path.insert(0, HERE)

@@ -1,4 +1,4 @@
-"""Copied from the hexagon-accents work (2026-12-30) for its plan outlines: plan() gives every cap outline, the thumb block and the knob spot.
+"""Copied from the hexagon-accents work (2026-12-30, scene6.py) for its plan outlines: plan() gives every cap outline, the thumb block and the knob spot.
 Lim concepts with hexagon accents, 3D top view. python3 scene.py A esc full 1.0 48
 Geometry from mech/lim_geom.py. Heights and case shape are illustrative; only plan sizes are real."""
 import sys,math,os
@@ -7,6 +7,8 @@ from lim_geom import layout,KW,KH,P
 from shapely.geometry import Polygon,Point,box as sbox
 from shapely.ops import unary_union
 from shapely import affinity as af
+SCR=os.environ.get('SCR','ref'); TURN=30 if os.environ.get('POS') else 0
+PW,PH,AA,MT=26.6,30.3,23.04,1.8   # LS013B7DH03 glass, active area; top margin est., ribbon side gets the rest
 LT=['Bksp','Lower','Mute','Raise']
 CON={'A':dict(th=['Enter','Space','L click','R click']),
      'B':dict(th=['Enter','Space','Click'],mir=True),
@@ -67,8 +69,9 @@ def plan(side,con,acc):
         full=hexa(2*SLANT) if 'diag' not in tri else hexa(2*SLANT,30)
         cut=full.union(sbox(-SLANT,-KW/2,SLANT,0)).intersection(sbox(-30,-KW/2,30,30)) if 'diag' not in tri else full.intersection(sbox(-30,-KW/2,30,30))
         if 'fullhex' in acc: cut=full
+        if 'near' in acc: y0=3*P[1]+19.6      # points nest into the cut corners of the bottom row; limited by the gap between the two circuit boards
         if 'tri' in tri: pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut)]                 # inner low, rest, outer
-        elif 'quad' in tri: x0=ks[3][0]-p/2*m; pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut),(p/2*m,p*t3/2,full)]   # top pair either side of B / N
+        elif 'quad' in tri: x0=ks[3][0]+(m*(P[0]/2-p) if 'near' in acc else -p/2*m); pos=[(-p/2*m,p*t3/2,full),(0,0,cut),(p*m,0,cut),(p/2*m,p*t3/2,full)]   # top pair either side of B / N
         elif 'row' in tri: pos=[(-p*m,0,cut),(0,0,cut),(p*m,0,cut)]
         else: pos=[(-p*t3/2*m,p,full),(0,p/2,full),(p*t3/2*m,0,cut)]
         labs=['Enter','Space','L click'] if side=='R' else ['Mute','Lower','Raise']
@@ -124,7 +127,18 @@ def plan(side,con,acc):
             if i in shp: q=shp[i]
             elif 'soft4' in acc and (side,col,row) in C6:      # rounder hexagon corners, square side unchanged
                 fx,fy=C6[(side,col,row)]; q=rr(q,4.5).union(rr(af.scale(sbox(-3,-3,KW/2,KH/2),fx,fy,origin=(0,0)),1.2))
-            p=(rr(af.translate(q,x,y),1.0 if i in shp or (side,col,row) in C6 else 2) if q is not None else rr(base[i],2)).difference(hole)
+            if not thumb and (col==0 or (col==1 and row==3 and 'near' in acc) or (col==5 and 'cutout' in acc)):      # cut corners: each cut is exactly the side of the 20.1 mm hexagon round the key
+                L=side=='L'; w1=-1 if L else 1; c30,s30=math.cos(math.pi/6),.5; ns=[]     # w1: towards the outside of the half
+                if 'cut56' in acc and row==0: ns.append((-w1*c30,-s30))                    # top corner at the inner edge
+                if 'cutout' in acc and col==5: ns.append((-c30,s30) if L else (c30,-s30))      # outer column: the same two corners on both halves
+                if 'cutall' in acc and col==0 and not ('nosteep' in acc and not L and row==3): ns.append((c30,-s30) if L else (-c30,s30))             # the corners that stick out: top right / bottom left
+                if 'near' in acc and row==3 and col<2: ns+=[(s30,c30),(-s30,c30)] if col==0 else [(-w1*s30,c30)]      # both bottom corners of B and N, one of V and M
+                elif 'cutb' in acc and row==3: ns.append((-w1*s30,c30))                      # parallel to the thumb hexagon beside it
+                q0=q if q is not None else sbox(-w/2,-h/2,w/2,h/2)
+                for nx,ny in ns:
+                    big=60; tx,ty=-ny,nx; q0=q0.intersection(Polygon([(nx*SLANT+tx*big,ny*SLANT+ty*big),(nx*SLANT-tx*big,ny*SLANT-ty*big),(nx*(SLANT-big)-tx*big,ny*(SLANT-big)-ty*big),(nx*(SLANT-big)+tx*big,ny*(SLANT-big)+ty*big)]))
+                if ns: q=q0; info.setdefault('cuts',{})[lab]=round(w*h-q0.area,1)
+            p=(rr(af.translate(q,x,y),1.0 if i in shp or (not thumb and (col==0 or (col==1 and row==3 and 'near' in acc) or (col==5 and 'cutout' in acc)) and acc&{'cutout','cut56','cutall','cutb','near'}) or (side,col,row) in C6 else 2) if q is not None else rr(base[i],2)).difference(hole)
         elif 'edge' in acc:
             hx=lab=='Esc' or lab in('L click','Click')
             col,row=(i//4,i%4); inn=(side=='L'); big=lambda fx,fy:af.translate(af.scale(escbig(),fx,fy,origin=(0,0)),x,y)
@@ -148,6 +162,29 @@ def plan(side,con,acc):
         sy=30-(3 if 'quad' in acc and KH<17 else 0);     # at 18 x 17 the screen moves up 3 mm to clear the thumb keys
         inner=[k for k in ks if abs(k[1]-sy)<58.8/2+KH/2]; sx=max(k[0]+k[2]/2 for k in inner)+5+35.3/2+(gx if six and c.get('mir') else 0)
         scr=(sx,sy); shapes.append(sbox(sx-19.65,sy-31.4,sx+19.65,sy+31.4+5)); light=(sx,sy+31.4+5.2)
+    pan=None
+    inner=(max(k[0]+k[2]/2 for k in ks[:24])+1) if side=='L' else (min(k[0]-k[2]/2 for k in ks[:24])-1)
+    yt,yb=-KH/2-1,3*P[1]+KH/2-1
+    def panel(cx,cy,ribbon):
+        e=PH-AA-MT; m=(PW-AA)/2; h=AA/2
+        d={'L':m,'R':m,'U':m,'D':m}
+        op={'L':'R','R':'L','U':'D','D':'U'}; d[op[ribbon]]=MT; d[ribbon]=e
+        return (cx,cy),sbox(cx-h-d['L'],cy-h-d['U'],cx+h+d['R'],cy+h+d['D'])
+    if SCR!='ref' and side=='L':
+        shapes.pop(); scr=None
+        wide=SCR in 'AD'
+        if wide: shapes.append(sbox(inner,yt,inner+.7+PW,yb))
+        lx=inner+.7+PW/2; light=(lx,yb-7) if wide else None
+        if SCR=='A': pan=panel(lx,1.5*P[1],'U')
+        if SCR=='D': pan=panel(lx,yb-1-MT-AA/2,'U'); light=(lx,yb-1-PH-8)
+        if SCR in 'FGH': pan=panel((P[0]*.25+KW/2+48.5)/2,.5*P[1],'D'); light=(pan[0][0],pan[1].bounds[3]+(14.2 if KH>17 else 13.2))
+        if SCR in 'BE': light=(-2.5*P[0]+PW/2+4.6,-KH/2-6.0-PW/2)
+        if SCR in 'BE': pan=panel(-2.5*P[0],-KH/2-6.0-PW/2,'L')
+    if os.environ.get('POS') and side=='L':      # window centre x,y, glass shift right, light board centre x,y; ribbon side towards the number row
+        a_=[float(v) for v in os.environ['POS'].split(',')]; q_=panel(a_[0]+a_[2],a_[1],'U'); pan=((a_[0],a_[1]),q_[1]); light=(a_[3],a_[4])
+    if SCR=='C' and side=='R': light=(.75*P[0]+PW/2+4.6,-KH/2-6.0-PW/2); pan=panel(.75*P[0],-KH/2-6.0-PW/2,'L')
+    if pan:
+        shapes.extend([] if SCR in 'FGH' else [pan[1].union(af.translate(hexa(6),*light)) if SCR in 'BE' else pan[1]]); pan=pan+(af.translate(hexa(AA*math.sqrt(3)/2),*pan[0]) if SCR in 'DEH' else rr(sbox(pan[0][0]-AA/2,pan[0][1]-AA/2,pan[0][0]+AA/2,pan[0][1]+AA/2),1.2),)
     if lay['knob']: shapes.append(af.translate(hexa(24.6,30),*lay['knob']) if 'kcase' in acc else Point(lay['knob']).buffer(12))
     f=lambda s:rr(unary_union([q.buffer(1,join_style=2) for q in s]).buffer(9).buffer(-4),0.1)
     mod=None
@@ -159,13 +196,20 @@ def plan(side,con,acc):
         if tl:
             fold=3*P[1]+KH/2+.5; mod=(fold,f([k['p'] for k in caps if k['thumb']]).intersection(sbox(-200,fold,300,300)))
     if 'bend' in acc:      # one sheet: wide fillets where the thumb block leaves the body
+        if 'strip' in acc and side=='R': shapes.insert(0,sbox(min(k[0]-k[2]/2 for k in ks[:4])-25+5.5,-KH/2,20,3*P[1]+KH/2))      # room for the controller board: 25 mm from the 6 key to the case edge
         def fair(g):
             cl=lambda g,r:g.buffer(r,quad_segs=int(r)).buffer(-r,quad_segs=int(r))
             m=1 if side=='R' else -1; big=300
             th=cl(unary_union([k['p'] for k in caps if k['thumb']]).buffer(5.5,quad_segs=12),70)          # thumb end without scallops
             xo=ks[20][0]; outb=sbox(xo,-big,big,big) if side=='R' else sbox(-big,-big,xo,big)
             parts=[g,th,cl(g.intersection(outb),110)]                                                     # outer edge without the row steps
+            if 'strout' in acc: parts.append(unary_union([k['p'].buffer(5.5,quad_segs=12) for k in caps[20:24]]).convex_hull)      # outer edge as one straight line
             if side=='R': parts.append(cl(unary_union([g,th]).intersection(sbox(-big,-big,ks[3][0]-4,big)),95))   # inner edge: one long curve from the number row to the thumb keys
+            if side=='L' and SCR in 'BCE': parts.append(cl(unary_union([g,th]).intersection(sbox(ks[3][0]+4,-big,big,big)),95))
+            if SCR in 'FGH':      # one straight inner edge down to the thumb keys
+                xe=th.bounds[2] if side=='L' else th.bounds[0]; yv=ks[27 if side=='L' else 24][1]; top=ks[0][1]-KH/2-5.5-(gy if side=='L' else 0)
+                if SCR in 'FH' or side=='L': parts.append(sbox(min(xe,0),top,max(xe,0),yv))
+                else: parts.append(unary_union([sbox(ks[0][0]-KW/2-5.5,top,0,0),sbox(ks[3][0]-KW/2-5.5,40,10,ks[3][1]+KH/2),th.intersection(sbox(-big,-big,ks[24][0],yv+4))]).convex_hull)
             h=cl(unary_union(parts),28)
             return max(getattr(h,'geoms',[h]),key=lambda q:q.area).buffer(-6,quad_segs=16).buffer(6,quad_segs=16)
         g1=f; f=lambda s:fair(g1(s)).simplify(.04)
@@ -183,7 +227,14 @@ def plan(side,con,acc):
     info['switch margin']=round(min(k['p'].exterior.distance(sq(k)) if k['p'].geom_type=='Polygon' and k['p'].contains(sq(k)) else 9 if not k['hex'] and not 'edge' in acc and not six else -1 for k in caps if k['p'].distance(Point(spot))>6.6),2)
     if lay['knob']: info['knob gap']=round(min(q.distance(Point(lay['knob']).buffer(10.5)) for q in ps),2)
     if scr: info['screen gap']=round(min(q.distance(sbox(scr[0]-19.6,scr[1]-31.4,scr[0]+19.6,scr[1]+31.4)) for q in ps),2)
-    return dict(caps=caps,case=f(shapes),spot=spot,scr=scr,knob=lay['knob'],mod=mod,thumbcase=unary_union(base[24:]).convex_hull.buffer(6) if c.get('hinge') and not mod else None,info=info,hole=hole,light=light)
+    if pan:
+        info['glass to caps']=round(min(q.distance(pan[1]) for q in ps),2)
+        if lay['knob']: info['glass to knob']=round(pan[1].distance(Point(lay['knob']).buffer(10.5)),2)
+        if light: info['glass to light']=round(pan[1].distance(af.translate(hexa(6),*light)),2)
+        info['glass to case edge']=round(f(shapes).exterior.distance(pan[1]),2)
+        if mod: info['glass to thumb block']=round(mod[1].distance(pan[1]),2)
+    cb_=f(shapes).bounds; info['case w x d']=(round(cb_[2]-cb_[0],1),round(cb_[3]-cb_[1],1))
+    return dict(pan=pan,caps=caps,case=f(shapes),spot=spot,scr=scr,knob=lay['knob'],mod=mod,thumbcase=unary_union(base[24:]).convex_hull.buffer(6) if c.get('hinge') and not mod else None,info=info,hole=hole,light=light)
 if __name__=='__main__' and sys.argv[1]=='info':
     for con in 'ABC':
         for s in 'LR': print(con,s,plan(s,con,sys.argv[2] if len(sys.argv)>2 else 'hesc+hclick+hstick')['info'])
@@ -235,7 +286,7 @@ if __name__=='__main__':
                 f=min(t,L)/R; e=max(0,t-L)
                 v.co.y=-(y0+R*math.sin(f)+e*math.cos(f))*S; v.co.z=(top+h-R*(1-math.cos(f))-e*math.sin(f))*S     # side walls stay upright
             bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4]); bm.to_mesh(me); bm.free(); o.data=me
-    TOP=14.3+(6.5 if 'fullhex' in acc else 5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+4.2
+    TOP=14.3+(((4.7 if TILT==12 else 6.8)-(.8 if 'near' in acc else 0)) if 'fullhex' in acc else 5.5 if 'tilt' in acc and 'row' not in acc else 0); CT=TOP+4.2
     pl={s:plan(s,con,acc) for s in 'LR'}
     full=lambda p:unary_union([p['case'],p['mod'][1]]) if p['mod'] else p['case']
     lb,rb=full(pl['L']).bounds,full(pl['R']).bounds
@@ -260,6 +311,16 @@ if __name__=='__main__':
             cut=prism(T(Polygon(g.exterior)),TOP-1.8,TOP+5,M['well'])[0]; b=rimo.modifiers.new('c','BOOLEAN');b.object=cut;b.operation='DIFFERENCE';b.solver='EXACT';cut.hide_render=True
             sheet+=prism(T(Polygon(g.exterior)),TOP-2,TOP-1.2 if 'six' in A else TOP-1.7,M['case' if 'six' in A else 'well'])
         sheet.append(rimo)
+        if p['pan']:
+            wp=T(p['pan'][2]); cut=prism(wp,TOP-.9,TOP+5,M['case'])[0]; b=rimo.modifiers.new('c','BOOLEAN');b.object=cut;b.operation='DIFFERENCE';b.solver='EXACT';cut.hide_render=True
+            prism(wp.buffer(.3),TOP-1.2,TOP-.85,M['lcd']); x,y=p['pan'][0][0]+off[s],p['pan'][0][1]-cy; hx=SCR in 'DE'
+            pts=list(wp.buffer(.3).exterior.coords)[:-1]; ar=AA+.6
+            me=bpy.data.meshes.new('lcd'); me.from_pydata([(a*S,-b*S,(TOP-.84)*S) for a,b in pts],[],[tuple(range(len(pts)))[::-1]]); uv=me.uv_layers.new()
+            for lp in me.loops: a,b=pts[lp.vertex_index]; uv.data[lp.index].uv=((a-x)/AA+.5,.5-(b-y)/AA)
+            ob=bpy.data.objects.new('lcd',me); sc.collection.objects.link(ob)
+            mt=bpy.data.materials.new('px'); mt.use_nodes=True; nt=mt.node_tree; bs=nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value=.4
+            im=nt.nodes.new('ShaderNodeTexImage'); im.image=bpy.data.images.load(os.path.abspath(os.environ.get('ART','sq1')+'.png')); im.extension='EXTEND'; mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'
+            mx.inputs[6].default_value=(*lin('#26282A'),1); mx.inputs[7].default_value=(*lin('#C9CFC8'),1); nt.links.new(im.outputs['Color'],mx.inputs[0]); nt.links.new(mx.outputs[2],bs.inputs['Base Color']); me.materials.append(mt)
         if p['mod']:      # the thumb block: same section as the case, tilted about the top edge of its keys
             fold,mp=p['mod']; th=[c for c in allcaps if c['thumb']]
             b0=prism(T(mp),-25,TOP,M['case'],1.2)[0]; w=unary_union([c['p'].buffer(1.0,join_style=1) for c in th]).buffer(1).buffer(-1)
@@ -300,12 +361,17 @@ if __name__=='__main__':
             text('10:42',x,y-14,TOP+.5,10,M['ink']); text('Standup',x,y+3,TOP+.5,5.2,M['ink']); text('in 18 min',x,y+10,TOP+.5,5.2,M['ink'])
         if p['light']:
             x,y=p['light'][0]+off[s],p['light'][1]-cy; focus['light']=(x,-y+5)
-            if 'lit' in A: prism(af.translate(rr(hexa(6),.3),x,y),TOP-.5,TOP+.03,M['glow'])
+            cells=[(x+dx,y+dy) for dx,dy in [(0,0)]+[(8*math.cos(math.radians(60*i+TURN)),8*math.sin(math.radians(60*i+TURN))) for i in range(6)]]; N_=int(os.environ.get('NL','1'))
+            for qq in ([] if 'lit' not in A else cells[:1] if N_==1 else cells): prism(af.translate(rr(hexa(6.2,TURN),.4),*qq),TOP-.5,TOP+.03,M['glow'])
+            focus['cells']=(p['pan'][0][0]*.5+p['light'][0]*.5+off[s]-4,-((p['pan'][0][1]+p['light'][1])/2-cy)); CELLS=[list(af.translate(rr(hexa(6.2,TURN),.4),*qq).exterior.coords) for qq in cells]
         if p['knob']:
             focus['bksp']=next((c['x']+off[s]-6,-(c['y']-cy)) for c in p['caps'] if c['lab']=='Bksp' and not c['thumb'])
             x,y=p['knob'][0]+off[s],p['knob'][1]-cy; focus['knob']=(x,-y)
             kn=af.translate(rr(hexa(18,30+24),1.2),x,y) if 'knob' in A else Point(x,y).buffer(10.5,quad_segs=24)
             prism(kn,TOP+(-1.2 if 'kring' in A else .6),TOP+9,M['ink'],.8)
+    for s_ in 'LR':
+        p=pl[s_]; c=p['pan'][0] if p['pan'] else p['scr']
+        if c: focus['screen']=(c[0]+off[s_],-(c[1]-cy)-(24 if SCR in 'BCE' else -14 if SCR in 'FGH' else 0))
     me=bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.data.materials.append(M['desk'])
     def area(loc,size,p,col):
         d=bpy.data.lights.new('a','AREA');d.energy=p;d.size=size;d.color=col;o=bpy.data.objects.new('a',d);o.location=loc;o.rotation_euler=(-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)
@@ -318,9 +384,13 @@ if __name__=='__main__':
     elif side:
         f=focus['click']; t=Vector(((f[0]-14)*S,(f[1]+16)*S,.13)); d=Vector((-6,-1.6,1.15) if view=='side' else (-4.2,-5.2,2.6)); cam.lens=128; X,Y=1600,900
     else:
-        f=focus[view];t=(f[0]*S,f[1]*S,.14);d=Vector((0,-3.2,4.6));cam.lens={'stick':200,'light':190}.get(view,165);X,Y=1000,750
+        f=focus[view];t=(f[0]*S,f[1]*S,.14);d=Vector((0,-3.2,4.6));cam.lens={'stick':200,'light':190,'screen':88,'cells':128}.get(view,165);X,Y=1000,750
     co.location=Vector(t)+d;co.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler()
     r=sc.render;r.resolution_x=int(X*q);r.resolution_y=int(Y*q);r.engine='CYCLES';sc.cycles.samples=smp;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5
     sc.view_settings.view_transform='AgX';sc.view_settings.exposure=.45;sc.view_settings.look='AgX - Medium High Contrast';r.image_settings.file_format='JPEG';r.image_settings.quality=88
     if os.environ.get('LITBOX'): r.use_border=True;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=.40,.49,.24,.37   # only the light
-    r.filepath=f'/home/user/hexw/out/{con}_{acc.replace("+","-")}_{view}.jpg';bpy.ops.render.render(write_still=True)
+    r.filepath=f'/home/user/hexw/out/{os.environ["OUT"]}.jpg'
+    if view=='cells':
+        import json; from bpy_extras.object_utils import world_to_camera_view as wc; bpy.context.view_layer.update()
+        json.dump([[[round(1000*v.x,1),round(750*(1-v.y),1)] for v in (wc(sc,co,Vector((a*S,-b*S,TOP*S))) for a,b in c)] for c in CELLS],open('out/cells.json','w'))
+    bpy.ops.render.render(write_still=True)
