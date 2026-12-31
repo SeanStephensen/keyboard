@@ -302,7 +302,7 @@ def scroll_parts(M, cover, c):
         hp = SPoly([(cx + af/math.sqrt(3)*math.cos(math.radians(90+60*i)), cy + af/math.sqrt(3)*math.sin(math.radians(90+60*i))) for i in range(6)])
         hp = hp.buffer(-1.2, join_style=1).buffer(1.2, join_style=1) if SCROLL == 'dial2' else hp
         hx = prism(hp, k0, k1)
-        if SCROLL == 'dial2': cover -= prism(hp.buffer(0.8, join_style=1), COVER_Z1-0.6, COVER_Z1+1)   # 0.6 mm hexagon well under the knob: 1.1 mm under it, 0.6 left when pushed (0.5 click)
+        if SCROLL == 'dial2': cover -= cyl(cx, cy, COVER_Z1-0.6, COVER_Z1+1, 10.2)   # 0.6 mm round well under the knob (clears its points at any angle): 1.1 mm under it, 0.6 left when pushed (0.5 click)
         M['knob'] = [(hx - cyl(cx, cy, k0-1, k1-1.2, 3.05) - cyl(cx, cy, k0-1, k0+1.0, 4.4), '#3a3c3f')]
     if SCROLL == 'roller':
         ax = lz1 + 9.0                           # axle height above the encoder board (guessed for EC10E1220501)
