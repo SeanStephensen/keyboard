@@ -22,6 +22,13 @@ for (ka, ia, a, ba), (kb, ib, b, bbx) in itertools.combinations(P, 2):
     if ka == kb or not hit(ba, bbx): continue
     v = vol(a, b)
     if v > 0.5: over[(ka, kb)] = round(over.get((ka, kb), 0)+v, 1)
+bad = []
+for k in M:
+    if k.startswith(model.PRINTED):
+        for q, _ in M[k]:
+            n = len(q.solids()) if hasattr(q, 'solids') else 1
+            if n != 1 or not q.is_valid: bad.append((k, n, q.is_valid))
+print('PRINTED PARTS NOT ONE VALID SOLID:', bad or 'none')
 print('OVERLAPS (mm3)'); [print(' ', a, b, v) for (a, b), v in sorted(over.items())]
 # ---- assembly paths
 blocked, done, BENCH = [], [], set(); PLACED = False

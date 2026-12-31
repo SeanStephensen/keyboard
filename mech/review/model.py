@@ -271,6 +271,7 @@ SPLIT = os.environ.get('LIM_SPLIT', 'shell')   # 'shell' (proposed 2026-12-30): 
 PLATE = 2.3                                    # floor plate thickness in the shell split: flat inside, so it prints outside face up
 FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
 
+PRINTED = ('shell_', 'floor_', 'floor_thumb_', 'knob', 'screen_frame', 'tray_', 'cover_')
 SCROLL_CUT = [None]
 def scroll_spacer_pts(cy): return [(36.5, cy+2.5), (36.5, cy-4.5)] if SCROLL == 'dial2' else [(38.5, cy+8.3), (51.0, cy-2.0)]
 LOW_Z0 = PLATE - 1.6        # encoder board = 1.6 mm break-off tab of the right board, in a floor pocket (0.7 to 2.3), so standard M2 x 3 spacers reach the main board
@@ -671,6 +672,16 @@ def build():
             split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_space, TL, posts, ring_c, spots, Wp, sx, sy)
     if LIFT:      # stand everything up so the case underside is z = 0 again
         M = {k: [(Pos(0, 0, LIFT)*s, c) for s, c in v] for k, v in M.items()}
+    for k in list(M):      # printed parts must each be one solid: drop loose slivers left by the boolean cuts (under 10 mm3)
+        if k.startswith(PRINTED):
+            out = []
+            for q, col in M[k]:
+                sols = q.solids() if hasattr(q, 'solids') else [q]
+                if len(sols) > 1:
+                    keep = [x for x in sols if x.volume >= 10.0]
+                    q = keep[0] if len(keep) == 1 else Compound(children=keep)
+                out.append((q, col))
+            M[k] = out
     return M
 
 if __name__ == '__main__':
