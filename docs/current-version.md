@@ -8,24 +8,30 @@ The caps stay blank. Labels here are for reference only.
 
 ![The same view with every key labelled](img/lim-current-labelled.jpg)
 
+W, A, S and D glow blue while Arrows is held.
+
+![The arrow pad glowing blue](img/lim-current-arrows.jpg)
+
 | Part | Current version |
 |---|---|
 | Case | One thin bent sheet, 13.6 mm thick, thumbs 15° down, one magnetic foot per half |
 | Key spacing | 19 mm; thumb keys 19 mm across flats |
-| Caps | Blank, white (#E3DFD9), each made for its own position |
-| Yellow (#F2B70A) | 3, 8, left hand lower right thumb key |
-| Frost (#A7CEDB) | S, left click thumb key |
-| Green (#93A683) | Both Shifts, left hand upper left thumb key |
-| Grey (#95908D) | Space |
-| Red (#B87F6A) | Escape, Backspace, mute button |
+| Caps | All 56 white (#E3DFD9) and blank, each made for its own position. Most tops are 1.0 mm. F, J and the thumb caps with dips stay thicker where they fold, so those may glow a little less evenly. |
+| Key lights | One SK6812 MINI-E under each key, soldered by hand ([key-lights.md](key-lights.md)). Soft tint only, colours set in software |
+| Red light | Escape, Backspace |
+| Yellow light | 3, 8, left hand lower right thumb key |
+| Blue light | S, left click thumb key; W, A, S, D while Arrows is held |
+| Green light | Both Shifts, left hand upper left thumb key |
+| No tint | Every other key, Space included |
 | Escape | Both left corners cut to match |
 | Backspace | Right side is a hexagon point |
 | F and J | Level cap, far edge folds down 15°: crease 4.8 mm from the key centre, 1.1 mm drop |
 | Thumb keys | Corners fold down 15° at the two spots on each half where three keys meet: crease 6.5 mm from the key centre, about 1.2 mm drop |
 | Knob | Black hexagon beside N, 17.5 mm across flats, 2.5 mm corner radius, 2.7 mm above the key tops |
-| Mute button | Round, 8 mm, 0.5 mm above the case, up and to the left of the knob |
+| Mute button | Round, 8 mm, 0.5 mm above the case, up and to the left of the knob. A red printed cap (#B87F6A), not lit |
 
 ## Still open
-- 3D fit check of the new Escape, the folds on F, J and the thumb keys, and the 2.5 mm knob corners. The plastic left above the switch (0.8 mm) is calculated from an estimated switch size.
+- The lights, white caps, folds, dips and knob all fit in the 3D model (review model 5). Switch sizes are still estimates.
+- How strong the tint is in daylight: needs a cap test printed over a real light.
 - Left thumb key jobs in the picture (Arrows, Win, Alt, F keys) are proposals. All of them are set in software.
 - MagSafe mount diameter and edge shape.
