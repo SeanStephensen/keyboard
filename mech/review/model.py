@@ -258,6 +258,9 @@ def _keyfree(h):
                     link=(36.5, 58.6, 'h', 'inner'),        # on top under the skin, socket in the inner wall
                     sdrv=(31.5, 36.2),                       # stick driver on the floor under the board
                     mag=[(-3.5, -3.5), (-88.0, 56.0)])       # foot magnets: inner back (under the 5 key), outer front
+    if SCROLL == 'dial2':    # knob down by N and the thumb keys (2026-12-31 later): link socket and haptic driver move up the strip
+        return dict(ctl=(-13.1, 14.0, 'v', None), ctl_flip=True, link=(-12.0, 44.0, 'h', 'inner'), sdrv=(-12.5, 20.5), sdrv_top=True,
+                    hap=(-9.3, 41.8), mot=(-14.5, 2.0), scroll=(-8.8, 57.8), mag=[(-15.7, -7.0), (112.0, 56.0)])
     if SCROLL != 'knob':     # strip trial: scroll part beside H and N; controller up beside 6 and Y, USB end towards the typist
         return dict(ctl=(-13.1, 14.0, 'v', None), ctl_flip=True, link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 20.5), sdrv_top=True,
                     hap=(-9.1, 58.4), mot=(-14.5, 2.0), scroll=(-13.7, 43.0), mag=[(-15.7, -7.0), (112.0, 56.0)])
@@ -269,7 +272,7 @@ PLATE = 2.3                                    # floor plate thickness in the sh
 FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
 
 SCROLL_CUT = [None]
-def scroll_spacer_pts(cy): return [(38.5, cy+8.3), (51.0, cy-2.0)]
+def scroll_spacer_pts(cy): return [(36.5, cy+2.5), (36.5, cy-4.5)] if SCROLL == 'dial2' else [(38.5, cy+8.3), (51.0, cy-2.0)]
 LOW_Z0 = PLATE - 1.0        # low board sits 1.0 deep in a floor pocket: 1.3 to 2.3, so standard M2 x 3 spacers reach the main board
 def scroll_parts(M, cover, c):
     """Strip trial (2026-12-31). dial: Bourns PEC11L-4215F-S0015 on a small low board hung under the main board on two
@@ -277,8 +280,8 @@ def scroll_parts(M, cover, c):
     roller: Alps EC10E1220501 mouse-wheel encoder on the same low board, printed wheel. touch: pads under the skin."""
     cx, cy = c
     lz0, lz1 = LOW_Z0, LOW_Z0 + 1.0
-    if SCROLL in ('dial', 'roller'):
-        lb = box(33.5, 53.3, cy-6.3, cy+11.0, lz0, lz1)
+    if SCROLL in ('dial', 'roller', 'dial2'):
+        lb = box(33.5, 54.5, cy-7.0, cy+7.2, lz0, lz1) if SCROLL == 'dial2' else box(33.5, 53.3, cy-6.3, cy+11.0, lz0, lz1)
         sp_pts = scroll_spacer_pts(cy)
         for px, py in sp_pts: lb -= cyl(px, py, lz0-1, lz1+1, 1.1)
         M['scroll_board_R'] = [(lb, '#1f5130')]
@@ -287,7 +290,7 @@ def scroll_parts(M, cover, c):
         M['scroll_spacers_R'] = sp
         M['scroll_screws_R'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-1.4, PCB_T, 0.95), '#6f7478') for px, py in sp_pts]
         M['scroll_bscrews_R'] = [(cyl(px, py, lz0-0.9, lz0, 1.75)+cyl(px, py, lz0, lz1+1.4, 0.95), '#6f7478') for px, py in sp_pts]
-    if SCROLL == 'dial':
+    if SCROLL in ('dial', 'dial2'):
         bh, bu = 5.4, 5.0                       # guessed: body height and bushing length (datasheet drawing not readable here)
         b0 = lz1; b1 = b0+bh; u1 = b1+bu
         M['scroll_enc_R'] = [(box(cx-6.6, cx+6.6, cy-5.9, cy+5.9, b0, b1), CHIP), (cyl(cx, cy, b1, u1, 3.5), METAL),
@@ -295,8 +298,10 @@ def scroll_parts(M, cover, c):
         SCROLL_CUT[0] = box(cx-7.0, cx+7.0, cy-6.3, cy+6.3, PCB_B-1, PCB_T+1)
         cover -= cyl(cx, cy, COVER_Z0-1, COVER_Z1+1, 4.0)
         k0 = COVER_Z1+0.3; k1 = k0+KNOB_TOP
-        hx = Pos(cx, cy, k0)*Rot(0, 0, 30)*extrude(RegularPolygon(9.0/math.cos(math.radians(30)), 6), amount=KNOB_TOP)   # 18 across the flats, 20.8 across the points (shape thread)
-        hx = fillet(hx.edges().filter_by(Axis.Z), 1.2) if False else hx
+        af = 17.5 if SCROLL == 'dial2' else 18.0          # across the flats; a point faces the typist
+        hp = SPoly([(cx + af/math.sqrt(3)*math.cos(math.radians(90+60*i)), cy + af/math.sqrt(3)*math.sin(math.radians(90+60*i))) for i in range(6)])
+        hp = hp.buffer(-1.2, join_style=1).buffer(1.2, join_style=1) if SCROLL == 'dial2' else hp
+        hx = prism(hp, k0, k1)
         M['knob'] = [(hx - cyl(cx, cy, k0-1, k1-1.2, 3.05) - cyl(cx, cy, k0-1, k0+1.0, 4.4), '#3a3c3f')]
     if SCROLL == 'roller':
         ax = lz1 + 9.0                           # axle height above the encoder board (guessed for EC10E1220501)
@@ -350,7 +355,7 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
     hexl = SPoly([(lx + 13.9*math.sin(math.radians(60*i)), ly + 13.9*math.cos(math.radians(60*i))) for i in range(6)]).buffer(-0.8, join_style=1).buffer(0.8, join_style=1)
     fl -= prism(hexl, -0.1, 0.3)
     # pockets in the inside face for parts that hang lower than the plate top (they print as voids on the bed)
-    for key in (f'stick_{side}', f'controller_{side}') + (('scroll_board_R', 'scroll_bscrews_R') if side == 'R' and SCROLL in ('dial', 'roller') else ()):
+    for key in (f'stick_{side}', f'controller_{side}') + (('scroll_board_R', 'scroll_bscrews_R') if side == 'R' and SCROLL in ('dial', 'roller', 'dial2') else ()):
         bb = Compound(children=[q for q, _ in M[key]]).bounding_box()
         if bb.min.Z < PLATE + 0.3:
             if key == 'scroll_bscrews_R':
@@ -535,9 +540,10 @@ def build():
         # ---- board ---------------------------------------------------------------------------
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
         if notch_ctl is not None: pcb -= notch_ctl
-        if side == 'R' and SCROLL in ('dial', 'roller'):
+        if side == 'R' and SCROLL in ('dial', 'roller', 'dial2'):
             scx, scy = Wp(*spots['scroll'])
             if SCROLL == 'dial': pcb -= box(scx-7.0, scx+7.0, scy-6.3, scy+6.3, PCB_B-1, PCB_T+1)
+            elif SCROLL == 'dial2': pcb -= box(scx-7.0, scx+7.0, scy-20.0, scy+6.3, PCB_B-1, PCB_T+1)    # open notch: the encoder sits 1 mm from the front edge
             else: pcb -= box(scx-4.5-3.5, scx+4.5+8.0, scy-8.0, scy+8.0, PCB_B-1, PCB_T+1)
             for px, py in scroll_spacer_pts(scy): pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
         for k in h['keys']:
