@@ -240,7 +240,11 @@ def plan(side,con,acc):
         info['glass to case edge']=round(f(shapes).exterior.distance(pan[1]),2)
         if mod: info['glass to thumb block']=round(mod[1].distance(pan[1]),2)
     cb_=f(shapes).bounds; info['case w x d']=(round(cb_[2]-cb_[0],1),round(cb_[3]-cb_[1],1))
-    return dict(pan=pan,caps=caps,case=f(shapes),spot=spot,scr=scr,knob=lay['knob'],mod=mod,thumbcase=unary_union(base[24:]).convex_hull.buffer(6) if c.get('hinge') and not mod else None,info=info,hole=hole,light=light)
+    out_=dict(pan=pan,caps=caps,case=f(shapes),spot=spot,scr=scr,knob=lay['knob'],mod=mod,thumbcase=unary_union(base[24:]).convex_hull.buffer(6) if c.get('hinge') and not mod else None,info=info,hole=hole,light=light)
+    if os.environ.get('BKS') and side=='R':      # Backspace with a true hexagon point outwards; the case outline stays as it is
+        for k in caps:
+            if k['lab']=='Bksp' and not k['thumb']: k['p']=rr(af.translate(af.scale(half('left'),-1,1,origin=(0,0)),k['x'],k['y']),1.0)
+    return out_
 if __name__=='__main__' and sys.argv[1]=='info':
     for con in 'ABC':
         for s in 'LR': print(con,s,plan(s,con,sys.argv[2] if len(sys.argv)>2 else 'hesc+hclick+hstick')['info'])
@@ -272,7 +276,7 @@ if __name__=='__main__':
                 b=o.modifiers.new('b','BEVEL');b.width=bev*S;b.segments=4;b.limit_method='ANGLE';b.angle_limit=math.radians(50)
             obs.append(o)
         return obs
-    fnt=bpy.data.fonts.load('/mnt/project-files/branding/sen-fonts-2.2/sen-line/SenLine-Medium.ttf')
+    fnt=bpy.data.fonts.load('/mnt/project-files/branding/sen-fonts-2.3/sen-line/SenLine-Medium.ttf')
     def text(s,x,y,z,size,m,rot=0):
         c=bpy.data.curves.new('t','FONT');c.body=s;c.font=fnt;c.size=size*S;c.align_x='CENTER';c.align_y='CENTER';c.materials.append(m)
         o=bpy.data.objects.new('t',c);o.location=(x*S,-y*S,z*S);o.rotation_euler=(0,0,-math.radians(rot));sc.collection.objects.link(o);return o
@@ -355,17 +359,43 @@ if __name__=='__main__':
             if 'outer' in LAY and not c['thumb'] and nm in('Tab','Ctrl','Shift','-',"'",'Bksp'): hue='oak'
             if 'layer' in LAY and nm in('Lower','Raise'): hue='frost'
             if 'rc' in LAY and nm=='R click': hue='oak'
+            CC=dict(q.split(':') for q in os.environ.get('CC','').split(',') if q)      # colour study: group:#hex
+            if CC:
+                grp=[g for g,ks in dict(lower=['Lower'],raise_=['Raise'],click=['L click'],altwin=['Bksp','Mute'] if c['thumb'] else [],shift=['Shift'],ctrl=['Ctrl'],edge=['Esc','Tab','Ctrl','Shift','Bksp','-',"'"] if not c['thumb'] else [],mark=['3','8'],bk=['Bksp'] if not c['thumb'] else [],num=list('1234567890'),wasd=list('WASD'),arrow=['S']).items() if nm in ks and g.strip('_') in CC]; grp=grp[0].strip('_') if grp else 'cap'
+                hx=CC[grp]; hue='cc'+hx
+                if hue not in M: M[hue]=mat(hue,hx,.62)
             col=M[hue]
             obs=prism(T(c['p']),TOP-.8,CT,col,.55)
             x,y=c['x']+off[s],c['y']-cy
             lx,ly=x,y
             ink=M['pap'] if hue=='pine' else M['ink'] if hue!='cap' else M['leg']; lab=c['lab']
-            if not(LAY and c['thumb']): obs.append(text(lab,lx,ly,CT+.03,3.7 if len(lab)>1 else 5.6,ink,c['rot']))
+            if nm in 'FJ' and not c['thumb']:      # how the home keys feel: line, notch in the inner edge, or a fold
+                focus['home'+nm]=(x,-y); HM=os.environ.get('HOME_','line'); inn=1 if nm=='F' else -1
+                if HM=='line': obs+=prism(af.translate(rr(sbox(-2.5,-.6,2.5,.6),.59),x,y+5.6),CT-.2,CT+.5,col,.3)
+                if HM=='notch':      # an open hexagon corner, 0.8 mm deep in the top only
+                    e=max(abs(c['p'].bounds[0]-c['x']),abs(c['p'].bounds[2]-c['x'])); d=2.8; h=d*math.sqrt(3)
+                    v=Polygon([(e-d,0),(e+2,-h-2*math.sqrt(3)),(e+2,h+2*math.sqrt(3))]); v=rr(v,.6)
+                    ck=prism(af.translate(af.scale(v,inn,1,origin=(0,0)),x,y),CT-.8,CT+3,col)[0]; ck.hide_render=True
+                    b=obs[0].modifiers.new('n','BOOLEAN'); b.object=ck; b.operation='DIFFERENCE'; b.solver='EXACT'; tg_=ck; NCK=globals().setdefault('NCK',[]); NCK.append(ck)
+                    b=obs[0].modifiers.new('nb','BEVEL'); b.width=.22*S; b.segments=3; b.limit_method='ANGLE'; b.angle_limit=math.radians(50)
+                if HM=='fold':       # the front third rises like a creased sheet, echoing the bend in the case
+                    pc=T(c['p']).buffer(.015); y1=pc.bounds[3]; yc=y+2.2; g=pc.intersection(sbox(x-15,yc,x+15,y1+1)); qq=list(g.exterior.simplify(.01).coords)[:-1]
+                    if Polygon(qq).exterior.is_ccw: qq=qq[::-1]
+                    n=len(qq); zt=lambda yy: CT+.8*(yy-yc)/(y1-yc)
+                    me=bpy.data.meshes.new('f'); me.from_pydata([(a_*S,-b_*S,(TOP-.8)*S) for a_,b_ in qq]+[(a_*S,-b_*S,zt(b_)*S) for a_,b_ in qq],[],[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)]); me.validate()
+                    o=bpy.data.objects.new('f',me); sc.collection.objects.link(o); me.materials.append(col); b=o.modifiers.new('b','BEVEL'); b.width=.4*S; b.segments=4; b.limit_method='ANGLE'; b.angle_limit=math.radians(50); obs.append(o)
+            if os.environ.get('LBL'):      # reference picture: every key named, thumb keys too; second function underneath
+                nw=dict(Lower='Arrows',Raise='F keys',Mute='Win',Bksp='Alt').get(nm,nm) if c['thumb'] else nm; nw={'L click':'Click','R click':'R click','Bksp':'Bksp'}.get(nw,nw)
+                sub={'1':'F1','2':'F2','3':'F3','4':'F4','5':'F5','6':'F6','7':'F7','8':'F8','9':'F9','0':'F10','W':'up','A':'left','S':'down','D':'right','Ctrl':'tap: Caps'}.get(nm,'')
+                obs.append(text(nw,lx,ly-(1.6 if sub else 0),CT+.04,4.2 if len(nw)>1 else 6.2,M['ink']))
+                if sub: obs.append(text(sub,lx,ly+(3.3 if nm in 'WASD' else 3.8),CT+.04,3.7 if nm!='Ctrl' else 3.0,M['ink']))
+            elif not(LAY and c['thumb']) and not os.environ.get('BLANK'): obs.append(text(lab,lx,ly,CT+.03,3.7 if len(lab)>1 else 5.6,ink,c['rot']))
             if c['thumb'] and not p['mod'] and 'bend' not in A and not CON[con].get('hinge'):
                 a=math.radians(-c['rot']); ax=Vector((math.cos(a),math.sin(a),0)); o=Vector((x*S,-y*S,CT*S))
                 turn(obs,Matrix.Translation(o)@Matrix.Rotation(math.radians(7),4,ax)@Matrix.Translation(-o))
             if c['thumb']: tg+=obs
             if lab=='Esc': focus['esc']=(x,-y)
+            if lab=='Bksp' and s=='R': focus['bksp']=(x,-y)
             if lab in('L click','Click'): focus['click']=(x,-y)
         if FORM in('mag','magoff','fold','shut','pos1','tent','bare') or os.environ.get('MARK'):
             zb=TOP-TH; oc=max((c for c in p['caps'] if not c['thumb'] and c['y']>2.5*P[1]),key=lambda c:(1 if s=='R' else -1)*c['x'])
@@ -442,12 +472,13 @@ if __name__=='__main__':
             focus['cells']=(p['pan'][0][0]*.5+p['light'][0]*.5+off[s]-4,-((p['pan'][0][1]+p['light'][1])/2-cy)); CELLS=[list(af.translate(rr(hexa(6.2,TURN),.4),*qq).exterior.coords) for qq in cells]
         KN=os.environ.get('KN','dialhex')
         if KN and s=='R':      # concept: control in the inner strip beside H and N
-            kx,ky=[float(v) for v in os.environ.get('KP','-8.8,57.8').split(',')]; kx+=off[s]; ky-=cy; KT=CT+float(os.environ.get('KH','2.5')); focus['newk']=(kx,-ky)
+            kx,ky=[float(v) for v in os.environ.get('KP','-9.8,56.8').split(',')]; kx+=off[s]; ky-=cy; KT=CT+float(os.environ.get('KH','2.7')); focus['newk']=(kx,-ky)
             def hole(sh,dep=3):
                 ch=prism(sh,TOP-dep,TOP+5,M['well'])[0]; b=rimo.modifiers.new('k','BOOLEAN'); b.object=ch; b.operation='DIFFERENCE'; b.solver='EXACT'; ch.hide_render=True
             if KN in('dial','dialhex'):
                 R0=float(os.environ.get('KR','8.75')); sh=Point(kx,ky).buffer(R0,quad_segs=40) if KN=='dial' else af.translate(rr(hexa(2*R0,0),1.2),kx,ky)
-                prism(Point(kx,ky).buffer(4),TOP-.5,TOP+.7,M['well'],0); prism(sh,TOP+.6,KT,M['ink'],.7)
+                ch=prism(Point(kx,ky).buffer(float(os.environ.get('KW_','10.2')),quad_segs=48),TOP-.6,TOP+5,M['case'])[0]; b=rimo.modifiers.new('k','BOOLEAN'); b.object=ch; b.operation='DIFFERENCE'; b.solver='EXACT'; ch.hide_render=True      # shallow well so the push click clears the case
+                prism(Point(kx,ky).buffer(4),TOP-1.1,TOP+.7,M['well'],0); prism(sh,TOP+.6,KT,M['ink'],.7)
             if KN=='roller':
                 rw,rl,wr=4.5,0,float(os.environ.get('WR','7')); zc=KT-wr; hl=math.sqrt(max(1,wr*wr-(TOP-zc)**2))+1.0
                 hole(rr(sbox(kx-rw-.8,ky-hl,kx+rw+.8,ky+hl),1.2),6)
@@ -529,9 +560,16 @@ if __name__=='__main__':
     if view=='full': mx=((lb[0]+off['L'])+(rb[2]+off['R']))/2*S;t=(mx,.02,.1);d=Vector((0,-3.4,8.2));cam.lens=82;X,Y=1800,820
     elif view=='join':
         f=focus['click']; t=Vector(((f[0]-32)*S,(f[1]+8)*S,.16)); d=Vector((-4.4,-3.6,3.4)); cam.lens=190; X,Y=1600,900
-    elif view in('kclose','klow'):
+    elif view in('kclose','klow','bclose','homeF','homeJ'):
         f=focus.get('newk') or focus['knob']; sc.camera=co
-        if view=='kclose': t=Vector(((f[0]+14)*S,(f[1]+0)*S,.18)); d=Vector((-1.6,-4.2,4.0)); cam.lens=150; X,Y=1300,900
+        if view[:4]=='home':
+            f=focus[view]; q0=Vector((f[0]*S,f[1]*S,.2)); k_=1 if view=='homeJ' else -1
+            for o_ in sc.objects:
+                if o_.type=='LIGHT': o_.data.energy*=.45
+            d_=bpy.data.lights.new('low','AREA'); d_.energy=22; d_.size=.35; d_.color=(1,.96,.9); lo_=bpy.data.objects.new('low',d_); lo_.location=q0+Vector((.5*k_,2.6,.75)); lo_.rotation_euler=(q0-lo_.location).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(lo_)
+            f=focus[view]; t=Vector((f[0]*S,(f[1]-1)*S,.18)); d=Vector((-2.2 if view=='homeJ' else 2.2,-4.0,2.7)); cam.lens=520; X,Y=1300,900
+        elif view=='bclose': f=focus['bksp']; t=Vector(((f[0]-6)*S,(f[1]-9)*S,.18)); d=Vector((1.3,-3.6,4.2)); cam.lens=190; X,Y=1300,900
+        elif view=='kclose': t=Vector(((f[0]+14)*S,(f[1]+0)*S,.18)); d=Vector((-1.6,-4.2,4.0)); cam.lens=150; X,Y=1300,900
         else: xr=(lb[0]+off['L'])*S; t=Vector(((off['R']+36)*S,0,.17)); d=Vector((-3.2,-9,1.7)); cam.lens=150; X,Y=1700,560
     elif view=='sideelev':      # true side elevation of the right half, seen from its inner edge
         t=Vector((0,0,.42)); d=Vector((-9,0,0)); cam.type='ORTHO'; cam.ortho_scale=1.9; X,Y=1900,1000
