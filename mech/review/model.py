@@ -88,6 +88,15 @@ THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
 SCROLL = os.environ.get('LIM_SCROLL', 'dial2')    # trial 2026-12-31: 'dial' | 'roller' | 'touch' in the right half's inner strip, no knob bump
 THUMB_DIPS = {('L','Mute'):[210],('L','Raise'):[90,150],('L','Lower'):[30],('L','Bksp'):[330,270],('R','Enter'):[330],('R','Space'):[90,30],('R','L click'):[150],('R','R click'):[210,270]}   # page angles from scene8 TFOLD=dip
+LIGHTS = os.environ.get('LIM_LIGHTS', '1') == '1'  # owner 2026-12-31 20:3x: a light under every key, all caps white, thinner cap tops; LIM_LIGHTS=0 = before
+CAP_TOP_T = 1.0 if LIGHTS else 1.4                  # cap top thickness: 1.0 lets the light tint show (test print decides 0.8-1.0)
+def key_light(k, thumb_flip):
+    """SK6812 MINI-E, reverse mounted from under the board, shining up through a hole 4.7 mm from the key centre on the side
+    away from the socket (key-lights thread's spot). Returns (light solids, board hole), untilted."""
+    W = lambda q: Pos(k['x'], k['y'], 0)*Rot(0, 0, k['rot']+(180 if thumb_flip else 0))*q
+    # body 3.2 x 2.8 x 1.78: drawn flush with the board top; the real one may stand up to 0.18 mm proud, under the switch base (check on a switch in hand)
+    body = W(box(-1.6, 1.6, -6.1, -3.3, PCB_B, PCB_T)) + W(box(-3.4, 3.4, -6.4, -3.0, PCB_B-0.6, PCB_B))   # pads and solder: 7.2 x 3.4 x 0.6 under the board
+    return body, W(box(-1.7, 1.7, -6.2, -3.2, PCB_B-1, PCB_T+1))
 SHAPES = os.environ.get('LIM_SHAPES', '1') == '1'  # owner 2026-12-31 18:2x: F/J far edge folds 15 deg, red Escape with top-left corner cut, knob corners R2.5; LIM_SHAPES=0 = before
 MUTE = os.environ.get('LIM_MUTE', '1') == '1'     # DEFAULT 2026-12-31 (owner traded haptics for it; look not confirmed): red mute button up-left of the knob, haptic parts out,
                                                  # pointed Backspace, F/J line placeholder. LIM_MUTE=0 gives back the earlier design (haptics, square-sided Backspace, link board)
@@ -527,8 +536,12 @@ def build():
         tray = tray + (tt_w & half_space)
         tray -= prism(o.buffer(0.5, join_style=1), PCB_B-0.3, WALL_TOP+1)       # keep the bent part off the main board's edge
         tpcb = prism(to, PCB_B, PCB_T)
+        tl_ = []
         for k in h['keys']:
-            if k['thumb']: tpcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)
+            if k['thumb']:
+                tpcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)
+                if LIGHTS: b_, h_ = key_light(k, True); tpcb -= h_; tl_.append((TL(b_), '#f4f4f0'))
+        if tl_: M[f'thumb_key_lights_{side}'] = tl_
         M[f'thumb_board_{side}'] = [(TL(tpcb), PCB_C)]
         # ---- controller: Adafruit KB2040, 35.0 x 17.8 x 4.9, on 2.5 mm headers under the board, parts facing up ----
         cx, cy, _, out = spots['ctl']; X, Y = Wp(cx, cy)
@@ -571,6 +584,11 @@ def build():
             tray -= link_cut
         # ---- board ---------------------------------------------------------------------------
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
+        if LIGHTS:
+            kl_ = []
+            for k in h['keys']:
+                if not k['thumb']: b_, h_ = key_light(k, False); pcb -= h_; kl_.append((b_, '#f4f4f0'))
+            M[f'key_lights_{side}'] = kl_
         if notch_ctl is not None: pcb -= notch_ctl
         if side == 'R' and MUTE:
             be_ = Compound(children=[pcb]).bounding_box().min.X
@@ -606,19 +624,20 @@ def build():
             dio = Rs(Pos(dxm, dym, PCB_B-0.95)*Rot(90, 0, 0)*Cylinder(0.95, 3.9))
             if th: tsk += [(TL(skt), SOCKC), (TL(dio), '#b5523b')]
             else: sk.append((skt, SOCKC)); di.append((dio, '#b5523b'))
-            cap = R(box(-k['w']/2, k['w']/2, -k['h']/2, k['h']/2, PCB_T+CAP_Z0, PCB_T+CAP_Z1)) - R(box(-k['w']/2+1.2, k['w']/2-1.2, -k['h']/2+1.2, k['h']/2-1.2, PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4))
+            cap = R(box(-k['w']/2, k['w']/2, -k['h']/2, k['h']/2, PCB_T+CAP_Z0, PCB_T+CAP_Z1)) - R(box(-k['w']/2+1.2, k['w']/2-1.2, -k['h']/2+1.2, k['h']/2-1.2, PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-CAP_TOP_T))
             ol = accent_outline(k)
             if ol is not None:
                 ol = affinity.translate(affinity.rotate(ol, k['rot'], origin=(0, 0)), k['x'], k['y'])
-                cap = prism(ol, PCB_T+CAP_Z0, PCB_T+CAP_Z1) - prism(ol.buffer(-1.0, join_style=2), PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-1.4)
+                cap = prism(ol, PCB_T+CAP_Z0, PCB_T+CAP_Z1) - prism(ol.buffer(-1.0, join_style=2), PCB_T+CAP_Z0-1, PCB_T+CAP_Z1-CAP_TOP_T)
                 # on the slanted sides the skirt stops just above the 15 x 15 flange at full press (travel 2.8 mm)
                 band = unary_union([e.buffer(3.0, cap_style=2) for e in slant_edges(ol)]).intersection(ol.buffer(0.5))
                 cap -= prism(band, PCB_T+CAP_Z0-1, PCB_T+SW_FL+2.8+0.1)
-            cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+3.0, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
+            cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+3.0, PCB_T+CAP_Z1-CAP_TOP_T+0.1) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-CAP_TOP_T+0.1))    # MX socket ring
             if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
             if k['lab'] in ('F', 'J') and not k['thumb'] and SHAPES:    # level cap whose far edge folds down 15 deg from a crease 4.8 mm past centre (owner); wall filled in beyond the housing
                 hh = k['h']/2; top = PCB_T+CAP_Z1
                 cap += R(box(-k['w']/2+0.01, k['w']/2-0.01, 6.6, hh-0.01, top-3.0, top))   # fill stops 0.2 mm outside the housing top (pressed, 0.4 over the flange)
+                cap += R(box(-k['w']/2+0.01, k['w']/2-0.01, 4.8, hh-0.01, top-1.4, top))      # 1.4 top kept under the fold
                 cap -= R(Pos(0, 4.8, top)*Rot(-15, 0, 0)*box(-15, 15, 0, 14, 0, 6))
                 if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch      # keep the stick cut-out through the filled wall
             if th and SHAPES and ol is not None:      # thumb dips (owner 2026-12-31): where three thumb keys meet, the corner folds down 15 deg from a crease 6.5 mm out; filled in beyond the housing
@@ -626,9 +645,10 @@ def build():
                 for dg in THUMB_DIPS.get((side, k['lab']), []):
                     W_ = lambda q: Pos(k['x'], k['y'], 0)*Rot(0, 0, -dg)*q          # page angle -> world (y flipped)
                     cap += (prism(ol.buffer(-0.01), top-3.0, top) & W_(box(6.5, 25, -25, 25, top-3.0, top))) - R(box(-6.6, 6.6, -6.6, 6.6, top-4, top+1))
+                    cap += prism(ol.buffer(-0.01), top-1.4, top) & W_(box(6.5, 25, -25, 25, top-1.4, top))      # 1.4 top kept under the dip
                     cap -= W_(Pos(6.5, 0, top)*Rot(0, 15, 0)*box(0, 16, -25, 25, 0, 6))
             elif MUTE and k['lab'] in ('F', 'J') and not k['thumb']: cap += R(box(-2.5, 2.5, -4.0, -3.0, PCB_T+CAP_Z1, PCB_T+CAP_Z1+0.5))   # 0.5 mm raised line (earlier placeholder)
-            (tcaps if th else caps).append((TL(cap) if th else cap, {'Esc': '#B87F6A' if SHAPES else '#2F5D4A', 'L click': '#B5653F'}.get(k['lab'], CAPC)))   # accents: pine Escape, clay left click (owner)
+            (tcaps if th else caps).append((TL(cap) if th else cap, (CAPC if LIGHTS else {'Esc': '#B87F6A' if SHAPES else '#2F5D4A', 'L click': '#B5653F'}.get(k['lab'], CAPC))))   # all white with the key lights (owner)   # accents: pine Escape, clay left click (owner)
         M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
         if tilted: M[f'thumb_switches_{side}'] = tsw; M[f'thumb_sockets_{side}'] = tsk; M[f'thumb_keycaps_{side}'] = tcaps
         # ---- pointing stick: sensor on four printed posts, stick through the board, rubber cap ------

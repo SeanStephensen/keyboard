@@ -1,5 +1,5 @@
 {
- "rev": "Review model 4",
+ "rev": "Review model 5",
  "date": "31 December 2026",
  "groups": [
   "Case",
@@ -277,7 +277,7 @@
    "g": "Keys",
    "pn": "MECH002",
    "q": 24,
-   "what": "Printed caps, number keys and minus fully blank. Cut corners on the inner and outer columns; the four around each stick share a hexagon opening. Escape is red, with its top left corner cut to match the bottom left. F and J are level with their far edge folded down 15° (0.9 mm of plastic left over the switch). Backspace has a hexagon point on its outer side.",
+   "what": "Printed white caps, all of them, so each key light tints its cap; tops 1.0 mm (a test print decides 0.8–1.0). Number keys and minus fully blank. Cut corners on the inner and outer columns; the four around each stick share a hexagon opening. Escape has its top left corner cut to match the bottom left. F and J are level with their far edge folded down 15°, keeping 1.4 mm under the fold (0.9 mm left over the switch). Backspace has a hexagon point on its outer side.",
    "mat": "Printed PETG",
    "made": "Friend’s printer",
    "st": "proposed",
@@ -296,7 +296,7 @@
    "g": "Keys",
    "pn": "MECH002",
    "q": 24,
-   "what": "Printed caps, number keys and minus fully blank. Cut corners on the inner and outer columns; the four around each stick share a hexagon opening. Escape is red, with its top left corner cut to match the bottom left. F and J are level with their far edge folded down 15° (0.9 mm of plastic left over the switch). Backspace has a hexagon point on its outer side.",
+   "what": "Printed white caps, all of them, so each key light tints its cap; tops 1.0 mm (a test print decides 0.8–1.0). Number keys and minus fully blank. Cut corners on the inner and outer columns; the four around each stick share a hexagon opening. Escape has its top left corner cut to match the bottom left. F and J are level with their far edge folded down 15°, keeping 1.4 mm under the fold (0.9 mm left over the switch). Backspace has a hexagon point on its outer side.",
    "mat": "Printed PETG",
    "made": "Friend’s printer",
    "st": "proposed",
@@ -734,7 +734,7 @@
    "g": "Keys",
    "pn": "MECH002",
    "q": 4,
-   "what": "Printed full-hexagon thumb caps, four per side, on the 15° bent part. Where three thumb keys meet, each corner folds down 15° from a crease 6.5 mm out, so the thumb can find its place (at least 0.7 mm of plastic left over the switch). Each cap is designed for its own spot and exported as its own file (mech/out/caps/), so one can be reprinted in another colour.",
+   "what": "Printed white full-hexagon thumb caps, 1.0 mm tops,, four per side, on the 15° bent part. Where three thumb keys meet, each corner folds down 15° from a crease 6.5 mm out, so the thumb can find its place (1.4 mm kept under each dip, so at least 0.7 mm is left over the switch). Each cap is designed for its own spot and exported as its own file (mech/out/caps/), so one can be reprinted in another colour.",
    "mat": "Printed PETG",
    "made": "Friend’s printer",
    "st": "proposed",
@@ -866,7 +866,7 @@
    "g": "Keys",
    "pn": "MECH002",
    "q": 4,
-   "what": "Printed full-hexagon thumb caps, four per side, on the 15° bent part. Where three thumb keys meet, each corner folds down 15° from a crease 6.5 mm out, so the thumb can find its place (at least 0.7 mm of plastic left over the switch). Each cap is designed for its own spot and exported as its own file (mech/out/caps/), so one can be reprinted in another colour.",
+   "what": "Printed white full-hexagon thumb caps, 1.0 mm tops,, four per side, on the 15° bent part. Where three thumb keys meet, each corner folds down 15° from a crease 6.5 mm out, so the thumb can find its place (1.4 mm kept under each dip, so at least 0.7 mm is left over the switch). Each cap is designed for its own spot and exported as its own file (mech/out/caps/), so one can be reprinted in another colour.",
    "mat": "Printed PETG",
    "made": "Friend’s printer",
    "st": "proposed",
@@ -1475,6 +1475,94 @@
    "stage": 3,
    "basis": "ours",
    "basisNote": "Our design"
+  },
+  "key_lights_L": {
+   "g": "Boards",
+   "pn": "ELEC016",
+   "maker": "SK6812 MINI-E reverse-mount RGB light (Adafruit 4960, pack of 10)",
+   "made": "Adafruit / Worldsemi",
+   "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
+   "shop": "DigiKey.ca",
+   "price": "4.71 per 10",
+   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -14
+   ],
+   "basis": "maker page",
+   "basisNote": "Adafruit listing; height above the board to check against a switch in hand",
+   "st": "proposed",
+   "n": "Key lights, left",
+   "q": 24,
+   "what": "One light under each key, soldered from the underside with its lens up through a hole 4.7 mm from the key centre, on the side away from the socket. A soft tint through the white caps, in one chain with a bypass jumper at each spot. Soldered after the sockets and diodes, tested before the sticks and controllers go in."
+  },
+  "thumb_key_lights_L": {
+   "g": "Boards",
+   "pn": "ELEC016",
+   "maker": "SK6812 MINI-E reverse-mount RGB light (Adafruit 4960, pack of 10)",
+   "made": "Adafruit / Worldsemi",
+   "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
+   "shop": "DigiKey.ca",
+   "price": "4.71 per 10",
+   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -14
+   ],
+   "basis": "maker page",
+   "basisNote": "Adafruit listing; height above the board to check against a switch in hand",
+   "st": "proposed",
+   "n": "Thumb key lights, left",
+   "q": 4,
+   "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round)."
+  },
+  "key_lights_R": {
+   "g": "Boards",
+   "pn": "ELEC016",
+   "maker": "SK6812 MINI-E reverse-mount RGB light (Adafruit 4960, pack of 10)",
+   "made": "Adafruit / Worldsemi",
+   "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
+   "shop": "DigiKey.ca",
+   "price": "4.71 per 10",
+   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -14
+   ],
+   "basis": "maker page",
+   "basisNote": "Adafruit listing; height above the board to check against a switch in hand",
+   "st": "proposed",
+   "n": "Key lights, right",
+   "q": 24,
+   "what": "One light under each key, soldered from the underside with its lens up through a hole 4.7 mm from the key centre, on the side away from the socket. A soft tint through the white caps, in one chain with a bypass jumper at each spot. Soldered after the sockets and diodes, tested before the sticks and controllers go in."
+  },
+  "thumb_key_lights_R": {
+   "g": "Boards",
+   "pn": "ELEC016",
+   "maker": "SK6812 MINI-E reverse-mount RGB light (Adafruit 4960, pack of 10)",
+   "made": "Adafruit / Worldsemi",
+   "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
+   "shop": "DigiKey.ca",
+   "price": "4.71 per 10",
+   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    -14
+   ],
+   "basis": "maker page",
+   "basisNote": "Adafruit listing; height above the board to check against a switch in hand",
+   "st": "proposed",
+   "n": "Thumb key lights, right",
+   "q": 4,
+   "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round)."
   }
  },
  "notModelled": [

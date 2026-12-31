@@ -80,6 +80,42 @@
   }
  },
  {
+  "title": "Solder the key lights",
+  "bench": true,
+  "adds": [
+   "key_lights_L",
+   "key_lights_R",
+   "thumb_key_lights_L",
+   "thumb_key_lights_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 10,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Boards still top side down. Drop an SK6812 MINI-E into each light hole from the underside, lens up through the board, with its marked corner on the marked pad, and solder its four pads. 28 per half, thumb tabs included. Fit them in chain order and test each few before going on; a bypass jumper skips a bad spot. This step can wait until the keyboard works, but then the board has to come out again.",
+  "tools": "Soldering iron, tweezers",
+  "check": "Every light sits flat with its lens in the hole. A test sketch lights each one in turn.",
+  "dirs": {
+   "thumb_key_lights_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_key_lights_R": [
+    0,
+    -0.2588,
+    0.9659
+   ]
+  }
+ },
+ {
   "title": "Solder the controllers",
   "bench": true,
   "adds": [
