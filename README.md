@@ -18,6 +18,7 @@ Concept checklist:
 ## Documents
 | File | What |
 |---|---|
+| [docs/current-version.md](docs/current-version.md) | What Lim looks like now: pictures, colours and key shapes |
 | [docs/requirements.md](docs/requirements.md) | User stories and numbered requirements with test methods (draft for SRR) |
 | [docs/benchmark.md](docs/benchmark.md) | What comparable keyboards and DIY builds cost |
 | [docs/inspiration.md](docs/inspiration.md) | Inspiration board, feel words and moments (the soft half of the brief) |
