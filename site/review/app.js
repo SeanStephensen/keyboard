@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fail=m=>{$('load').hidden=false;$('load').textContent=m};
-const PITCH=new URLSearchParams(location.search).get('s')==='18x17'?'18x17':'19';
+const PITCH='19';
 let D;
 try{D=await (await fetch(`model-${PITCH}.json`)).json()}catch(e){fail('The 3D model did not load. Reload the page to try again.');throw e}
 
@@ -136,7 +136,7 @@ function partsHtml(){
   <p class="s">Prices are CAD unless marked; stock dates are when it was read. 3D view made with three.js (MIT licence).</p>`}
 function mark(){document.querySelectorAll('[data-row]').forEach(r=>{const P=parts[r.dataset.row];r.classList.toggle('off',!P.on);r.firstChild.setAttribute('aria-pressed',S.sel===P.id);const e=r.lastChild;e.textContent=P.on?'Hide':'Show';e.setAttribute('aria-label',(P.on?'Hide ':'Show ')+P.n)})}
 function problemsHtml(){
-  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>Each one is solved in the model or has a proposed solution. Spacing shown: <b>${PITCH==='19'?'19 mm':'18 \u00d7 17 mm'}</b> (open until your iPad test; switch it under the view). Halves: left ${esc(D.sizes.L)}, right ${esc(D.sizes.R)}, ${D.checks.clear.L.key_top} mm from the desk to the key tops.</p>`+
+  const n=D.problems.length;return `<h2>${n} things found while building this model</h2><p>Each one is solved in the model or has a proposed solution. Key spacing: <b>19 mm</b> (picked 31 December). Halves: left ${esc(D.sizes.L)}, right ${esc(D.sizes.R)}, ${D.checks.clear.L.key_top} mm from the desk to the key tops.</p>`+
   D.problems.map((p,i)=>`<section class="pb"><h3>${i+1}. ${esc(p.t)}</h3><p class="st ${/^(F|Solved|Closed)/.test(p.lvl)?'':'warn'}">${esc(p.lvl)}</p><p>${esc(p.d)}</p><p><b>Solution:</b> ${esc(p.s)}</p>${p.t2?`<p class="s"><b>Backup or still open:</b> ${esc(p.t2)}</p>`:''}<button data-prob="${i}">Show me</button></section>`).join('')+
   `<h3>What was checked</h3><p>Every part against every other part (${D.checks.overlaps.length?'the only overlaps are the hexagon caps on the switches, in the accent problem':'no overlaps'}), and the straight path each part takes into place in assembly order (nothing blocked). Both halves together weigh about ${D.total} g.</p><p class="s">Not checked: wire routes, the board layout itself (not drawn yet), how tight printed parts fit, and sizes marked as estimates.</p>`+(D.notes||[]).map(n=>`<h3>${esc(n.h)}</h3>${n.p?`<p>${esc(n.p)}</p>`:''}${n.rows?`<table class="nt">${n.rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>`:''}${n.li?`<ul>${n.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`).join('')}
 function stepHtml(){const s=D.steps[S.step],i=S.step,ns=[...s.adds,...(s.moves||[])];

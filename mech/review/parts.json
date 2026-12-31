@@ -620,36 +620,12 @@
    "basis": "drawing",
    "basisNote": "Sharp datasheet"
   },
-  "encoder": {
-   "n": "Knob encoder",
-   "g": "Screen, light and knob",
-   "pn": "ELEC007",
-   "q": 1,
-   "what": "Low-profile encoder with push, on the right board above 8 and 9. Its threaded bushing goes through the cover and the nut clamps the cover. The shaft is cut to about 8 mm above the body.",
-   "maker": "Bourns PEC11L-4220F-S0015 (20 mm flatted shaft)",
-   "made": "Bourns",
-   "src": "Body 11.8 × 13.2 mm, M7 bushing, 6 mm shaft (Bourns PEC11L datasheet); body height estimated",
-   "shop": "DigiKey.ca",
-   "dk": "PEC11L-4220F-S0015-ND",
-   "price": "4.96",
-   "checked": "3,077 in stock (2026-12-26)",
-   "stage": 1,
-   "est": true,
-   "ex": [
-    0,
-    0,
-    18
-   ],
-   "g_": 3,
-   "basis": "drawing",
-   "basisNote": "Bourns datasheet; body height guessed"
-  },
   "knob": {
    "n": "Knob",
    "g": "Screen, light and knob",
    "pn": "MECH003",
    "q": 1,
-   "what": "Low, wide knob, 21 mm across and 8 mm tall, no dimple. Can be switched to a hexagon (LIM_KNOB=hex).",
+   "what": "Hexagon knob, 17.5 mm across the flats, corners rounded 1.2 mm, a point facing the typist like the thumb keys. Beside N and Space, above the bend, so the index finger or thumb can flick it. Top 2.5 mm above the key tops (owner, 2026-12-31).",
    "mat": "Printed PETG",
    "made": "Printed",
    "st": "proposed",
@@ -667,7 +643,7 @@
    "g": "Haptic tick",
    "pn": "ELEC010",
    "q": 1,
-   "what": "Drives the tick. Flat on the floor under the right board in a key-free spot, wired, no header.",
+   "what": "Drives the tick. Flat on the floor under the right board in the inner strip beside H, wired, no header.",
    "maker": "Adafruit 2305, DRV2605L breakout",
    "made": "Adafruit",
    "src": "25.8 × 17.8 × 4.6 mm (Adafruit)",
@@ -690,7 +666,7 @@
    "g": "Haptic tick",
    "pn": "ELEC013",
    "q": 1,
-   "what": "10 mm vibration disc on the right board top near the thumbs, under the skin, so the tick is felt through the keys.",
+   "what": "10 mm vibration disc on the right board top beside the 6 key, under the skin, so the tick is felt through the keys.",
    "maker": "Adafruit 1201 vibrating mini motor disc (ERM, 5 V)",
    "made": "Adafruit",
    "src": "10 mm across, 2.7 mm thick (Adafruit)",
@@ -1428,6 +1404,97 @@
    "stage": 3,
    "basis": "maker page",
    "basisNote": "Standard ISO 10642 size"
+  },
+  "scroll_enc_R": {
+   "n": "Knob encoder",
+   "g": "Screen, light and knob",
+   "pn": "ELEC007",
+   "q": 1,
+   "what": "Low-profile encoder with push, on its own small board under the right board, beside N and Space. Its body rises through a notch in the right board and its bushing through a 8 mm hole in the skin. The shaft is cut so the knob top sits 2.5 mm above the key tops. No nut.",
+   "maker": "Bourns PEC11L-4215F-S0015 (15 mm flatted shaft)",
+   "made": "Bourns",
+   "src": "Body 11.8 × 13.2 mm, M7 bushing, 6 mm shaft (Bourns PEC11L datasheet); body height estimated",
+   "shop": "DigiKey.ca",
+   "dk": "PEC11L-4215F-S0015-ND",
+   "price": "4.96",
+   "checked": "1,135 in stock (2026-12-31, other thread); recheck at order",
+   "stage": 1,
+   "est": true,
+   "ex": [
+    0,
+    0,
+    -20
+   ],
+   "g_": 3,
+   "basis": "drawing",
+   "basisNote": "Bourns datasheet: footprint and bushing; body height 5.4 and bushing 5.0 guessed, 1.2 mm to spare",
+   "st": "proposed"
+  },
+  "scroll_board_R": {
+   "n": "Encoder board",
+   "g": "Screen, light and knob",
+   "pn": "ELEC012",
+   "q": 1,
+   "what": "Small board, 21 × 14 mm, that carries the encoder low in the case. A break-off tab of the right main board (no extra board design). Five wires to the right board. It sits in a pocket in the floor plate.",
+   "mat": "FR4 1.6 mm",
+   "made": "JLCPCB, with the main boards",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -28
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design"
+  },
+  "scroll_spacers_R": {
+   "n": "Encoder board spacers",
+   "g": "Fixings",
+   "pn": "HW005",
+   "q": 2,
+   "what": "Two M2 × 3 brass spacers hang the encoder board under the right board.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -12
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "scroll_screws_R": {
+   "n": "Encoder board screws, top",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 3 low-head screws from the right board top into the spacers.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    14
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
+  },
+  "scroll_bscrews_R": {
+   "n": "Encoder board screws, bottom",
+   "g": "Fixings",
+   "pn": "HW001",
+   "q": 2,
+   "what": "M2 × 3 low-head screws from under the encoder board into the spacers; the floor plate has two small holes for their heads.",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -36
+   ],
+   "stage": 3,
+   "basis": "maker page",
+   "basisNote": "Standard size"
   }
  },
  "notModelled": [

@@ -63,6 +63,7 @@ def plan(side,con,acc):
     c=CON[con]; acc=set(acc.split('+'))
     light=None; CLK=2.6; lay=layout(side,LT if side=='L' else c['th'],mirrored=c.get('mir',False),hinge=c.get('hinge',False))
     ks=lay['keys']; caps=[]
+    if os.environ.get('KN','dialhex') and side=='R': lay['knob']=None      # concept: knob leaves the back edge
     six='six' in acc; flat='flat' in acc or ('combo' in acc and side=='R')
     tri=acc&{'tri','diag','row','quad'}; shp={}
     if tri:      # three nesting thumb keys; the resting key sits right below the index finger's home key (J / F)
@@ -371,7 +372,7 @@ if __name__=='__main__':
             fx,fy=oc['x']+off[s],oc['y']-cy+(-3 if s=='R' else 3); focus['foot'+s]=(fx,-fy,zb)
             box_=lambda a,b,c,d:sbox(fx+a,fy+b,fx+c,fy+d)
             sg=1 if s=='R' else -1
-            A1=(oc['x']+off[s]-3*sg,(47 if s=='R' else 56)-cy); A2=((-15.7 if s=='R' else -3.5)+off[s],-3.5-cy)
+            kn_=bool(os.environ.get('KN','dialhex')); A1=(oc['x']+off[s]-3*sg,(47 if s=='R' and not kn_ else 56)-cy); A2=((-15.7 if s=='R' else -3.5)+off[s],(-7.0 if s=='R' and kn_ else -3.5)-cy)
             REC=os.environ.get('REC')
             def ramp(cx,cy_,dx,dy,w,a,b,dep):      # wedge cut: full depth at a, zero at b, along (dx,dy)
                 nx,ny=-dy,dx; P_=lambda t,v,z:((cx+dx*t+nx*v)*S,-(cy_+dy*t+ny*v)*S,z*S)
@@ -439,6 +440,23 @@ if __name__=='__main__':
             cells=[(x+dx,y+dy) for dx,dy in [(0,0)]+[(8*math.cos(math.radians(60*i+TURN)),8*math.sin(math.radians(60*i+TURN))) for i in range(6)]]; N_=int(os.environ.get('NL','1'))
             for qq in ([] if 'lit' not in A else cells[:1] if N_==1 else cells): prism(af.translate(rr(hexa(6.2,TURN),.4),*qq),TOP-.5,TOP+.03,M['glow'])
             focus['cells']=(p['pan'][0][0]*.5+p['light'][0]*.5+off[s]-4,-((p['pan'][0][1]+p['light'][1])/2-cy)); CELLS=[list(af.translate(rr(hexa(6.2,TURN),.4),*qq).exterior.coords) for qq in cells]
+        KN=os.environ.get('KN','dialhex')
+        if KN and s=='R':      # concept: control in the inner strip beside H and N
+            kx,ky=[float(v) for v in os.environ.get('KP','-8.8,57.8').split(',')]; kx+=off[s]; ky-=cy; KT=CT+float(os.environ.get('KH','2.5')); focus['newk']=(kx,-ky)
+            def hole(sh,dep=3):
+                ch=prism(sh,TOP-dep,TOP+5,M['well'])[0]; b=rimo.modifiers.new('k','BOOLEAN'); b.object=ch; b.operation='DIFFERENCE'; b.solver='EXACT'; ch.hide_render=True
+            if KN in('dial','dialhex'):
+                R0=float(os.environ.get('KR','8.75')); sh=Point(kx,ky).buffer(R0,quad_segs=40) if KN=='dial' else af.translate(rr(hexa(2*R0,0),1.2),kx,ky)
+                prism(Point(kx,ky).buffer(4),TOP-.5,TOP+.7,M['well'],0); prism(sh,TOP+.6,KT,M['ink'],.7)
+            if KN=='roller':
+                rw,rl,wr=4.5,0,float(os.environ.get('WR','7')); zc=KT-wr; hl=math.sqrt(max(1,wr*wr-(TOP-zc)**2))+1.0
+                hole(rr(sbox(kx-rw-.8,ky-hl,kx+rw+.8,ky+hl),1.2),6)
+                bpy.ops.mesh.primitive_cylinder_add(vertices=96,radius=wr*S,depth=2*rw*S,location=(kx*S,-ky*S,zc*S),rotation=(0,math.pi/2,0)); o=bpy.context.object; o.data.materials.append(M['ink']); bv=o.modifiers.new('b','BEVEL'); bv.width=.8*S; bv.segments=3
+                for i in range(20):
+                    a=2*math.pi*i/20; bpy.ops.mesh.primitive_cube_add(size=1,location=(kx*S,(-ky+wr*math.cos(a))*S,(zc+wr*math.sin(a))*S),rotation=(a,0,0)); g=bpy.context.object; g.scale=(1.7*rw*S,.5*S,.7*S); g.hide_render=True
+                    b=o.modifiers.new('g','BOOLEAN'); b.object=g; b.operation='DIFFERENCE'; b.solver='EXACT'
+            if KN=='pads':
+                for dy in (-8.6,8.6): hole(af.translate(rr(hexa(16,0),1.0),kx,ky+dy),.4)
         if p['knob']:
             focus['bksp']=next((c['x']+off[s]-6,-(c['y']-cy)) for c in p['caps'] if c['lab']=='Bksp' and not c['thumb'])
             x,y=p['knob'][0]+off[s],p['knob'][1]-cy; focus['knob']=(x,-y)
@@ -511,6 +529,10 @@ if __name__=='__main__':
     if view=='full': mx=((lb[0]+off['L'])+(rb[2]+off['R']))/2*S;t=(mx,.02,.1);d=Vector((0,-3.4,8.2));cam.lens=82;X,Y=1800,820
     elif view=='join':
         f=focus['click']; t=Vector(((f[0]-32)*S,(f[1]+8)*S,.16)); d=Vector((-4.4,-3.6,3.4)); cam.lens=190; X,Y=1600,900
+    elif view in('kclose','klow'):
+        f=focus.get('newk') or focus['knob']; sc.camera=co
+        if view=='kclose': t=Vector(((f[0]+14)*S,(f[1]+0)*S,.18)); d=Vector((-1.6,-4.2,4.0)); cam.lens=150; X,Y=1300,900
+        else: xr=(lb[0]+off['L'])*S; t=Vector(((off['R']+36)*S,0,.17)); d=Vector((-3.2,-9,1.7)); cam.lens=150; X,Y=1700,560
     elif view=='sideelev':      # true side elevation of the right half, seen from its inner edge
         t=Vector((0,0,.42)); d=Vector((-9,0,0)); cam.type='ORTHO'; cam.ortho_scale=1.9; X,Y=1900,1000
     elif view=='under':

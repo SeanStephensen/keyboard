@@ -102,10 +102,10 @@
   "check": "USB port flush with the board edge. Plug it into the computer: it shows up as a drive (RPI-RP2)."
  },
  {
-  "title": "Fit the knob, screen connector and haptic motor",
+  "title": "Fit the knob encoder, screen connector and haptic motor",
   "bench": true,
   "adds": [
-   "encoder",
+   "scroll_enc_R",
    "zif",
    "haptic_motor"
   ],
@@ -124,6 +124,11 @@
     0,
     0,
     -1
+   ],
+   "scroll_enc_R": [
+    0,
+    0,
+    -1
    ]
   },
   "dir": [
@@ -137,9 +142,9 @@
    -1.2,
    0.8
   ],
-  "do": "Right board: encoder in from the top, solder its pins and tabs underneath, and stick the motor disc to the top near the thumbs. Left board: solder the screen connector board to its pads on the top.",
+  "do": "Right: snap the encoder board off the right board, put the encoder in from the top, solder its pins and tabs underneath, and solder five wires to it. Stick the motor disc to the board top beside 6. Left board: solder the screen connector board to its pads on the top.",
   "tools": "Soldering iron",
-  "check": "Encoder sits flat. Light points straight up. Adapter connector latch opens. Haptic driver pins all soldered."
+  "check": "Encoder sits flat on its small board. Light points straight up. Adapter connector latch opens. Haptic driver pins all soldered."
  },
  {
   "title": "Prepare the top shells",
@@ -209,7 +214,11 @@
    "thumb_spacers_L",
    "thumb_spacers_R",
    "thumb_screws_L",
-   "thumb_screws_R"
+   "thumb_screws_R",
+   "scroll_spacers_R",
+   "scroll_board_R",
+   "scroll_screws_R",
+   "scroll_bscrews_R"
   ],
   "bench": true,
   "dir": [
@@ -254,9 +263,29 @@
     0,
     0.2588,
     -0.9659
+   ],
+   "scroll_spacers_R": [
+    0,
+    0,
+    1
+   ],
+   "scroll_board_R": [
+    0,
+    0,
+    1
+   ],
+   "scroll_screws_R": [
+    0,
+    0,
+    -1
+   ],
+   "scroll_bscrews_R": [
+    0,
+    0,
+    1
    ]
   },
-  "do": "Screw a brass M2 × 3 spacer under each post hole with an M2 × 3 low-head screw from the top, two on each thumb tab too. Left: press the screen frame’s two pegs through the board and melt them underneath, set the glass in the frame and latch its cable. Right: stand the stick driver on the board top. Left: screw the computer USB-C board to the board top on two 2 mm nylon spacers."
+  "do": "Screw a brass M2 × 3 spacer under each post hole with an M2 × 3 low-head screw from the top, two on each thumb tab too. Left: press the screen frame’s two pegs through the board and melt them underneath, set the glass in the frame and latch its cable. Right: stand the stick driver on the board top. Left: screw the computer USB-C board to the board top on two 2 mm nylon spacers. Right: hang the encoder board under the board on two M2 × 3 spacers, encoder up through the front notch, and solder its five wires."
  },
  {
   "title": "Board into the shell",
@@ -267,7 +296,10 @@
    "diodes_R",
    "sockets_L",
    "sockets_R",
-   "encoder",
+   "scroll_board_R",
+   "scroll_enc_R",
+   "scroll_spacers_R",
+   "scroll_screws_R",
    "haptic_motor",
    "controller_L",
    "controller_R",
@@ -279,7 +311,8 @@
    "screen",
    "stick_driver_R",
    "host_usbc",
-   "screen_frame"
+   "screen_frame",
+   "scroll_bscrews_R"
   ],
   "adds": [
    "skin_screws_L",
@@ -297,7 +330,7 @@
    -0.9
   ],
   "tools": "Small screwdriver, soldering iron",
-  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 5 screws from the board underside into the skin posts."
+  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, encoder bushing through its hole by N, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 5 screws from the board underside into the skin posts."
  },
  {
   "title": "Thumb tabs into the bent part",

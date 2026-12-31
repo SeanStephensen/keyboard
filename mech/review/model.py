@@ -84,7 +84,7 @@ import hexplan
 PLAN = {s: hexplan.plan(s, 'A', HEXACC) for s in 'LR'} if ACCENTS == 'hex' else None
 THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
-SCROLL = os.environ.get('LIM_SCROLL', 'knob')    # trial 2026-12-31: 'dial' | 'roller' | 'touch' in the right half's inner strip, no knob bump
+SCROLL = os.environ.get('LIM_SCROLL', 'dial2')    # trial 2026-12-31: 'dial' | 'roller' | 'touch' in the right half's inner strip, no knob bump
 HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
 
 PCB_C, BLACK, WHITE, METAL, CHIP = '#1f3d36', '#26282b', '#ecebe6', '#b8bbbd', '#34373b'
@@ -273,7 +273,7 @@ FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
 
 SCROLL_CUT = [None]
 def scroll_spacer_pts(cy): return [(36.5, cy+2.5), (36.5, cy-4.5)] if SCROLL == 'dial2' else [(38.5, cy+8.3), (51.0, cy-2.0)]
-LOW_Z0 = PLATE - 1.0        # low board sits 1.0 deep in a floor pocket: 1.3 to 2.3, so standard M2 x 3 spacers reach the main board
+LOW_Z0 = PLATE - 1.6        # encoder board = 1.6 mm break-off tab of the right board, in a floor pocket (0.7 to 2.3), so standard M2 x 3 spacers reach the main board
 def scroll_parts(M, cover, c):
     """Strip trial (2026-12-31). dial: Bourns PEC11L-4215F-S0015 on a small low board hung under the main board on two
     M2 x 3 brass spacers, body up through a cut-out, shaft cut short, hexagon knob 20 mm across the flats.
@@ -363,7 +363,7 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
                     b = q.bounding_box()
                     if b.min.Z < PLATE: fl -= cyl((b.min.X+b.max.X)/2, (b.min.Y+b.max.Y)/2, b.min.Z-0.1, PLATE+1, 2.1)
                 continue
-            fl -= box(bb.min.X-0.3, bb.max.X+0.3, bb.min.Y-0.3, bb.max.Y+0.3, max(0.9, bb.min.Z-0.3), PLATE+1)
+            fl -= box(bb.min.X-0.3, bb.max.X+0.3, bb.min.Y-0.3, bb.max.Y+0.3, bb.min.Z-0.05 if key == 'scroll_board_R' else max(0.9, bb.min.Z-0.3), PLATE+1)   # encoder board: 0.65 floor left under it
     # brass spacers at the old post spots, screwed to the board from the top and to the plate from below (countersunk)
     sp, fs = [], []
     for px, py in posts:

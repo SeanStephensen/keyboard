@@ -101,6 +101,13 @@ for side in 'LR':
     if h['knob']:
         o['knob_to_caps_plan'] = round(min_gap_plan(h['knob'], 10.5, rects), 2)
         o['knob_top'] = round(model.COVER_Z1+2.3+model.KNOB_H, 1)
+    elif side == 'R' and model.SCROLL != 'knob':
+        kq = Compound(children=[q for q, _ in M['knob']]).bounding_box()
+        kc = ((kq.min.X+kq.max.X)/2, (kq.min.Y+kq.max.Y)/2)
+        from shapely import affinity as _af
+        ols = [_af.translate(_af.rotate(model.accent_outline(k), k['rot'], origin=(0, 0)), k['x'], k['y']) if model.accent_outline(k) is not None else model.srect(k['x'], k['y'], k['w'], k['h'], k['rot']) for k in h['keys']]
+        o['knob_to_caps_plan'] = round(min_gap_plan(kc, 17.5/math.sqrt(3), ols), 2)     # through a full turn (circle over the points), cap outlines in plan (thumb caps unfolded)
+        o['knob_top'] = round(kq.max.Z, 1)
     for px, py in model.corner_posts(h):
         o.setdefault('screw_head_to_housing', []).append(round(min(Point(px, py).distance(model.srect(k['x'], k['y'], 13.8, 13.8, k['rot'])) for k in h['keys']) - 1.75, 2))
     from shapely.geometry import box as sb
