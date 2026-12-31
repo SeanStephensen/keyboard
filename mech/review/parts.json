@@ -1484,7 +1484,7 @@
    "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
    "shop": "DigiKey.ca",
    "price": "4.71 per 10",
-   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "checked": "DigiKey part number read 2026-12-31 (key-lights thread); recheck stock and price when ordering reopens",
    "stage": 1,
    "ex": [
     0,
@@ -1496,7 +1496,8 @@
    "st": "proposed",
    "n": "Key lights, left",
    "q": 24,
-   "what": "One light under each key, soldered from the underside with its lens up through a hole 4.7 mm from the key centre, on the side away from the socket. A soft tint through the white caps, in one chain with a bypass jumper at each spot. Soldered after the sockets and diodes, tested before the sticks and controllers go in."
+   "what": "One light under each key, soldered from the underside with its lens up through a hole 4.7 mm from the key centre, on the side away from the socket. A soft tint through the white caps, in one chain with a bypass jumper at each spot. Soldered after the sockets and diodes, tested before the sticks and controllers go in.",
+   "dk": "1528-4960-ND"
   },
   "thumb_key_lights_L": {
    "g": "Boards",
@@ -1506,7 +1507,7 @@
    "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
    "shop": "DigiKey.ca",
    "price": "4.71 per 10",
-   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "checked": "DigiKey part number read 2026-12-31 (key-lights thread); recheck stock and price when ordering reopens",
    "stage": 1,
    "ex": [
     0,
@@ -1518,7 +1519,8 @@
    "st": "proposed",
    "n": "Thumb key lights, left",
    "q": 4,
-   "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round)."
+   "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round).",
+   "dk": "1528-4960-ND"
   },
   "key_lights_R": {
    "g": "Boards",
@@ -1528,7 +1530,7 @@
    "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
    "shop": "DigiKey.ca",
    "price": "4.71 per 10",
-   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "checked": "DigiKey part number read 2026-12-31 (key-lights thread); recheck stock and price when ordering reopens",
    "stage": 1,
    "ex": [
     0,
@@ -1540,7 +1542,8 @@
    "st": "proposed",
    "n": "Key lights, right",
    "q": 24,
-   "what": "One light under each key, soldered from the underside with its lens up through a hole 4.7 mm from the key centre, on the side away from the socket. A soft tint through the white caps, in one chain with a bypass jumper at each spot. Soldered after the sockets and diodes, tested before the sticks and controllers go in."
+   "what": "One light under each key, soldered from the underside with its lens up through a hole 4.7 mm from the key centre, on the side away from the socket. A soft tint through the white caps, in one chain with a bypass jumper at each spot. Soldered after the sockets and diodes, tested before the sticks and controllers go in.",
+   "dk": "1528-4960-ND"
   },
   "thumb_key_lights_R": {
    "g": "Boards",
@@ -1550,7 +1553,7 @@
    "src": "Body 3.2 × 2.8 × 1.78 mm, board hole 3.4 × 3.0, pads 7.2 × 3.4 under the board (key-lights thread, keyboard docs/key-lights.md)",
    "shop": "DigiKey.ca",
    "price": "4.71 per 10",
-   "checked": "DigiKey.ca part number and stock to confirm when ordering resumes (0 in stock in the October stored copy)",
+   "checked": "DigiKey part number read 2026-12-31 (key-lights thread); recheck stock and price when ordering reopens",
    "stage": 1,
    "ex": [
     0,
@@ -1562,7 +1565,8 @@
    "st": "proposed",
    "n": "Thumb key lights, right",
    "q": 4,
-   "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round)."
+   "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round).",
+   "dk": "1528-4960-ND"
   }
  },
  "notModelled": [
