@@ -61,7 +61,7 @@ Every requirement has a test method; every **must** gets a pass/fail test in the
 | R-15 | S | Low-profile notification lights, meaning set in software; hidden or quiet when off (ideas: light line in the case edge, hidden-until-lit dot, glowing key, desk glow, dot glyph; shown at concept). The screen covers notifications if none fits (owner, 2026-12-20). Chosen: seven hidden lights, six around one, next to the screen (owner, 2026-12-30). | US-4, US-10 | D: a light shows a test notification. O: owner likes it in a dim room. |
 | R-16 | N | No per-key backlight (cost, power, calm look). Optional in a later revision. | US-10 | I. |
 | R-17 | S | A mic mute key for meetings, working on the work laptop with nothing installed (e.g. Teams Ctrl+Shift+M or Windows 11 Win+Alt+K); a mute light if it can show the true state (owner, 2026-12-20). | US-2, US-6 | D: mute and unmute a Teams call on the work laptop. |
-| R-40 | C | (Dropped from Rev A 2026-12-31: its room goes to the mute button.) Haptic feedback: a soft tick for clicks, layer changes or notifications, set in software (owner, 2026-12-20). | US-3, US-4 | D: tick felt on a click and on a layer change. O: owner likes it. |
+| R-40 | N | (Dropped from Rev A 2026-12-31: its room goes to the mute button.) Haptic feedback: a soft tick for clicks, layer changes or notifications, set in software (owner, 2026-12-20). | US-3, US-4 | D: tick felt on a click and on a layer change. O: owner likes it. |
 
 ## Connection, firmware, software
 | ID | Pri | Requirement | Story | Test |
