@@ -21,6 +21,7 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 Search `docs/decisions.md` before asking the owner anything, and log every answer there the same day (studio RULES.md section 13).
 - 2026-12-18: Budget Tier B; printed case first, wood later if the layout is loved.
 - 2026-12-18: Wired first; wireless only if it's easy.
+- 2026-12-31: A light under each of the 56 keys, soldered by hand, soft tint; all key caps white. Read `docs/key-lights.md` before board, cap or assembly work.
 - 2026-12-18: No .exe config tools: config as code or web UI.
 - 2026-12-18: Repo is public from the first commit.
 
