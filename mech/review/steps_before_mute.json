@@ -107,8 +107,7 @@
   "adds": [
    "scroll_enc_R",
    "zif",
-   "mute_switch_R",
-   "usbc_R"
+   "haptic_motor"
   ],
   "dirs": {
    "encoder": [
@@ -121,17 +120,12 @@
     0,
     -1
    ],
+   "haptic_motor": [
+    0,
+    0,
+    -1
+   ],
    "scroll_enc_R": [
-    0,
-    0,
-    -1
-   ],
-   "mute_switch_R": [
-    0,
-    0,
-    -1
-   ],
-   "usbc_R": [
     0,
     0,
     -1
@@ -161,8 +155,9 @@
    "skin_inserts_R",
    "light_board",
    "usbc_L",
+   "usbc_R",
    "usbc_fix_L",
-   "mute_cap"
+   "usbc_fix_R"
   ],
   "fixed": [
    "shell_L",
@@ -186,12 +181,17 @@
     0,
     0
    ],
+   "usbc_R": [
+    -1,
+    0,
+    0
+   ],
    "usbc_fix_L": [
     0,
     0,
     1
    ],
-   "mute_cap": [
+   "usbc_fix_R": [
     0,
     0,
     1
@@ -300,6 +300,7 @@
    "scroll_enc_R",
    "scroll_spacers_R",
    "scroll_screws_R",
+   "haptic_motor",
    "controller_L",
    "controller_R",
    "zif",
@@ -311,8 +312,7 @@
    "stick_driver_R",
    "host_usbc",
    "screen_frame",
-   "scroll_bscrews_R",
-   "mute_switch_R"
+   "scroll_bscrews_R"
   ],
   "adds": [
    "skin_screws_L",
@@ -373,6 +373,7 @@
    "stick_L",
    "stick_R",
    "stick_driver_L",
+   "haptic_driver",
    "floor_screws_L",
    "floor_screws_R"
   ],

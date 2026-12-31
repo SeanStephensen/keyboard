@@ -1,13 +1,12 @@
 {
- "rev": "Review model 2",
- "date": "30 December 2026",
+ "rev": "Review model 3",
+ "date": "31 December 2026",
  "groups": [
   "Case",
   "Boards",
   "Keys",
   "Pointing sticks",
   "Screen, light and knob",
-  "Haptic tick",
   "Fixings"
  ],
  "parts": {
@@ -467,27 +466,28 @@
    "basisNote": "Adafruit product page, not a drawing"
   },
   "usbc_R": {
-   "n": "USB-C link board, right",
+   "n": "USB-C link socket, right",
    "g": "Boards",
-   "pn": "ELEC011",
+   "pn": "ELEC014",
    "q": 1,
-   "what": "Joins the halves with an ordinary USB-C cable. Screwed to two bosses in the shell with its socket in the inner wall window, so plug force goes into the shell; four wires to the board.",
-   "maker": "Adafruit 4090 USB-C breakout",
-   "made": "Adafruit",
-   "src": "20.4 × 14.2 × 5.0 mm (Adafruit, via The Pi Hut)",
+   "what": "Joins the halves with an ordinary USB-C cable. A through-hole socket soldered straight onto the right main board at its inner edge, face 1 mm inside the inner wall near the back. Its four shell stakes take the plug force. Trim the pins flush underneath: the controller sits just in front.",
+   "maker": "GCT USB4085-GF-A (USB 2.0, through-hole, right angle)",
+   "made": "GCT",
+   "src": "Body 8.95 × 9.17 mm, 3.46 mm high, face 2.51 mm past the board edge (KiCad footprint USB_C_Receptacle_GCT_USB4085, GCT product page)",
    "shop": "DigiKey.ca",
-   "dk": "1528-2873-ND",
-   "price": "about 4.30",
-   "checked": "4,433 in stock (UK page, 2026-12-26)",
+   "dk": "2073-USB4085-GF-ACT-ND",
+   "price": "1.37",
+   "checked": "133,183 in stock (2026-12-31)",
    "stage": 1,
    "ex": [
     0,
     0,
     -22
    ],
-   "g_": 1.3,
-   "basis": "maker page",
-   "basisNote": "Adafruit product page, not a drawing"
+   "g_": 1.0,
+   "basis": "drawing",
+   "basisNote": "KiCad library footprint drawn from the GCT drawing; height from the GCT page",
+   "st": "proposed"
   },
   "screws_L": {
    "n": "Screw, left",
@@ -637,52 +637,6 @@
    "stage": 3,
    "basis": "ours",
    "basisNote": "Our design"
-  },
-  "haptic_driver": {
-   "n": "Haptic driver board",
-   "g": "Haptic tick",
-   "pn": "ELEC010",
-   "q": 1,
-   "what": "Drives the tick. Flat on the floor under the right board in the inner strip beside H, wired, no header.",
-   "maker": "Adafruit 2305, DRV2605L breakout",
-   "made": "Adafruit",
-   "src": "25.8 × 17.8 × 4.6 mm (Adafruit)",
-   "shop": "DigiKey.ca",
-   "dk": "1528-1346-ND",
-   "price": "11.91",
-   "checked": "1,359 in stock (stored copy 2026-10-23)",
-   "stage": 1,
-   "ex": [
-    0,
-    0,
-    26
-   ],
-   "g_": 1.7,
-   "basis": "maker page",
-   "basisNote": "Adafruit page"
-  },
-  "haptic_motor": {
-   "n": "Haptic motor",
-   "g": "Haptic tick",
-   "pn": "ELEC013",
-   "q": 1,
-   "what": "10 mm vibration disc on the right board top beside the 6 key, under the skin, so the tick is felt through the keys.",
-   "maker": "Adafruit 1201 vibrating mini motor disc (ERM, 5 V)",
-   "made": "Adafruit",
-   "src": "10 mm across, 2.7 mm thick (Adafruit)",
-   "shop": "DigiKey.ca",
-   "dk": "1528-1177-ND",
-   "price": "2.94",
-   "checked": "2,080 in stock (2026-12-29)",
-   "stage": 1,
-   "ex": [
-    0,
-    0,
-    24
-   ],
-   "g_": 0.9,
-   "basis": "maker page",
-   "basisNote": "Adafruit page"
   },
   "controller_L": {
    "n": "Controller, left",
@@ -1341,22 +1295,6 @@
    "basis": "maker page",
    "basisNote": "Standard ISO 10642 size"
   },
-  "usbc_fix_R": {
-   "n": "Link board screws, right",
-   "g": "Fixings",
-   "pn": "HW001",
-   "q": 4,
-   "what": "Two M2 inserts in shell bosses and two M2 × 4 screws up through the USB-C link board, so a plug pushes against the shell. The board’s hole spots are guessed until one is in hand.",
-   "st": "proposed",
-   "ex": [
-    0,
-    0,
-    20
-   ],
-   "stage": 3,
-   "basis": "guessed",
-   "basisNote": "Adafruit 4090 hole positions not published in a drawing"
-  },
   "thumb_spacers_R": {
    "n": "Thumb spacer, right",
    "g": "Fixings",
@@ -1495,6 +1433,48 @@
    "stage": 3,
    "basis": "maker page",
    "basisNote": "Standard size"
+  },
+  "mute_switch_R": {
+   "n": "Mute switch",
+   "g": "Screen, light and knob",
+   "pn": "ELEC015",
+   "q": 1,
+   "what": "6 × 6 mm tactile switch on the right board top under the red mute button. Wired as one more key in the matrix (a spare spot and a diode), so no extra pin; mute by default, remappable to anything.",
+   "maker": "Omron B3F-1000 (4.3 mm, 100 gf)",
+   "made": "Omron",
+   "src": "6 × 6 × 4.3 mm, 0.25 mm travel (Omron B3F datasheet via DigiKey)",
+   "shop": "DigiKey.ca",
+   "dk": "SW400-ND",
+   "price": "0.56",
+   "checked": "40,534 in stock (2026-12-31)",
+   "stage": 1,
+   "ex": [
+    0,
+    0,
+    16
+   ],
+   "g_": 0.5,
+   "basis": "maker page",
+   "basisNote": "DigiKey listing and Omron datasheet",
+   "st": "proposed"
+  },
+  "mute_cap": {
+   "n": "Mute button",
+   "g": "Screen, light and knob",
+   "pn": "MECH007",
+   "q": 1,
+   "what": "Red printed round button, 8 mm across, 0.5 mm proud of the skin, 18 mm up and to the left of the knob on its hexagon line (owner, 2026-12-31). Its 10 mm flange sits under the skin, flat on the wall side, so it can’t turn or fall out; it drops in from inside before the board goes in.",
+   "mat": "Printed PETG, red",
+   "made": "Printed",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    40
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Our design"
   }
  },
  "notModelled": [
@@ -1544,11 +1524,6 @@
    "stick_driver_R",
    "pcb_R",
    "#3b6ea5"
-  ],
-  [
-   "haptic_motor",
-   "haptic_driver",
-   "#55595c"
   ],
   [
    "screen",

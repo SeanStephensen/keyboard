@@ -80,12 +80,14 @@ os.environ.setdefault('LIM', os.path.join(HERE, '..')); os.environ['TILT'] = str
 # screen and light spot (owner, 2026-12-30, keyboard PR 35): hexagon window centre, glass shift right, light board centre
 os.environ.setdefault('SCR', 'H'); os.environ.setdefault('POS', '28,14,1.5,35,39.3' if PITCH == '19' else '27.25,11,1.5,34.5,36.3')
 sys.path.insert(0, HERE)
+if os.environ.get('LIM_MUTE', '1') == '1': os.environ.setdefault('BKS', '1')        # Backspace with a hexagon point outwards (shape thread, scene8 BKS=1)
 import hexplan
 PLAN = {s: hexplan.plan(s, 'A', HEXACC) for s in 'LR'} if ACCENTS == 'hex' else None
 THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
 SCROLL = os.environ.get('LIM_SCROLL', 'dial2')    # trial 2026-12-31: 'dial' | 'roller' | 'touch' in the right half's inner strip, no knob bump
-MUTE = os.environ.get('LIM_MUTE', '') == '1'      # trial 2026-12-31: red mute button up-left of the knob; haptic parts out (owner offered)
+MUTE = os.environ.get('LIM_MUTE', '1') == '1'     # DEFAULT 2026-12-31 (owner traded haptics for it; look not confirmed): red mute button up-left of the knob, haptic parts out,
+                                                 # pointed Backspace, F/J line placeholder. LIM_MUTE=0 gives back the earlier design (haptics, square-sided Backspace, link board)
 HAPTIC = not MUTE                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
 
 PCB_C, BLACK, WHITE, METAL, CHIP = '#1f3d36', '#26282b', '#ecebe6', '#b8bbbd', '#34373b'
@@ -274,7 +276,7 @@ FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
 
 PRINTED = ('shell_', 'floor_', 'floor_thumb_', 'knob', 'screen_frame', 'tray_', 'cover_')
 MUTE_SPOT = (-18.8, 41.2)     # page coords: on the hexagon line up-left of the knob, 18 mm from its centre
-MUTE_LINK_Y = 5.5            # world y of the right link socket in the inner wall (clear of the controller header pins below, which end at y 1.2)
+MUTE_LINK_Y = 6.5            # world y of the right link socket in the inner wall (clear of the controller header pins below, which end at y 1.2)
 SCROLL_CUT = [None]
 def scroll_spacer_pts(cy): return [(36.5, cy+2.5), (36.5, cy-4.5)] if SCROLL == 'dial2' else [(38.5, cy+8.3), (51.0, cy-2.0)]
 LOW_Z0 = PLATE - 1.6        # encoder board = 1.6 mm break-off tab of the right board, in a floor pocket (0.7 to 2.3), so standard M2 x 3 spacers reach the main board
@@ -550,11 +552,12 @@ def build():
         if side == 'L': x0, x1 = wall-20.4-0.3, wall-0.3; s0, s1 = x1-7.5, x1+1.0
         else: x0, x1 = wall+0.3, wall+20.4+0.3; s0, s1 = x0-1.0, x0+7.5
         if side == 'R' and MUTE:     # link socket: GCT USB4085-GF-A, through-hole right-angle USB-C on the main board, in the inner wall behind the stick driver (sizes from memory: 8.94 x 7.35 x 3.26)
-            wx = main_out.bounds[0]+2.5; uy = MUTE_LINK_Y
-            M['usbc_R'] = [(box(wx-1.2, wx+7.35-1.2, uy-4.47, uy+4.47, PCB_T, PCB_T+3.26), METAL),
-                           (box(wx+1.0, wx+6.0, uy-3.6, uy+3.6, PCB_B-1.5, PCB_T), METAL)]   # pins through the board
-            tray -= box(wx-3.5, wx+0.5, uy-4.9, uy+4.9, PCB_T-0.1, PCB_T+3.6)               # opening in the inner wall
-            if SPLIT == 'shell': tray -= box(wx-1.5, wx+0.5, uy-4.9, uy+4.9, -1, PCB_T+0.1)  # it rises into place with the board: hidden groove
+            be = Compound(children=[prism(o, PCB_B, PCB_T)]).bounding_box().min.X; uy = MUTE_LINK_Y; wx = main_out.bounds[0]+2.5   # board edge, wall inside
+            M['usbc_R'] = [(box(be-2.51, be-2.51+9.17, uy-4.475, uy+4.475, PCB_T, PCB_T+3.46), METAL),
+                           (box(be+3.5, be+6.5, uy-3.0, uy+3.0, PCB_B-0.5, PCB_T), METAL),                          # 16 pins, trimmed flush
+                           (box(be+0.9, be+5.9, uy-4.8, uy-3.9, PCB_B-0.5, PCB_T) + box(be+0.9, be+5.9, uy+3.9, uy+4.8, PCB_B-0.5, PCB_T), METAL)]   # shell stakes 2.1 long
+            tray -= box(wx-3.5, be+0.5, uy-4.9, uy+4.9, PCB_T-0.1, PCB_T+3.8)               # opening in the inner wall
+            if SPLIT == 'shell': tray -= box(be-2.81, be+0.5, uy-4.9, uy+4.9, -1, PCB_T+0.1)  # it rises into place with the board: hidden groove
             mx_, my_ = Wp(*MUTE_SPOT)
             M['mute_switch_R'] = [(box(mx_-3.0, mx_+3.0, my_-3.0, my_+3.0, PCB_T, PCB_T+3.5), BLACK), (cyl(mx_, my_, PCB_T+3.5, PCB_T+4.3, 1.75), '#8a8a8a'),
                                   (cyl(mx_-3.25, my_-2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_+3.25, my_-2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_-3.25, my_+2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_+3.25, my_+2.25, PCB_B-1.5, PCB_T, 0.5), METAL)]
@@ -566,7 +569,8 @@ def build():
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
         if notch_ctl is not None: pcb -= notch_ctl
         if side == 'R' and MUTE:
-            pcb -= box(main_out.bounds[0]+2.5+1.0, main_out.bounds[0]+2.5+6.0, MUTE_LINK_Y-3.6, MUTE_LINK_Y+3.6, PCB_B-1, PCB_T+1)   # link socket pin field (drawn as one slot)
+            be_ = Compound(children=[pcb]).bounding_box().min.X
+            pcb -= box(be_+0.8, be_+6.6, MUTE_LINK_Y-4.9, MUTE_LINK_Y+4.9, PCB_B-1, PCB_T+1)   # link socket pins and stakes (drawn as one slot)
             mx_, my_ = Wp(*MUTE_SPOT)
             for ddx in (-3.25, 3.25):
                 for ddy in (-2.25, 2.25): pcb -= cyl(mx_+ddx, my_+ddy, PCB_B-1, PCB_T+1, 0.55)
@@ -608,6 +612,7 @@ def build():
                 cap -= prism(band, PCB_T+CAP_Z0-1, PCB_T+SW_FL+2.8+0.1)
             cap += R(box(-2.9, 2.9, -2.9, 2.9, PCB_T+SW_TOP+3.0, PCB_T+CAP_Z1-1.3) - box(-2.25, 2.25, -2.25, 2.25, PCB_T+SW_TOP, PCB_T+CAP_Z1-1.3))    # MX socket ring
             if math.hypot(k['x']-sx, k['y']-sy) < 16: cap -= notch
+            if MUTE and k['lab'] in ('F', 'J') and not k['thumb']: cap += R(box(-2.5, 2.5, -4.0, -3.0, PCB_T+CAP_Z1, PCB_T+CAP_Z1+0.5))   # 0.5 mm raised line (placeholder, card open)
             (tcaps if th else caps).append((TL(cap) if th else cap, {'Esc': '#2F5D4A', 'L click': '#B5653F'}.get(k['lab'], CAPC)))   # accents: pine Escape, clay left click (owner)
         M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
         if tilted: M[f'thumb_switches_{side}'] = tsw; M[f'thumb_sockets_{side}'] = tsk; M[f'thumb_keycaps_{side}'] = tcaps
