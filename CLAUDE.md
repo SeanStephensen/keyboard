@@ -13,8 +13,8 @@ Personal use, a product is not ruled out after prototypes. A split, semi-stagger
 - Stage: 2 Concept (studio PROCESS.md)
 - Last gate passed: SRR (approved 2026-12-21, docs/reviews/SRR.md)
 - Next step (2026-12-21): concept review with 2–4 alternate concepts and option pricing against the CAD ~250 target. It must show: screen trade study (memory LCD, e-ink, colour LCD), arrows two ways, scrolling and control options (knob-joystick, touch case, thumbwheel, touch strip, magnets, lights), then printable paper layouts in early January for stagger and mouse buttons.
-- **Before any order** (owner, 2026-12-28): a 3D design review page approved by the owner (studio PROCESS.md, "3D design review"). For the PCB order to go in by about 20 January, the page should be ready by about 15 January (Claude's estimate). Applies to early pointing-stick and switch samples too: no waiver for the sticks (owner, 2026-12-29).
-- Schedule risks (aggressive plan): paper layout test must land in early January; Chinese New Year 2027 (holiday 5–13 Feb) stalls Chinese PCB fabs from about late January, so the PCB order should go in by about 20 January or TRR slips to March; order a trackpoint module and switch sampler early as risk-reduction parts
+- **Before any order** (owner, 2026-12-28): a 3D design review page approved by the owner (studio PROCESS.md, "3D design review"). **All ordering is on hold until the owner says go (2026-12-31)**; the January order dates no longer hold and new ones come from the owner. Applies to early pointing-stick and switch samples too: no waiver for the sticks (owner, 2026-12-29).
+- Schedule: ordering on hold until the owner's go-ahead (2026-12-31). When dates are set, remember Chinese New Year (2027 holiday 5–13 Feb) stalls Chinese PCB fabs. Switches settled (silent linear, no sampler)
 - Budget: Rev A about CAD 450 landed, screen and both pointing sticks kept, tools not counted (owner, 2026-12-26; replaces CAD 400). Estimate CAD 405–475; running total and staged order in `bom/`. No factory assembly: easy through-hole parts for a first-time solderer. Wood case revisited after Rev A.
 
 ## Key decisions (details in docs/decisions.md)
@@ -26,9 +26,9 @@ Search `docs/decisions.md` before asking the owner anything, and log every answe
 
 ## Lessons to apply (from other products)
 - **Nothing is designed around a part until it's confirmed we can buy it** (from Vak, 2026-12-26; studio PROCESS.md "Component review"). Before the case and PCB are drawn, review with the owner: the key switch first, then the keycaps, the pointing-stick module and the knob encoder. Flag anything from China, with a shipping charge, or oddball, each with an easier alternative. The screen is now the 1.28 in LS013B7DH03 (2026-12-30), stock and price checked at DigiKey.ca.
-- **The January order list is a draft until every line is exact and checked** (from Vak, 2026-12-26). Most lines of the draft Rev A list are still estimates or have no part number.
+- **The Rev A order list is a draft until every line is exact and checked** (from Vak, 2026-12-26). Most lines of the draft Rev A list are still estimates or have no part number.
 - **DigiKey.ca or Amazon.ca before AliExpress** (from Vak, 2026-12-26). The keycaps line still names AliExpress first.
-- **Before the January PDR, check every key part again on the supplier's page** (from Vak, 2026-12-26): stock, lifecycle, and price with shipping, since the CAD 400 limit is landed cost.
+- **Before PDR, check every key part again on the supplier's page** (from Vak, 2026-12-26): stock, lifecycle, and price with shipping, since the CAD 400 limit is landed cost.
 - **Real part sizes in the CAD before the owner approves the case shape** (from Vak, 2026-12-26): switches, caps, stick module, screen, knob, and the sloped thumb caps.
 - **Fit check before the case shape is approved** (from Vak, 2026-12-28; studio PROCESS.md "Fit check"): every size with its source, guesses named, and each part able to go in, in build order. Likely tight spots: the pointing-stick module under the keys, the screen and its ribbon, the knob encoder, and the USB-C socket at the case edge.
 

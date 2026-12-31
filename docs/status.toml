@@ -28,10 +28,9 @@ done = false
 text = "Owner approves PDR"
 done = false
 
-# Aggressive plan (owner, 2026-12-19): parts ordered in January 2027
+# Ordering on hold until the owner's go-ahead (2026-12-31): the January order plan no longer holds.
+# Gates after PDR wait for new dates from the owner.
 [targets]
 SRR = "2027-01"  # passed early, 2026-12-21
 PDR = "2027-01"
-CDR = "2027-01"
-TRR = "2027-02"
-MRR = "2027-04"
+# CDR, TRR, MRR: on hold, dates from the owner
