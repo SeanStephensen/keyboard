@@ -260,7 +260,7 @@ def _keyfree(h):
                     mag=[(-3.5, -3.5), (-88.0, 56.0)])       # foot magnets: inner back (under the 5 key), outer front
     if SCROLL == 'dial2':    # knob down by N and the thumb keys (2026-12-31 later): link socket and haptic driver move up the strip
         return dict(ctl=(-13.1, 14.0, 'v', None), ctl_flip=True, link=(-12.0, 44.0, 'h', 'inner'), sdrv=(-12.5, 20.5), sdrv_top=True,
-                    hap=(-9.3, 41.8), mot=(-14.5, 2.0), scroll=(-8.8, 57.8), mag=[(-15.7, -7.0), (112.0, 56.0)])
+                    hap=(-9.3, 41.8), mot=(-14.5, 2.0), scroll=(-9.8, 56.8), mag=[(-15.7, -7.0), (112.0, 56.0)])
     if SCROLL != 'knob':     # strip trial: scroll part beside H and N; controller up beside 6 and Y, USB end towards the typist
         return dict(ctl=(-13.1, 14.0, 'v', None), ctl_flip=True, link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 20.5), sdrv_top=True,
                     hap=(-9.1, 58.4), mot=(-14.5, 2.0), scroll=(-13.7, 43.0), mag=[(-15.7, -7.0), (112.0, 56.0)])
@@ -281,7 +281,7 @@ def scroll_parts(M, cover, c):
     cx, cy = c
     lz0, lz1 = LOW_Z0, LOW_Z0 + 1.0
     if SCROLL in ('dial', 'roller', 'dial2'):
-        lb = box(33.5, 54.5, cy-7.0, cy+7.2, lz0, lz1) if SCROLL == 'dial2' else box(33.5, 53.3, cy-6.3, cy+11.0, lz0, lz1)
+        lb = box(33.5, 54.5, cy-7.0, cy+6.0, lz0, lz1) if SCROLL == 'dial2' else box(33.5, 53.3, cy-6.3, cy+11.0, lz0, lz1)
         sp_pts = scroll_spacer_pts(cy)
         for px, py in sp_pts: lb -= cyl(px, py, lz0-1, lz1+1, 1.1)
         M['scroll_board_R'] = [(lb, '#1f5130')]
