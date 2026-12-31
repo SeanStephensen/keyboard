@@ -1,0 +1,459 @@
+[
+ {
+  "title": "Solder the diodes",
+  "bench": true,
+  "adds": [
+   "pcb_L",
+   "pcb_R",
+   "diodes_L",
+   "diodes_R",
+   "thumb_board_L",
+   "thumb_board_R"
+  ],
+  "fixed": [
+   "pcb_L",
+   "pcb_R",
+   "thumb_board_L",
+   "thumb_board_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Lay each board top side down. Bend each 1N4148 diode’s legs to 7.6 mm, push it in from the underside with the black band towards the square pad, solder on the top and trim the legs flush. 28 per half, thumb tabs included. Snap off each thumb tab only after testing.",
+  "tools": "Soldering iron, solder, flush cutters, bending gauge (printed)",
+  "check": "Every band faces the same way as the drawing on the board. No leg sticks up more than 1 mm on the top side.",
+  "dirs": {
+   "thumb_board_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_board_R": [
+    0,
+    -0.2588,
+    0.9659
+   ]
+  }
+ },
+ {
+  "title": "Solder the hot-swap sockets",
+  "bench": true,
+  "adds": [
+   "sockets_L",
+   "sockets_R",
+   "thumb_sockets_L",
+   "thumb_sockets_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 10,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Sockets go on the underside, one per key (the thumb ones face the other way). Tin one pad, hold the socket flat with tweezers and reflow it, then solder the second pad.",
+  "tools": "Soldering iron, tweezers",
+  "check": "Each socket sits flat and doesn’t rock. 28 per half.",
+  "dirs": {
+   "thumb_sockets_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_sockets_R": [
+    0,
+    -0.2588,
+    0.9659
+   ]
+  }
+ },
+ {
+  "title": "Solder the controllers",
+  "bench": true,
+  "adds": [
+   "controller_L",
+   "controller_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   0.6,
+   -1,
+   -0.9
+  ],
+  "do": "Each Adafruit KB2040 goes on two rows of 2.5 mm headers on the underside, parts facing up, its USB-C end in the notch. Solder the headers from the top and trim the tails flush. Flash the firmware now, while the boot button can still be reached.",
+  "tools": "Soldering iron, flux pen",
+  "check": "USB port flush with the board edge. Plug it into the computer: it shows up as a drive (RPI-RP2)."
+ },
+ {
+  "title": "Fit the knob, screen connector and haptic motor",
+  "bench": true,
+  "adds": [
+   "encoder",
+   "zif",
+   "haptic_motor"
+  ],
+  "dirs": {
+   "encoder": [
+    0,
+    0,
+    -1
+   ],
+   "zif": [
+    0,
+    0,
+    -1
+   ],
+   "haptic_motor": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   1,
+   -1.2,
+   0.8
+  ],
+  "do": "Right board: encoder in from the top, solder its pins and tabs underneath, and stick the motor disc to the top near the thumbs. Left board: solder the screen connector board to its pads on the top.",
+  "tools": "Soldering iron",
+  "check": "Encoder sits flat. Light points straight up. Adapter connector latch opens. Haptic driver pins all soldered."
+ },
+ {
+  "title": "Prepare the top shells",
+  "adds": [
+   "shell_L",
+   "shell_R",
+   "skin_inserts_L",
+   "skin_inserts_R",
+   "light_board",
+   "usbc_L",
+   "usbc_R",
+   "usbc_fix_L",
+   "usbc_fix_R"
+  ],
+  "fixed": [
+   "shell_L",
+   "shell_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 12,
+  "view": [
+   0.7,
+   -1,
+   -0.9
+  ],
+  "tools": "Soldering iron with insert tip, small screwdriver",
+  "dirs": {
+   "usbc_L": [
+    1,
+    0,
+    0
+   ],
+   "usbc_R": [
+    -1,
+    0,
+    0
+   ],
+   "usbc_fix_L": [
+    0,
+    0,
+    1
+   ],
+   "usbc_fix_R": [
+    0,
+    0,
+    1
+   ]
+  },
+  "do": "Lay each shell top face down. Press an M2 insert into each of the two skin posts. Left: clip the light disc onto its two pegs. Slide each USB-C link board outwards until its socket sits in the wall window and screw it up into its two shell bosses (M2 × 4), so a plug pushes against the shell, not the board.",
+  "check": "Sockets sit square in the windows; light disc can’t rattle."
+ },
+ {
+  "title": "Spacers, screen and top boards on the main boards",
+  "adds": [
+   "spacers_L",
+   "spacers_R",
+   "screws_L",
+   "screws_R",
+   "screen",
+   "stick_driver_R",
+   "host_usbc",
+   "screen_frame",
+   "thumb_spacers_L",
+   "thumb_spacers_R",
+   "thumb_screws_L",
+   "thumb_screws_R"
+  ],
+  "bench": true,
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 10,
+  "view": [
+   0.6,
+   -1,
+   0.9
+  ],
+  "tools": "Small screwdriver, 5.5 mm nut driver",
+  "dirs": {
+   "spacers_L": [
+    0,
+    0,
+    1
+   ],
+   "spacers_R": [
+    0,
+    0,
+    1
+   ],
+   "thumb_spacers_L": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_spacers_R": [
+    0,
+    -0.2588,
+    0.9659
+   ],
+   "thumb_screws_L": [
+    0,
+    0.2588,
+    -0.9659
+   ],
+   "thumb_screws_R": [
+    0,
+    0.2588,
+    -0.9659
+   ]
+  },
+  "do": "Screw a brass M2 × 3 spacer under each post hole with an M2 × 3 low-head screw from the top, two on each thumb tab too. Left: press the screen frame’s two pegs through the board and melt them underneath, set the glass in the frame and latch its cable. Right: stand the stick driver on the board top. Left: screw the computer USB-C board to the board top on two 2 mm nylon spacers."
+ },
+ {
+  "title": "Board into the shell",
+  "moves": [
+   "pcb_L",
+   "pcb_R",
+   "diodes_L",
+   "diodes_R",
+   "sockets_L",
+   "sockets_R",
+   "encoder",
+   "haptic_motor",
+   "controller_L",
+   "controller_R",
+   "zif",
+   "spacers_L",
+   "spacers_R",
+   "screws_L",
+   "screws_R",
+   "screen",
+   "stick_driver_R",
+   "host_usbc",
+   "screen_frame"
+  ],
+  "adds": [
+   "skin_screws_L",
+   "skin_screws_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 15,
+  "view": [
+   0.7,
+   -1,
+   -0.9
+  ],
+  "tools": "Small screwdriver, soldering iron",
+  "do": "Solder the USB-C, light and thumb wires to their pads with slack. Lower each board into its upside-down shell, encoder bushing through its hole, screen glass into its window, the computer socket up the groove inside the back wall. Two M2 × 5 screws from the board underside into the skin posts."
+ },
+ {
+  "title": "Thumb tabs into the bent part",
+  "moves": [
+   "thumb_board_L",
+   "thumb_board_R",
+   "thumb_sockets_L",
+   "thumb_sockets_R",
+   "thumb_spacers_L",
+   "thumb_spacers_R",
+   "thumb_screws_L",
+   "thumb_screws_R"
+  ],
+  "adds": [],
+  "dir": [
+   0,
+   -0.2588,
+   0.9659
+  ],
+  "dist": 12,
+  "view": [
+   0.3,
+   -1,
+   -0.7
+  ],
+  "tools": "None",
+  "do": "Snap off each thumb tab (after testing it on the main board) and set it into the bent part square to its own surface, not straight up: the front wall leans over its edge. Its five wires stay soldered to the main board."
+ },
+ {
+  "title": "Floor plates in",
+  "adds": [
+   "floor_L",
+   "floor_R",
+   "floor_thumb_L",
+   "floor_thumb_R",
+   "magsafe_L",
+   "magsafe_R",
+   "foot_magnets_L",
+   "foot_magnets_R",
+   "stick_L",
+   "stick_R",
+   "stick_driver_L",
+   "haptic_driver",
+   "floor_screws_L",
+   "floor_screws_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 14,
+  "view": [
+   0.7,
+   -1,
+   -0.9
+  ],
+  "tools": "Glue (CA or epoxy), double-sided tape, small screwdriver",
+  "do": "On the bench: glue the MagSafe ring into its pocket and a disc magnet into each foot pocket (check the poles with the foot first), screw the 4 mm extension onto each stick and set each sensor in its pocket on a dot of tape; left driver board and right haptic driver on the floor. Plug the stick cables and solder the haptic wires. Lift each main plate into the walls so the stick rises through the board hole, and fix it with M2 × 4 countersunk screws into the spacers.",
+  "check": "Foot snaps to both spots; ring holds the stand; stick moves the pointer."
+ },
+ {
+  "title": "Thumb floor plates",
+  "moves": [
+   "floor_thumb_L",
+   "floor_thumb_R"
+  ],
+  "adds": [
+   "thumb_floor_screws_L",
+   "thumb_floor_screws_R"
+  ],
+  "dir": [
+   0,
+   -0.2588,
+   0.9659
+  ],
+  "dist": 12,
+  "view": [
+   0.3,
+   -1,
+   -0.7
+  ],
+  "tools": "None",
+  "do": "Push each thumb plate into the bent part until it meets the main plate under the bend, and fix it with two M2 × 4 countersunk screws into the thumb spacers."
+ },
+ {
+  "title": "Press in the switches",
+  "adds": [
+   "switches_L",
+   "switches_R",
+   "thumb_switches_L",
+   "thumb_switches_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 12,
+  "view": [
+   1,
+   -1.4,
+   0.9
+  ],
+  "do": "Press each switch straight down into its socket, supporting the board from below at that key.",
+  "tools": "None",
+  "check": "Every switch clicks in flat. Test each key in the firmware tester.",
+  "dirs": {
+   "thumb_switches_L": [
+    0,
+    0.2588,
+    -0.9659
+   ],
+   "thumb_switches_R": [
+    0,
+    0.2588,
+    -0.9659
+   ]
+  }
+ },
+ {
+  "title": "Keycaps, stick caps and knob",
+  "adds": [
+   "keycaps_L",
+   "keycaps_R",
+   "stick_cap_L",
+   "stick_cap_R",
+   "knob",
+   "thumb_keycaps_L",
+   "thumb_keycaps_R"
+  ],
+  "dir": [
+   0,
+   0,
+   -1
+  ],
+  "dist": 12,
+  "view": [
+   1,
+   -1.4,
+   0.9
+  ],
+  "do": "Press on the keycaps; the four around each stick have a cut-out and go in their marked places. Push the black caps onto the sticks and the knob onto its cut shaft.",
+  "tools": "None",
+  "check": "No keycap touches a stick cap when pressed. Knob turns and clicks.",
+  "dirs": {
+   "thumb_keycaps_L": [
+    0,
+    0.2588,
+    -0.9659
+   ],
+   "thumb_keycaps_R": [
+    0,
+    0.2588,
+    -0.9659
+   ]
+  }
+ }
+]

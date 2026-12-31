@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lim design review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e1f1d);--ink:light-dark(#1e1f1d,#efeee9);--soft:light-dark(#63655f,#aaaaa3);--line:light-dark(#d9dad6,#40413d);--stage:light-dark(#e9ecec,#2b2d2b);--panel:light-dark(#f5f6f5,#282a27);--acc:light-dark(#2f5d4a,#9cc4b0);--accink:light-dark(#fff,#16201b);--warn:light-dark(#9a3f1c,#f0a37f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 410px;overflow:hidden}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;padding:10px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0}h2{font-size:18px;line-height:1.3;margin:0 0 6px}h3{font-size:15px;margin:20px 0 4px}
+p{margin:0 0 10px}small,.s{font-size:14px;color:var(--soft)}
+#left{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+#stage{position:relative;flex:1;background:var(--stage);min-height:0}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+#tip{position:absolute;left:14px;top:12px;font-size:14px;pointer-events:none;max-width:70%}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+#views{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+#bar{display:flex;flex-wrap:wrap;gap:8px 22px;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+.f{display:flex;align-items:center;gap:8px;font-size:15px}
+input[type=range]{width:130px;height:44px;accent-color:var(--acc)}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:5px;cursor:pointer}
+button[aria-pressed=true],button[aria-selected=true],.go{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:5px 0 0 5px;margin:0}.seg button:last-child{border-radius:0 5px 5px 0}
+#side{display:flex;flex-direction:column;min-height:0}
+[role=tablist]{display:flex;border-bottom:1px solid var(--line)}[role=tablist] button{flex:1;border:0;border-radius:0;min-height:46px;padding:4px}
+#scroll{overflow:auto;flex:1;padding:16px 18px 30px}
+#card{border:1px solid var(--acc);border-radius:6px;padding:14px;margin-bottom:18px;background:var(--panel)}
+dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:15px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+a{color:var(--acc)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.warn{color:var(--warn)}
+.li{display:flex;align-items:center;border-top:1px solid var(--line)}.li .nm{flex:1;border:0;background:none;text-align:left;padding:6px 4px;min-height:44px}.li .nm[aria-pressed=true]{font-weight:bold;color:var(--acc);background:none}
+.li .ey{border:0;background:none;color:var(--soft);font-size:14px;min-height:44px;padding:4px 6px}
+.off .nm{opacity:.45}
+.pb{border-top:1px solid var(--line);padding:14px 0}.pb h3{margin:0 0 4px}
+.pb .st{font-size:14px;font-weight:bold}
+ol.steps{padding:0;margin:18px 0 0;list-style:none}ol.steps button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;min-height:44px}ol.steps button[aria-current]{font-weight:bold;color:var(--acc)}
+ul{padding-left:20px;margin:6px 0 12px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ html,body{height:auto}body{display:block;overflow:visible}
+ header{padding:8px 14px}
+ #left{position:sticky;top:0;z-index:2;border:0;background:var(--bg);border-bottom:1px solid var(--line)}
+ #stage{flex:none;height:44vh;height:44svh}
+ #bar{padding:4px 12px;gap:4px 14px;flex-wrap:nowrap;overflow-x:auto}#bar>*{flex:none}
+ input[type=range]{width:110px}
+ #side{display:block}#scroll{overflow:visible;padding:14px}
+ #views button{padding:4px 9px}
+}
+table.nt{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 12px}table.nt th,table.nt td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+</head><body>
+<header><h1>Lim design review</h1><small id="rev">Review model 1, 29 December 2026. Nothing has been ordered.</small></header>
+<div id="left">
+ <div id="stage"><canvas id="c" tabindex="0" aria-label="3D model of the keyboard. Drag to turn, pinch or scroll to zoom, tap a part for its details."></canvas>
+  <div id="tip" class="s">Drag to turn, scroll or pinch to zoom. Click a part for its details.</div>
+  <div id="views" role="group" aria-label="View from"><button data-v="1,-1.5,.8">Angle</button><button data-v="0,-0.001,1">Top</button><button data-v="0,-1,0.15">Front</button><button data-v="1,0,0.15">Side</button></div>
+  <div id="load">Loading the 3D model&hellip;</div></div>
+ <div id="bar">
+  <div class="f"><span id="sp">Spacing</span><div class="seg" role="group" aria-labelledby="sp"><button data-s="19" aria-pressed="true">19 mm</button><button data-s="18x17" aria-pressed="false">18 &times; 17</button></div></div>
+  <label class="f">Explode<input type="range" id="ex" min="0" max="100" value="0"></label>
+  <div class="f"><span id="sl">Slice</span><div class="seg" role="group" aria-labelledby="sl"><button data-ax="" aria-pressed="true">Off</button><button data-ax="x" aria-pressed="false">Side</button><button data-ax="y" aria-pressed="false">Front</button><button data-ax="z" aria-pressed="false">Top</button></div>
+  <input type="range" id="cut" min="0" max="1000" value="500" aria-label="Slice position" disabled><button id="flip" disabled>Flip</button></div>
+  <button id="see" aria-pressed="false">See inside</button><button id="wire" aria-pressed="false">Wiring</button><button id="reset">Reset</button>
+ </div>
+</div>
+<div id="side">
+ <div role="tablist"><button role="tab" id="t-problems" aria-selected="true">Problems</button><button role="tab" id="t-parts" aria-selected="false">Parts</button><button role="tab" id="t-assembly" aria-selected="false">Assembly</button></div>
+ <div id="scroll"><div id="card" hidden></div><div id="body"></div></div>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
