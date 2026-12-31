@@ -85,7 +85,8 @@ PLAN = {s: hexplan.plan(s, 'A', HEXACC) for s in 'LR'} if ACCENTS == 'hex' else 
 THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
 SCROLL = os.environ.get('LIM_SCROLL', 'dial2')    # trial 2026-12-31: 'dial' | 'roller' | 'touch' in the right half's inner strip, no knob bump
-HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
+MUTE = os.environ.get('LIM_MUTE', '') == '1'      # trial 2026-12-31: red mute button up-left of the knob; haptic parts out (owner offered)
+HAPTIC = not MUTE                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
 
 PCB_C, BLACK, WHITE, METAL, CHIP = '#1f3d36', '#26282b', '#ecebe6', '#b8bbbd', '#34373b'
 CASE_C, COVER_C, CAPC, ACC = '#d8d4c8', '#cbc6b8', '#f3f1ea', '#c7d3cf'
@@ -272,6 +273,8 @@ PLATE = 2.3                                    # floor plate thickness in the sh
 FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
 
 PRINTED = ('shell_', 'floor_', 'floor_thumb_', 'knob', 'screen_frame', 'tray_', 'cover_')
+MUTE_SPOT = (-18.8, 41.2)     # page coords: on the hexagon line up-left of the knob, 18 mm from its centre
+MUTE_LINK_Y = 5.5            # world y of the right link socket in the inner wall (clear of the controller header pins below, which end at y 1.2)
 SCROLL_CUT = [None]
 def scroll_spacer_pts(cy): return [(36.5, cy+2.5), (36.5, cy-4.5)] if SCROLL == 'dial2' else [(38.5, cy+8.3), (51.0, cy-2.0)]
 LOW_Z0 = PLATE - 1.6        # encoder board = 1.6 mm break-off tab of the right board, in a floor pocket (0.7 to 2.3), so standard M2 x 3 spacers reach the main board
@@ -303,7 +306,13 @@ def scroll_parts(M, cover, c):
         hp = SPoly([(cx + af/math.sqrt(3)*math.cos(math.radians(90+60*i)), cy + af/math.sqrt(3)*math.sin(math.radians(90+60*i))) for i in range(6)])
         hp = hp.buffer(-1.2, join_style=1).buffer(1.2, join_style=1) if SCROLL == 'dial2' else hp
         hx = prism(hp, k0, k1)
-        if SCROLL == 'dial2': cover -= cyl(cx, cy, COVER_Z1-0.6, COVER_Z1+1, 10.2)   # 0.6 mm round well under the knob (clears its points at any angle): 1.1 mm under it, 0.6 left when pushed (0.5 click)
+        if SCROLL == 'dial2': cover -= cyl(cx, cy, COVER_Z1-0.6, COVER_Z1+1, 10.2)
+        if MUTE:      # red printed cap, 8 mm, 0.5 mm proud; a flange under the skin keeps it in; rests on the switch plunger
+            mx_, my_ = cx + (-18.8 - -9.8), cy - (41.2 - 56.8)
+            cover -= cyl(mx_, my_, COVER_Z0-1, COVER_Z1+1, 4.25)
+            pz = PCB_T+4.3
+            M['mute_cap'] = [((cyl(mx_, my_, pz, pz+0.6, 5.0) & box(mx_-4.0, mx_+6, my_-6, my_+6, pz-1, pz+1)) +   # flange flat on the wall side, also stops it turning
+                           cyl(mx_, my_, pz+0.6, COVER_Z1+0.5, 4.0), '#B5523B')]   # 0.6 mm round well under the knob (clears its points at any angle): 1.1 mm under it, 0.6 left when pushed (0.5 click)
         M['knob'] = [(hx - cyl(cx, cy, k0-1, k1-1.2, 3.05) - cyl(cx, cy, k0-1, k0+1.0, 4.4), '#3a3c3f')]
     if SCROLL == 'roller':
         ax = lz1 + 9.0                           # axle height above the encoder board (guessed for EC10E1220501)
@@ -385,6 +394,9 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
             b = q.bounding_box()
             if b.max.Z > PCB_T + 0.05 and b.min.Z < COVER_Z0: blocked.append(sbox(b.min.X, b.min.Y, b.max.X, b.max.Y))
     for px, py in posts: blocked.append(SPoint(px, py).buffer(3.5))
+    if MUTE and f'controller_{side}' in M:     # the post screw comes up from under the board: keep it off the controller
+        for q, _ in M[f'controller_{side}']:
+            b = q.bounding_box(); blocked.append(sbox(b.min.X, b.min.Y, b.max.X, b.max.Y))
     skin_solid = main_out.buffer(-2.5).intersection(outline(h).buffer(-1.0))
     solid_top = Compound(children=[cover]).bounding_box()
     free = skin_solid.difference(unary_union(blocked).buffer(3.0))
@@ -431,7 +443,7 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
         M['screen_frame'] = [(fr, COVER_C)]
         shell -= prism(glass.buffer(1.6, join_style=2).difference(keep_out), PCB_T, COVER_Z0+0.01)   # room for the frame under the skin
     # -- link boards: two bosses from the skin, M2 screws up through the board's holes (hole spots guessed)
-    for q, _ in M[f'usbc_{side}'][:1]:
+    for q, _ in (M[f'usbc_{side}'][:1] if not (side == 'R' and MUTE) else []):
         b = q.bounding_box(); inner_end = b.max.X - 2.5 if side == 'R' else b.min.X + 2.5
         for yy in (b.min.Y + 2.6, b.max.Y - 2.6):
             shell += cyl(inner_end, yy, b.max.Z + 0.05, COVER_Z0 + 0.01, 2.2) - cyl(inner_end, yy, b.max.Z, b.max.Z + 3.1, 1.6)
@@ -439,7 +451,7 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
             extra.append(('scr', cyl(inner_end, yy, b.min.Z - 1.0, b.min.Z, 1.75) + cyl(inner_end, yy, b.min.Z, b.max.Z + 2.6, 0.95)))
             pcbm -= cyl(inner_end, yy, PCB_B - 1, PCB_T + 1, 2.2)        # clearance for the screw head
             ub = M[f'usbc_{side}']; ub[0] = (ub[0][0] - cyl(inner_end, yy, b.min.Z - 1, b.max.Z + 1, 1.1), ub[0][1])
-    M[f'usbc_fix_{side}'] = [(g, GOLD if k == 'ins' else '#6f7478') for k, g in extra]
+    if extra: M[f'usbc_fix_{side}'] = [(g, GOLD if k == 'ins' else '#6f7478') for k, g in extra]
     # -- thumb tab and plate: two brass spacers between them, and two ribs from the skin pressing on the tab
     th = [k for k in h['keys'] if k['thumb']]
     zone = unary_union([srect(k['x'], k['y'], 18.5, 18.5, k['rot']) for k in th])
@@ -537,12 +549,27 @@ def build():
         wall = (main_out.bounds[2]-2.5) if side == 'L' else (main_out.bounds[0]+2.5)
         if side == 'L': x0, x1 = wall-20.4-0.3, wall-0.3; s0, s1 = x1-7.5, x1+1.0
         else: x0, x1 = wall+0.3, wall+20.4+0.3; s0, s1 = x0-1.0, x0+7.5
-        M[f'usbc_{side}'] = [(box(x0, x1, Y-7.1, Y+7.1, PCB_T+0.3, PCB_T+1.9), '#222'), (box(s0, s1, Y-4.5, Y+4.5, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
-        link_cut = box(min(s0, s1)-(0 if side == 'L' else 6), max(s0, s1)+(6 if side == 'L' else 0), Y-4.9, Y+4.9, PCB_T+2.0, PCB_T+1.9+3.9)
-        tray -= link_cut
+        if side == 'R' and MUTE:     # link socket: GCT USB4085-GF-A, through-hole right-angle USB-C on the main board, in the inner wall behind the stick driver (sizes from memory: 8.94 x 7.35 x 3.26)
+            wx = main_out.bounds[0]+2.5; uy = MUTE_LINK_Y
+            M['usbc_R'] = [(box(wx-1.2, wx+7.35-1.2, uy-4.47, uy+4.47, PCB_T, PCB_T+3.26), METAL),
+                           (box(wx+1.0, wx+6.0, uy-3.6, uy+3.6, PCB_B-1.5, PCB_T), METAL)]   # pins through the board
+            tray -= box(wx-3.5, wx+0.5, uy-4.9, uy+4.9, PCB_T-0.1, PCB_T+3.6)               # opening in the inner wall
+            if SPLIT == 'shell': tray -= box(wx-1.5, wx+0.5, uy-4.9, uy+4.9, -1, PCB_T+0.1)  # it rises into place with the board: hidden groove
+            mx_, my_ = Wp(*MUTE_SPOT)
+            M['mute_switch_R'] = [(box(mx_-3.0, mx_+3.0, my_-3.0, my_+3.0, PCB_T, PCB_T+3.5), BLACK), (cyl(mx_, my_, PCB_T+3.5, PCB_T+4.3, 1.75), '#8a8a8a'),
+                                  (cyl(mx_-3.25, my_-2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_+3.25, my_-2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_-3.25, my_+2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_+3.25, my_+2.25, PCB_B-1.5, PCB_T, 0.5), METAL)]
+        else:
+            M[f'usbc_{side}'] = [(box(x0, x1, Y-7.1, Y+7.1, PCB_T+0.3, PCB_T+1.9), '#222'), (box(s0, s1, Y-4.5, Y+4.5, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
+            link_cut = box(min(s0, s1)-(0 if side == 'L' else 6), max(s0, s1)+(6 if side == 'L' else 0), Y-4.9, Y+4.9, PCB_T+2.0, PCB_T+1.9+3.9)
+            tray -= link_cut
         # ---- board ---------------------------------------------------------------------------
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
         if notch_ctl is not None: pcb -= notch_ctl
+        if side == 'R' and MUTE:
+            pcb -= box(main_out.bounds[0]+2.5+1.0, main_out.bounds[0]+2.5+6.0, MUTE_LINK_Y-3.6, MUTE_LINK_Y+3.6, PCB_B-1, PCB_T+1)   # link socket pin field (drawn as one slot)
+            mx_, my_ = Wp(*MUTE_SPOT)
+            for ddx in (-3.25, 3.25):
+                for ddy in (-2.25, 2.25): pcb -= cyl(mx_+ddx, my_+ddy, PCB_B-1, PCB_T+1, 0.55)
         if side == 'R' and SCROLL in ('dial', 'roller', 'dial2'):
             scx, scy = Wp(*spots['scroll'])
             if SCROLL == 'dial': pcb -= box(scx-7.0, scx+7.0, scy-6.3, scy+6.3, PCB_B-1, PCB_T+1)
