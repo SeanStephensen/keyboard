@@ -84,6 +84,7 @@ import hexplan
 PLAN = {s: hexplan.plan(s, 'A', HEXACC) for s in 'LR'} if ACCENTS == 'hex' else None
 THUMB_FLOOR = 1.2      # printed floor under the thumb sockets
 KNOB_R, KNOB_H = 10.5, 8.0
+SCROLL = os.environ.get('LIM_SCROLL', 'knob')    # trial 2026-12-31: 'dial' | 'roller' | 'touch' in the right half's inner strip, no knob bump
 HAPTIC = True                                        # owner 2026-12-29: the haptic tick is fitted in Rev A
 
 PCB_C, BLACK, WHITE, METAL, CHIP = '#1f3d36', '#26282b', '#ecebe6', '#b8bbbd', '#34373b'
@@ -124,6 +125,7 @@ def half(side):
     for i, k in enumerate(keys[:24]): k['col'], k['row'] = divmod(i, 4)
     sx, sy = W(*lay['spots']['C'])
     knob = W(*P_['knob']) if P_['knob'] else None
+    if side == 'R' and SCROLL != 'knob': knob = None
     # "bend": the case top bends THUMB_TILT degrees, 30 mm radius, centred 1.6 mm past the bottom row's cap edge; the thumb
     # plane turns about the bend's virtual sharp on the case top surface (the tray wall top here)
     yb = -(3*G.P[1]+G.KH/2+1.6); tilt = dict(fold=yb, pivot=yb, pz=COVER_Z1, deg=THUMB_TILT)
@@ -131,7 +133,10 @@ def half(side):
     if P_['pan']:
         (wx, wy), glass, win = P_['pan']; scr = dict(window=Wg(win), glass=Wg(glass))
     light = W(*P_['light']) if P_['light'] else None
-    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), knob=knob, tilt=tilt, case=Wg(case_p).buffer(0), scr=scr, light=light)
+    case = Wg(case_p).buffer(0)
+    if side == 'R' and SCROLL != 'knob':      # the knob bump goes: back edge straight at the level of the rest
+        case = case.intersection(sbox(-500, -500, 500, 14.55)).buffer(-2, join_style=1).buffer(2, join_style=1)
+    return dict(side=side, m=m, ox=ox, keys=keys, stick=(sx, sy), knob=knob, tilt=tilt, case=case, scr=scr, light=light)
 
 def outline(h):
     """Shapely outline of the main board: the case inside, minus 1 mm, up to the fold (the thumb boards are separate)."""
@@ -209,6 +214,7 @@ def keyfree(h):
     sc = lambda p: (p[0]*G.P[0]/19.05, p[1]*G.P[1]/19.05)
     for k, v in d.items():
         if k in ('ctl', 'link'): d[k] = sc(v[:2])+tuple(v[2:])
+        elif k == 'ctl_flip': continue
         elif k == 'mag': d[k] = [sc(p) for p in v]
         elif isinstance(v, tuple): d[k] = sc(v)
     if PITCH != '19':   # 18 x 17 is tighter: these spots are set by hand, not scaled
@@ -252,12 +258,64 @@ def _keyfree(h):
                     link=(36.5, 58.6, 'h', 'inner'),        # on top under the skin, socket in the inner wall
                     sdrv=(31.5, 36.2),                       # stick driver on the floor under the board
                     mag=[(-3.5, -3.5), (-88.0, 56.0)])       # foot magnets: inner back (under the 5 key), outer front
+    if SCROLL != 'knob':     # strip trial: scroll part beside H and N; controller up beside 6 and Y, USB end towards the typist
+        return dict(ctl=(-13.1, 14.0, 'v', None), ctl_flip=True, link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 20.5), sdrv_top=True,
+                    hap=(-9.1, 58.4), mot=(-14.5, 2.0), scroll=(-13.7, 43.0), mag=[(-15.7, -7.0), (112.0, 56.0)])
     return dict(ctl=(-13.1, 30.0, 'v', None), link=(-12.0, 57.6, 'h', 'inner'), sdrv=(-12.5, 23.5), sdrv_top=True, hap=(-9.1, 58.4), mot=(-11.0, 42.0),
                 mag=[(-15.7, -3.5), (112.0, 47.0)])
 
 SPLIT = os.environ.get('LIM_SPLIT', 'shell')   # 'shell' (proposed 2026-12-30): top shell + flat floor plates; 'tray': floor tray + skin
 PLATE = 2.3                                    # floor plate thickness in the shell split: flat inside, so it prints outside face up
 FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
+
+SCROLL_CUT = [None]
+def scroll_spacer_pts(cy): return [(38.5, cy+8.3), (51.0, cy-2.0)]
+LOW_Z0 = PLATE - 1.0        # low board sits 1.0 deep in a floor pocket: 1.3 to 2.3, so standard M2 x 3 spacers reach the main board
+def scroll_parts(M, cover, c):
+    """Strip trial (2026-12-31). dial: Bourns PEC11L-4215F-S0015 on a small low board hung under the main board on two
+    M2 x 3 brass spacers, body up through a cut-out, shaft cut short, hexagon knob 20 mm across the flats.
+    roller: Alps EC10E1220501 mouse-wheel encoder on the same low board, printed wheel. touch: pads under the skin."""
+    cx, cy = c
+    lz0, lz1 = LOW_Z0, LOW_Z0 + 1.0
+    if SCROLL in ('dial', 'roller'):
+        lb = box(33.5, 53.3, cy-6.3, cy+11.0, lz0, lz1)
+        sp_pts = scroll_spacer_pts(cy)
+        for px, py in sp_pts: lb -= cyl(px, py, lz0-1, lz1+1, 1.1)
+        M['scroll_board_R'] = [(lb, '#1f5130')]
+        sp = [(Pos(px, py, (lz1+PCB_B)/2)*Rot(0, 0, 30)*extrude(RegularPolygon(2.0/math.cos(math.radians(30)), 6), amount=(PCB_B-lz1)/2, both=True)
+               - cyl(px, py, lz1-1, PCB_B+1, 1.0), GOLD) for px, py in sp_pts]
+        M['scroll_spacers_R'] = sp
+        M['scroll_screws_R'] = [(cyl(px, py, PCB_T, PCB_T+1.3, 1.75)+cyl(px, py, PCB_B-1.4, PCB_T, 0.95), '#6f7478') for px, py in sp_pts]
+        M['scroll_bscrews_R'] = [(cyl(px, py, lz0-0.9, lz0, 1.75)+cyl(px, py, lz0, lz1+1.4, 0.95), '#6f7478') for px, py in sp_pts]
+    if SCROLL == 'dial':
+        bh, bu = 5.4, 5.0                       # guessed: body height and bushing length (datasheet drawing not readable here)
+        b0 = lz1; b1 = b0+bh; u1 = b1+bu
+        M['scroll_enc_R'] = [(box(cx-6.6, cx+6.6, cy-5.9, cy+5.9, b0, b1), CHIP), (cyl(cx, cy, b1, u1, 3.5), METAL),
+                             (cyl(cx, cy, u1, COVER_Z1+0.3+KNOB_TOP-1.2, 3.0), '#d6d8d9')]
+        SCROLL_CUT[0] = box(cx-7.0, cx+7.0, cy-6.3, cy+6.3, PCB_B-1, PCB_T+1)
+        cover -= cyl(cx, cy, COVER_Z0-1, COVER_Z1+1, 4.0)
+        k0 = COVER_Z1+0.3; k1 = k0+KNOB_TOP
+        hx = Pos(cx, cy, k0)*Rot(0, 0, 30)*extrude(RegularPolygon(9.0/math.cos(math.radians(30)), 6), amount=KNOB_TOP)   # 18 across the flats, 20.8 across the points (shape thread)
+        hx = fillet(hx.edges().filter_by(Axis.Z), 1.2) if False else hx
+        M['knob'] = [(hx - cyl(cx, cy, k0-1, k1-1.2, 3.05) - cyl(cx, cy, k0-1, k0+1.0, 4.4), '#3a3c3f')]
+    if SCROLL == 'roller':
+        ax = lz1 + 9.0                           # axle height above the encoder board (guessed for EC10E1220501)
+        wr, ww = 7.0, 9.0                        # printed wheel 14 across, 9 wide, turning towards and away from the typist
+        M['scroll_enc_R'] = [(box(cx-6.0+ww/2+0.5, cx+ww/2+0.5+7.0, cy-5.0, cy+5.0, lz1, lz1+11.0), CHIP)]
+        M['scroll_support_R'] = [(box(cx-ww/2-3.0, cx-ww/2-0.5, cy-4.0, cy+4.0, lz1, ax+2.0) - (Pos(cx-ww/2-1.75, cy, ax)*Rot(0, 90, 0)*Cylinder(1.6, 3)), '#e9e6df')]
+        M['knob'] = [(Pos(cx, cy, ax)*Rot(0, 90, 0)*Cylinder(wr, ww), '#3a3c3f'), (Pos(cx-1.0, cy, ax)*Rot(0, 90, 0)*Cylinder(1.5, ww+5.5), METAL)]
+        SCROLL_CUT[0] = box(cx-ww/2-3.5, cx+ww/2+8.0, cy-wr-1.0, cy+wr+1.0, PCB_B-1, PCB_T+1)
+        cover -= box(cx-ww/2-0.6, cx+ww/2+0.6, cy-wr-0.6, cy+wr+0.6, COVER_Z0-1, COVER_Z1+1)
+    if SCROLL == 'touch':       # five hexagon copper pads on a 0.2 mm flex stuck under the 0.6 mm skin, MPR121 board beside
+        pads = []
+        for i in range(5):
+            py = cy+12.0-6.0*i
+            pads.append((Pos(cx, py, COVER_Z0-0.2)*Rot(0, 0, 30)*extrude(RegularPolygon(3.2, 6), amount=0.2), '#c7864a'))
+        M['scroll_enc_R'] = pads
+        cover -= box(cx-4.5, cx+4.5, cy-16, cy+16, COVER_Z0-1, COVER_Z1-0.6)        # skin thinned to 0.6 over the pads
+        M['scroll_chip_R'] = [(box(33.5, 33.5+25.4, cy-6.0, cy-6.0+17.8, FLOOR_TOP, FLOOR_TOP+1.6), BLUE), (box(44.0, 48.0, cy+1, cy+5, FLOOR_TOP+1.6, FLOOR_TOP+2.5), CHIP)]   # MPR121 breakout on the floor under the board, 25.4 x 17.8 guessed   # MPR121 board on spacers, size guessed
+    return cover
+KNOB_TOP = 4.9      # dial height above the skin: top 2.5 mm above the key tops
 
 def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_space, TL, posts, ring_c, spots, Wp, sx, sy):
     """Proposed print split (coordinator's call, 2026-12-30, not approved by the owner): one top shell (skin and walls,
@@ -292,9 +350,14 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
     hexl = SPoly([(lx + 13.9*math.sin(math.radians(60*i)), ly + 13.9*math.cos(math.radians(60*i))) for i in range(6)]).buffer(-0.8, join_style=1).buffer(0.8, join_style=1)
     fl -= prism(hexl, -0.1, 0.3)
     # pockets in the inside face for parts that hang lower than the plate top (they print as voids on the bed)
-    for key in (f'stick_{side}', f'controller_{side}'):
+    for key in (f'stick_{side}', f'controller_{side}') + (('scroll_board_R', 'scroll_bscrews_R') if side == 'R' and SCROLL in ('dial', 'roller') else ()):
         bb = Compound(children=[q for q, _ in M[key]]).bounding_box()
         if bb.min.Z < PLATE + 0.3:
+            if key == 'scroll_bscrews_R':
+                for q, _ in M[key]:
+                    b = q.bounding_box()
+                    if b.min.Z < PLATE: fl -= cyl((b.min.X+b.max.X)/2, (b.min.Y+b.max.Y)/2, b.min.Z-0.1, PLATE+1, 2.1)
+                continue
             fl -= box(bb.min.X-0.3, bb.max.X+0.3, bb.min.Y-0.3, bb.max.Y+0.3, max(0.9, bb.min.Z-0.3), PLATE+1)
     # brass spacers at the old post spots, screwed to the board from the top and to the plate from below (countersunk)
     sp, fs = [], []
@@ -447,9 +510,13 @@ def build():
         ctl = [(box(X-8.9, X+8.9, Y-17.5, Y+17.5, z0, z1), '#1d1d4f'), (box(X-3.5, X+3.5, Y-4, Y+3, z1, z1+0.9), CHIP),
                (box(X-8.9, X-6.4, Y-15.2, Y+15.2, z1, PCB_B), BLACK), (box(X+6.4, X+8.9, Y-15.2, Y+15.2, z1, PCB_B), BLACK)]
         usb_top = z1+3.2
-        ctl.append((box(X-4.5, X+4.5, Y+17.5-7.3, Y+17.5+1.0, z1, usb_top), METAL))      # USB-C at the back end
-        M[f'controller_{side}'] = ctl
-        notch_ctl = box(X-5.2, X+5.2, Y+17.5-7.8, Y+17.5+1.5, PCB_B-1, PCB_T+1)      # board cut-out over the KB2040's own USB-C socket (unused), which stands taller than the headers
+        if spots.get('ctl_flip'):      # USB-C end towards the typist
+            ctl.append((box(X-4.5, X+4.5, Y-17.5-1.0, Y-17.5+7.3, z1, usb_top), METAL))
+            notch_ctl = box(X-5.2, X+5.2, Y-17.5-1.5, Y-17.5+7.8, PCB_B-1, PCB_T+1)
+        else:
+            ctl.append((box(X-4.5, X+4.5, Y+17.5-7.3, Y+17.5+1.0, z1, usb_top), METAL))      # USB-C at the back end
+            notch_ctl = box(X-5.2, X+5.2, Y+17.5-7.8, Y+17.5+1.5, PCB_B-1, PCB_T+1)
+        M[f'controller_{side}'] = ctl      # board cut-out over the KB2040's own USB-C socket (unused), which stands taller than the headers
         if side == 'L':      # computer socket: Adafruit 4090 on top of the board under the skin, wired to the KB2040's USB pads
             hx, hy = Wp(*spots['host']); back = main_out.bounds[3]-2.5
             hb = [(box(hx-7.1, hx+7.1, back-20.7, back-0.3, PCB_T+0.3, PCB_T+1.9), '#222'), (box(hx-4.5, hx+4.5, back-7.8, back+0.7, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
@@ -468,6 +535,11 @@ def build():
         # ---- board ---------------------------------------------------------------------------
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
         if notch_ctl is not None: pcb -= notch_ctl
+        if side == 'R' and SCROLL in ('dial', 'roller'):
+            scx, scy = Wp(*spots['scroll'])
+            if SCROLL == 'dial': pcb -= box(scx-7.0, scx+7.0, scy-6.3, scy+6.3, PCB_B-1, PCB_T+1)
+            else: pcb -= box(scx-4.5-3.5, scx+4.5+8.0, scy-8.0, scy+8.0, PCB_B-1, PCB_T+1)
+            for px, py in scroll_spacer_pts(scy): pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
         for k in h['keys']:
             if not k['thumb']: pcb -= cyl(k['x'], k['y'], PCB_B-1, PCB_T+1, 2.5)          # 5 mm Choc v2 centre holes
         for px, py in posts: pcb -= cyl(px, py, PCB_B-1, PCB_T+1, 1.1)
@@ -562,6 +634,13 @@ def build():
             for a in (120, 300):     # two pegs from the skin hold the board by its edge
                 px, py = lx+12.6*math.cos(math.radians(a)), ly+12.6*math.sin(math.radians(a))
                 cover += cyl(px, py, bz0-0.6, COVER_Z0, 1.2)
+        elif SCROLL != 'knob':
+            cover = scroll_parts(M, cover, Wp(*spots['scroll']))
+            if HAPTIC:
+                hx, hy = Wp(*spots['hap'])
+                M['haptic_driver'] = [(box(hx-12.9, hx+12.9, hy-8.9, hy+8.9, FLOOR_TOP, FLOOR_TOP+1.6), BLUE), (box(hx-3, hx+3, hy-3, hy+3, FLOOR_TOP+1.6, FLOOR_TOP+2.6), CHIP)]
+                mx, my = Wp(*spots['mot'])
+                M['haptic_motor'] = [(cyl(mx, my, PCB_T, PCB_T+2.7, 5.0), METAL)]
         else:
             kx, ky = h['knob']
             cover -= cyl(kx, ky, COVER_Z0-1, COVER_Z1+1, 3.6)       # bushing goes through; its nut clamps the skin

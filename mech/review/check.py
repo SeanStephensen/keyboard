@@ -8,7 +8,7 @@ from build123d import *
 import model
 from model import HERE
 M = model.build(); PITCH = model.PITCH
-STEPS = json.load(open(os.path.join(HERE, 'steps.json')))
+STEPS = json.load(open(os.path.join(HERE, os.environ.get('LIM_STEPS', 'steps.json'))))
 def bb(s): b = s.bounding_box(); return (b.min.X, b.max.X, b.min.Y, b.max.Y, b.min.Z, b.max.Z)
 def hit(a, b, m=.05): return all(a[2*i]+m < b[2*i+1] and b[2*i]+m < a[2*i+1] for i in range(3))
 def vol(a, b):
@@ -46,7 +46,7 @@ for st in STEPS:
             worst = (0, None, 0)
             for n in range(1, 6):
                 off = [-c*dist*n/5 for c in d]
-                for s, _ in M[p]:
+                for s, _ in M.get(p, []):
                     t = Pos(*off)*s; tb = bb(t)
                     for q in done:
                         if q in st['moves'] or q in BENCH: continue
