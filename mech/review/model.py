@@ -294,14 +294,15 @@ def scroll_parts(M, cover, c):
         bh, bu = 5.4, 5.0                       # guessed: body height and bushing length (datasheet drawing not readable here)
         b0 = lz1; b1 = b0+bh; u1 = b1+bu
         M['scroll_enc_R'] = [(box(cx-6.6, cx+6.6, cy-5.9, cy+5.9, b0, b1), CHIP), (cyl(cx, cy, b1, u1, 3.5), METAL),
-                             (cyl(cx, cy, u1, COVER_Z1+0.3+KNOB_TOP-1.2, 3.0), '#d6d8d9')]
+                             (cyl(cx, cy, u1, COVER_Z1+KNOB_GAP+KNOB_TOP-1.2, 3.0), '#d6d8d9')]
         SCROLL_CUT[0] = box(cx-7.0, cx+7.0, cy-6.3, cy+6.3, PCB_B-1, PCB_T+1)
         cover -= cyl(cx, cy, COVER_Z0-1, COVER_Z1+1, 4.0)
-        k0 = COVER_Z1+0.3; k1 = k0+KNOB_TOP
+        k0 = COVER_Z1+KNOB_GAP; k1 = k0+KNOB_TOP
         af = 17.5 if SCROLL == 'dial2' else 18.0          # across the flats; a point faces the typist
         hp = SPoly([(cx + af/math.sqrt(3)*math.cos(math.radians(90+60*i)), cy + af/math.sqrt(3)*math.sin(math.radians(90+60*i))) for i in range(6)])
         hp = hp.buffer(-1.2, join_style=1).buffer(1.2, join_style=1) if SCROLL == 'dial2' else hp
         hx = prism(hp, k0, k1)
+        if SCROLL == 'dial2': cover -= prism(hp.buffer(0.8, join_style=1), COVER_Z1-0.6, COVER_Z1+1)   # 0.6 mm hexagon well under the knob: 1.1 mm under it, 0.6 left when pushed (0.5 click)
         M['knob'] = [(hx - cyl(cx, cy, k0-1, k1-1.2, 3.05) - cyl(cx, cy, k0-1, k0+1.0, 4.4), '#3a3c3f')]
     if SCROLL == 'roller':
         ax = lz1 + 9.0                           # axle height above the encoder board (guessed for EC10E1220501)
@@ -320,7 +321,8 @@ def scroll_parts(M, cover, c):
         cover -= box(cx-4.5, cx+4.5, cy-16, cy+16, COVER_Z0-1, COVER_Z1-0.6)        # skin thinned to 0.6 over the pads
         M['scroll_chip_R'] = [(box(33.5, 33.5+25.4, cy-6.0, cy-6.0+17.8, FLOOR_TOP, FLOOR_TOP+1.6), BLUE), (box(44.0, 48.0, cy+1, cy+5, FLOOR_TOP+1.6, FLOOR_TOP+2.5), CHIP)]   # MPR121 breakout on the floor under the board, 25.4 x 17.8 guessed   # MPR121 board on spacers, size guessed
     return cover
-KNOB_TOP = 4.9      # dial height above the skin: top 2.5 mm above the key tops
+KNOB_TOP = 4.9      # dial height
+KNOB_GAP = 0.5 if SCROLL == 'dial2' else 0.3      # knob underside above the skin top; with the 0.6 well, 1.1 above the well floor
 
 def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_space, TL, posts, ring_c, spots, Wp, sx, sy):
     """Proposed print split (coordinator's call, 2026-12-30, not approved by the owner): one top shell (skin and walls,
