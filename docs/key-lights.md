@@ -37,4 +37,12 @@ Six packs of ten give 4 spares. A few more are worth having for practice.
 - Test pads on the chain about every ten lights.
 
 ## Caps
-White, with tops of 0.8 to 1.0 mm where the shape allows, and an even thickness across each cap so the tint is even. A test print over a real light comes before the full set.
+White, with tops of 0.8 to 1.0 mm where the shape allows. A test print over a real light comes before the full set.
+
+The light is off centre and the switch stem is in the middle, so a plain cap would glow from one edge, not evenly (light model of one cap, 2026-12-31: about 40 to 1 from the near to the far side; an estimate until a cap is printed). The chosen pattern is a short line over the light, or a hidden Shift character on the number keys and minus.
+
+- Print face down: about 0.5 mm of white skin, one thin light grey layer (about 0.2 mm) with the line or character left open and mirrored, then white. Two filament changes per plate.
+- Keep the grey about 1 mm in from the cap edge, and stop it before the F and J folds and the thumb dips, or it shows on the slope.
+- Four thumb caps have a dip close to the light (left: both lower keys; right: both lower keys). They need a second grey patch deeper down, under the dip.
+- Openings of about 0.8 mm suit a 0.4 mm nozzle. Simplify @, % and & at this size.
+- The grey must match the white closely enough to stay hidden with the light off. Only a test cap can settle that.
