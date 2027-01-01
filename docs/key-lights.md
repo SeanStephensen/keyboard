@@ -45,6 +45,6 @@ The light is off centre and the switch stem is in the middle, so a plain cap wou
 - Thumb keys: 6.3 x 1.1 mm at 30 degrees, parallel to the upper inner edge, centred 4.3 mm from the key centre away from the typist and 0.9 mm towards the inner edge. About 0.35 mm clear of the nearest dip.
 - Print face down: about 0.5 mm of white skin, one thin light grey layer (about 0.2 mm) with the line or character left open and mirrored, then white. Two filament changes per plate.
 - Keep the grey about 1 mm in from the cap edge, and stop it before the F and J folds and the thumb dips, or it shows on the slope.
-- Four thumb caps have a dip close to the light (left: both lower keys; right: both lower keys). They need a second grey patch deeper down, under the dip.
+- Four thumb caps have a dip close to the light (left: both lower keys; right: both lower keys). They need a second grey patch deeper down, under the dip. Keep that patch out of the small corner over the switch, 8.4 to 9.3 mm from the key centre along the dip, where the top is down to 0.73 mm and too thin for it. Checked by sums against 3D review model 5, not modelled; every other grey layer fits.
 - Openings of about 0.8 mm suit a 0.4 mm nozzle. Simplify @, % and & at this size.
 - The grey must match the white closely enough to stay hidden with the light off. Only a test cap can settle that.
