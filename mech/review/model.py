@@ -709,7 +709,7 @@ def build():
                     cap += (prism(ol.buffer(-0.01), top-3.0, top) & W_(box(6.5, 25, -25, 25, top-3.0, top))) - R(box(-6.6, 6.6, -6.6, 6.6, top-4, top+1))
                     cap += prism(ol.buffer(-0.01), top-1.4, top) & W_(box(6.5, 25, -25, 25, top-1.4, top))      # 1.4 top kept under the dip
                     cap -= W_(Pos(6.5, 0, top)*Rot(0, 15, 0)*box(0, 16, -25, 25, 0, 6))
-            elif MUTE and k['lab'] in ('F', 'J') and not k['thumb']: cap += R(box(-2.5, 2.5, -4.0, -3.0, PCB_T+CAP_Z1, PCB_T+CAP_Z1+0.5))   # 0.5 mm raised line (earlier placeholder)
+            elif MUTE and not SHAPES and k['lab'] in ('F', 'J') and not k['thumb']: cap += R(box(-2.5, 2.5, -4.0, -3.0, PCB_T+CAP_Z1, PCB_T+CAP_Z1+0.5))   # 0.5 mm raised line (earlier placeholder)
             (tcaps if th else caps).append((TL(cap) if th else cap, (CAPC if LIGHTS else {'Esc': '#B87F6A' if SHAPES else '#2F5D4A', 'L click': '#B5653F'}.get(k['lab'], CAPC))))   # all white with the key lights (owner)   # accents: pine Escape, clay left click (owner)
         M[f'switches_{side}'] = sw; M[f'sockets_{side}'] = sk; M[f'diodes_{side}'] = di; M[f'keycaps_{side}'] = caps
         if tilted: M[f'thumb_switches_{side}'] = tsw; M[f'thumb_sockets_{side}'] = tsk; M[f'thumb_keycaps_{side}'] = tcaps
