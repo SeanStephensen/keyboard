@@ -534,7 +534,7 @@ def foot_solids(fx, fy, z0_):
     body = extrude(toYZ(sec), amount=FOOT_L/2, both=True).translate((fx, 0, 0))
     rub = []; info = dict(lying=FOOT_LIE, standing=FOOT_STAND, length=FOOT_L, wide=round(sec[1][0], 2), narrow=round(sec[3][1], 2), pieces=[])
     dep = RUB_T - RUB_PROUD
-    for f, (r0, r1) in zip(foot_pieces(), ((2.0, 1.6), (RUB_RIM, 1.6))):      # rims: wider at the narrow magnet and where the two desk faces meet
+    for f, (r0, r1) in zip(foot_pieces(), ((2.7, 1.6), (RUB_RIM, 1.6))):      # rims: 2.7 leaves 0.9 of plastic between rubber and the narrow magnet
         p, e, L_, n = f['p'], f['e'], f['L'], f['n']
         a0, a1 = r0, L_ - r1
         P = lambda s_, t_: (p[0] + e[0]*s_ + n[0]*t_, p[1] + e[1]*s_ + n[1]*t_)
@@ -543,12 +543,12 @@ def foot_solids(fx, fy, z0_):
         piece = [P(a0+0.1, -RUB_PROUD), P(a1-0.1, -RUB_PROUD), P(a1-0.1, dep), P(a0+0.1, dep)]
         rub.append(extrude(toYZ(piece), amount=FOOT_L/2 - RUB_RIM - 0.1, both=True).translate((fx, 0, 0)))
         info['pieces'].append((round(FOOT_L - 2*RUB_RIM - 0.2, 1), round(a1 - a0 - 0.2, 1)))
-    wide_c = (sec[1][0]/2, 0); nar_c = (0, sec[3][1]/2)
+    wide_c = (sec[1][0]/2, 0); nar_c = (0, 3.3)          # narrow disc 3.3 from the wide face: 0.8 wall there
     discs = [cyl(fx, u0 + wide_c[0], z0_ - 1.59, z0_, 3.175), Pos(fx, u0 + 0.75, z0_ - nar_c[1])*Rot(0, 90, 0)*Rot(0, 0, 0)*(Rot(0, 0, 90)*Pos(0, 0, 0)*Cylinder(2.5, 1.5)).rotate(Axis.X, 0)]
-    discs[1] = Pos(fx, u0 + 0.75, z0_ - nar_c[1])*Rot(90, 0, 0)*Cylinder(2.5, 1.5)
+    discs[1] = Pos(fx, u0 + 0.795, z0_ - nar_c[1])*Rot(90, 0, 0)*Cylinder(2.38, 1.59)   # 4.76 x 1.59 (3/16 x 1/16 in)
     body -= cyl(fx, u0 + wide_c[0], z0_ - 1.69, z0_ + 0.1, 3.275)                                     # pocket 0.2 wider, 0.1 deeper than the disc
-    body -= Pos(fx, u0 + 0.8 - 0.1, z0_ - nar_c[1])*Rot(90, 0, 0)*Cylinder(2.6, 1.8)
-    info['pockets'] = ['6.55 across x 1.7 deep (wide face, 6.35 x 1.59 disc)', '5.2 across x 1.6 deep (narrow face, 5 x 1.5 disc)']
+    body -= Pos(fx, u0 + 0.745, z0_ - nar_c[1])*Rot(90, 0, 0)*Cylinder(2.48, 1.89)
+    info['pockets'] = ['6.55 across x 1.7 deep (wide face, 6.35 x 1.59 disc)', '4.96 across x 1.69 deep (narrow face, 4.76 x 1.59 disc)']
     return dict(body=body, discs=discs, rubber=rub, sec=sec, info=info)
 
 def build():
