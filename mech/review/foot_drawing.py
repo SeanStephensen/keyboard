@@ -164,7 +164,7 @@ for i, s in enumerate(steps):
         ax.plot([3.5, 6.5], [2.1, 4.2], color='#a33', lw=2.2); ax.plot([-1, 1], [1.95, 1.95], color='#a33', lw=3)
         ax.text(0, -4, 'mark the top face', ha='center', fontsize=7); ax.set_xlim(-9, 9); ax.set_ylim(-5, 5)
     elif i == 3:
-        section(ax, flip=-1, rubber=False, discs=False); ax.add_patch(Rectangle((B[0]/2 - 3.175, -4.2), 6.35, 1.59, fc=mag)); ax.plot([B[0]/2-1, B[0]/2+1], [-4.25, -4.25], color='#a33', lw=3)
+        section(ax, flip=-1, rubber=False, discs=False); ax.add_patch(Rectangle((B[0]/2 - 3.175, -4.2), 6.35, 1.59, fc=mag)); ax.plot([B[0]/2-1, B[0]/2+1], [-2.56, -2.56], color='#a33', lw=3)
         ax.annotate('', (B[0]/2, -0.2), (B[0]/2, -2.5), arrowprops=dict(arrowstyle='->', lw=1)); ax.set_xlim(-3, 15); ax.set_ylim(-6, 8)
     elif i == 4:
         ax.add_patch(Rectangle((-1, -1), 20, 13, fc=rub)); ax.add_patch(Rectangle((0, 0), 17, 11, fc=plast, ec=ink, alpha=0.9))

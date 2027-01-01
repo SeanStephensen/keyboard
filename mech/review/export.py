@@ -136,7 +136,11 @@ info['notes'] = [
       rows=[['Change', 'CAD'], ['Three KB2040 controllers instead of three Picos', '+17'], ['1.28 in screen instead of 2.7 in', '\u221227'],
             ['Seven-light Jewel and its level shifter instead of one LED', '+7'], ['A fourth USB-C board (computer socket)', '+4'],
             ['Foot magnets', '+8 (est.)'], ['Black stick caps and extensions from Sprintek, shipping unknown', '+23 (est.)'],
-            ['New total', 'about 515'], ['With slow board shipping and no spares', 'about 480'], ['Proposed split: brass spacers and screws (kit)', 'about +5, within the kit estimate']]),
+            ['Total before the 31 December changes', 'about 515'],
+            ['Haptic driver and motor out (mute button instead)', '\u221212 (est.)'], ['Mute switch and printed red cap', '+1'],
+            ['Right link: USB4085 socket on the board instead of a USB-C board', '\u22125'], ['56 key lights, with spares', '+40 (est.)'],
+            ['Foot: narrow magnets and a rubber sheet, with shipping', '+12 (est.)'],
+            ['New total', 'about 550'], ['With slow board shipping and no spares', 'about 515'], ['Proposed split: brass spacers and screws (kit)', 'about +5, within the kit estimate']]),
 ]
 if narrow:
     info['notes'].insert(0, dict(h='What changes at 18 \u00d7 17', li=['The left USB-C boards don\u2019t fit (see the last problem).', f'Thumb caps clear the bottom row by {L["thumb_cap_pressed_to_bottom_row"]:.2f} mm pressed, the stick passes the switches by {L["stick_rod_to_switch_flange"]:.2f} mm, so everything has to sit exactly where drawn.', 'The controllers and stick driver move to hand-set spots.']))
