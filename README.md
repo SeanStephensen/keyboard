@@ -2,6 +2,8 @@
 
 Lim is a split, semi-staggered, low-profile keyboard with a pointing stick on each half, a small screen and a knob. Personal project, built in the open.
 
+Pictures and a tour: [seanstephensen.ca/studio/lim](https://seanstephensen.ca/studio/lim/)
+
 ![Project timeline](docs/timeline.svg)
 
 ## Where we are
