@@ -240,7 +240,7 @@ def keyfree(h):
 _keyfree_18 = {'L': dict(ctl=(28.9, 8.6), sdrv=(31.5, 39.0), host=(13.4, 0.0)),
                'R': dict(ctl=(-12.4, 24.5))}
 
-LABEL_19 = {'L': (-84.0, 17.0), 'R': (95.0, 19.0)}      # serial label centres, page coords (Vak sticker thread, 2026-12-30)
+LABEL_19 = {'L': (30.5, 48.0), 'R': (-7.2, 16.0)}      # serial label centres, page coords: inner front, clear of the MagSafe slide path (2027-01-01; was (-84, 17) and (95, 19))
 LABEL_18 = {'L': (-84.15, 7.0), 'R': (90.0, 16.0)}
 MAGSAFE_D = 56.6     # outside recess diameter; owner to measure his MagSafe mounts (hex thread, 2026-12-30)
 
