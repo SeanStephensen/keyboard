@@ -286,8 +286,14 @@ SPLIT = os.environ.get('LIM_SPLIT', 'shell')   # 'shell' (proposed 2026-12-30): 
 PLATE = 2.3                                    # floor plate thickness in the shell split: flat inside, so it prints outside face up
 FLOOR_TOP = PLATE if SPLIT == 'shell' else FLOOR
 
-PRINTED = ('shell_', 'floor_', 'floor_thumb_', 'knob', 'screen_frame', 'tray_', 'cover_')
+PRINTED = ('shell_', 'floor_', 'floor_thumb_', 'knob', 'screen_frame', 'tray_', 'cover_', 'desk_foot_', 'mute_cap')
 MUTE_SPOT = (-18.8, 41.2)     # page coords: on the hexagon line up-left of the knob, 18 mm from its centre
+SOCK_OUT = 1.5 if os.environ.get('LIM_SOCKFIX', '1') == '1' else 0.0   # 4090 sockets moved out so plugs click in (2027-01-01)
+R_TAB = 0.7 if SOCK_OUT else 0.0
+PLUGS = []
+PLUG_INFO = {}
+FOOT_INFO = {}
+DOORS = {'L': [], 'R': []}     # wall fillers carried by the floor plate: close the notch the socket rises through (2027-01-01)
 MUTE_LINK_Y = 6.5            # world y of the right link socket in the inner wall (clear of the controller header pins below, which end at y 1.2)
 SCROLL_CUT = [None]
 def scroll_spacer_pts(cy): return [(36.5, cy+2.5), (36.5, cy-4.5)] if SCROLL == 'dial2' else [(38.5, cy+8.3), (51.0, cy-2.0)]
@@ -374,8 +380,8 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
     sg = 1 if side == 'R' else -1
     for i_, mp in enumerate(spots['mag']):
         mx_, my_ = Wp(*mp)
-        fl -= cyl(mx_, my_, 1.0, PLATE+1, 3.05)
-        rw, rd = (14.4, 11.4) if i_ == 1 else (6.4, 14.4)
+        fl -= cyl(mx_, my_, 1.0, PLATE+1, 3.28)
+        rw, rd = (14.4, 12.6) if i_ == 1 else (7.5, 14.4)
         fl -= box(mx_-rw/2, mx_+rw/2, my_-rd/2, my_+rd/2, -0.1, 0.4)
         fl -= ramp_cut(mx_, my_, 0, 1, 14.4, 5.0, 11.5, 0.4) if i_ == 1 else ramp_cut(mx_, my_, sg, 0, 14.4, 2.5, 9.0, 0.4)
     lx, ly = Wp(*(LABEL_19 if PITCH == '19' else LABEL_18)[side])
@@ -436,6 +442,7 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
     M[f'pcb_{side}'] = [(M[f'pcb_{side}'][0][0] - cyl(best[0][0], best[0][1], PCB_B-1, PCB_T+1, 1.1) - cyl(best[1][0], best[1][1], PCB_B-1, PCB_T+1, 1.1), PCB_C)]
     M.pop(f'tray_{side}', None); M.pop(f'cover_{side}', None)
     M[f'shell_{side}'] = [(shell, COVER_C)]
+    for d_ in DOORS.get(side, []): fl = fl + d_
     M[f'floor_{side}'] = [(fl, CASE_C)]
     M[f'floor_thumb_{side}'] = [(flt, CASE_C)]
     SKIN_POSTS[side] = best
@@ -504,8 +511,49 @@ def split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_spa
 SKIN_POSTS = {}
 THUMB_FIX = {}
 
+FOOT_L, FOOT_LIE, FOOT_STAND, RUB_T, RUB_PROUD, RUB_RIM = 14.0, 6.6, 11.9, 1.59, 0.2, 0.8   # rubber: Rubber-Cal 33-P007-062, 1/16 in adhesive-backed 70A
+def foot_section():
+    """Desk foot cross-section (shape thread, 2027-01-01), u across the wide magnet face, v down from it. Returns the body
+    corners A, B, C, D (desk faces D-C and B-C sit RUB_PROUD inside the heights, so the rubber makes up 6.6 and 11.9)."""
+    t5 = math.tan(math.radians(5)); hl, hs = FOOT_LIE - RUB_PROUD, FOOT_STAND - RUB_PROUD
+    vC = (hl + 6.0*t5 - hs*t5 - 3.5*t5*t5) / (1 - t5*t5); uC = hs - (vC - 3.5)*t5
+    return [(0, 0), (hs + 3.5*t5, 0), (uC, vC), (0, hl + 6.0*t5)]
+def foot_pieces():
+    """Rubber pieces and their pockets along each desk face: (start point, unit vector along the face, face length, piece length along u-v, inward normal)."""
+    A, B, C, D = foot_section(); out = []
+    for p, q in ((D, C), (B, C)):
+        L_ = math.dist(p, q); ex = ((q[0]-p[0])/L_, (q[1]-p[1])/L_); n_in = (-ex[1], ex[0])
+        cx_, cy_ = sum(x for x, _ in foot_section())/4, sum(y for _, y in foot_section())/4
+        if (cx_-p[0])*n_in[0] + (cy_-p[1])*n_in[1] < 0: n_in = (-n_in[0], -n_in[1])
+        out.append(dict(p=p, e=ex, L=L_, n=n_in))
+    return out
+def foot_solids(fx, fy, z0_):
+    """Printed body with two magnet pockets and two rubber pockets (0.35 deep, 0.8 rim), the two discs, the two rubber pieces."""
+    sec = foot_section(); u0 = fy - sec[1][0]/2
+    toYZ = lambda pts: Plane.YZ * Polygon(*[(u0 + u, z0_ - v) for u, v in pts], align=None)
+    body = extrude(toYZ(sec), amount=FOOT_L/2, both=True).translate((fx, 0, 0))
+    rub = []; info = dict(lying=FOOT_LIE, standing=FOOT_STAND, length=FOOT_L, wide=round(sec[1][0], 2), narrow=round(sec[3][1], 2), pieces=[])
+    dep = RUB_T - RUB_PROUD
+    for f, (r0, r1) in zip(foot_pieces(), ((2.0, 1.6), (RUB_RIM, 1.6))):      # rims: wider at the narrow magnet and where the two desk faces meet
+        p, e, L_, n = f['p'], f['e'], f['L'], f['n']
+        a0, a1 = r0, L_ - r1
+        P = lambda s_, t_: (p[0] + e[0]*s_ + n[0]*t_, p[1] + e[1]*s_ + n[1]*t_)
+        pocket = [P(a0, -0.5), P(a1, -0.5), P(a1, dep), P(a0, dep)]
+        body -= extrude(toYZ(pocket), amount=FOOT_L/2 - RUB_RIM, both=True).translate((fx, 0, 0))
+        piece = [P(a0+0.1, -RUB_PROUD), P(a1-0.1, -RUB_PROUD), P(a1-0.1, dep), P(a0+0.1, dep)]
+        rub.append(extrude(toYZ(piece), amount=FOOT_L/2 - RUB_RIM - 0.1, both=True).translate((fx, 0, 0)))
+        info['pieces'].append((round(FOOT_L - 2*RUB_RIM - 0.2, 1), round(a1 - a0 - 0.2, 1)))
+    wide_c = (sec[1][0]/2, 0); nar_c = (0, sec[3][1]/2)
+    discs = [cyl(fx, u0 + wide_c[0], z0_ - 1.59, z0_, 3.175), Pos(fx, u0 + 0.75, z0_ - nar_c[1])*Rot(0, 90, 0)*Rot(0, 0, 0)*(Rot(0, 0, 90)*Pos(0, 0, 0)*Cylinder(2.5, 1.5)).rotate(Axis.X, 0)]
+    discs[1] = Pos(fx, u0 + 0.75, z0_ - nar_c[1])*Rot(90, 0, 0)*Cylinder(2.5, 1.5)
+    body -= cyl(fx, u0 + wide_c[0], z0_ - 1.69, z0_ + 0.1, 3.275)                                     # pocket 0.2 wider, 0.1 deeper than the disc
+    body -= Pos(fx, u0 + 0.8 - 0.1, z0_ - nar_c[1])*Rot(90, 0, 0)*Cylinder(2.6, 1.8)
+    info['pockets'] = ['6.55 across x 1.7 deep (wide face, 6.35 x 1.59 disc)', '5.2 across x 1.6 deep (narrow face, 5 x 1.5 disc)']
+    return dict(body=body, discs=discs, rubber=rub, sec=sec, info=info)
+
 def build():
     M = {}
+    DOORS['L'].clear(); DOORS['R'].clear(); PLUGS.clear(); PLUG_INFO.clear(); FOOT_INFO.clear()
     for side in ('L', 'R'):
         h = half(side); m = h['m']; o = outline(h); TL = tilter(h); tilted = True
         fold = h['tilt']['fold']; ox = h['ox']; Wp = lambda x, y: (ox+x, -y)
@@ -558,23 +606,33 @@ def build():
         M[f'controller_{side}'] = ctl      # board cut-out over the KB2040's own USB-C socket (unused), which stands taller than the headers
         if side == 'L':      # computer socket: Adafruit 4090 on top of the board under the skin, wired to the KB2040's USB pads
             hx, hy = Wp(*spots['host']); back = main_out.bounds[3]-2.5
-            hb = [(box(hx-7.1, hx+7.1, back-20.7, back-0.3, PCB_T+0.3, PCB_T+1.9), '#222'), (box(hx-4.5, hx+4.5, back-7.8, back+0.7, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
+            so_ = SOCK_OUT      # board and socket moved out so the socket face is 0.3 mm inside the outer wall (plugs need it, 2027-01-01)
+            hb = [(box(hx-7.1, hx+7.1, back-20.7+so_, back-0.3+so_, PCB_T+0.3, PCB_T+1.9), '#222'), (box(hx-4.5, hx+4.5, back-7.8+so_, back+0.7+so_, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
+            PLUGS.append(('host', 'y', hx, main_out.bounds[3], PCB_T+1.9+0.3+1.75, +1))
             M['host_usbc'] = hb
             tray -= box(hx-4.9, hx+4.9, back-1, back+6, PCB_T+2.0, PCB_T+1.9+3.9)
             if SPLIT == 'shell':   # it rises into place with the board: a hidden groove inside the back wall, 1 mm of wall left outside
-                tray -= box(hx-4.9, hx+4.9, back-1, back+1.5, -1, PCB_T+2.1)
+                if SOCK_OUT:      # socket face 0.3 mm inside the wall: it rises through a notch in the wall, which a filler on the floor plate closes
+                    ob = main_out.bounds[3]
+                    tray -= box(hx-4.9, hx+4.9, back-1, ob+1, -1, PCB_T+2.1)
+                    DOORS['L'].append(box(hx-4.75, hx+4.75, back+1.35, ob, 0, PCB_T+2.05) + box(hx-4.75, hx+4.75, back-0.4, back+1.4, 0, PLATE))
+                else: tray -= box(hx-4.9, hx+4.9, back-1, back+1.5, -1, PCB_T+2.1)
+                if SOCK_OUT: tray -= box(hx-7.5, hx+7.5, back-1, back+1.5, -1, PCB_T+2.1)      # the board end now goes 1.2 mm into the wall: groove as wide as the board, 1 mm of wall left outside
         # ---- USB-C link board (Adafruit 4090, 20.4 x 14.2 x 5.0) on top of the board, under the skin, socket in the inner wall
         lx, ly, _, _ = spots['link']; X, Y = Wp(lx, ly)
         wall = (main_out.bounds[2]-2.5) if side == 'L' else (main_out.bounds[0]+2.5)
-        if side == 'L': x0, x1 = wall-20.4-0.3, wall-0.3; s0, s1 = x1-7.5, x1+1.0
+        if side == 'L': x0, x1 = wall-20.4-0.3+SOCK_OUT, wall-0.3+SOCK_OUT; s0, s1 = x1-7.5, x1+1.0
         else: x0, x1 = wall+0.3, wall+20.4+0.3; s0, s1 = x0-1.0, x0+7.5
         if side == 'R' and MUTE:     # link socket: GCT USB4085-GF-A, through-hole right-angle USB-C on the main board, in the inner wall behind the stick driver (sizes from memory: 8.94 x 7.35 x 3.26)
-            be = Compound(children=[prism(o, PCB_B, PCB_T)]).bounding_box().min.X; uy = MUTE_LINK_Y; wx = main_out.bounds[0]+2.5   # board edge, wall inside
+            be = Compound(children=[prism(o, PCB_B, PCB_T)]).bounding_box().min.X - R_TAB; uy = MUTE_LINK_Y; wx = main_out.bounds[0]+2.5   # board edge, wall inside
             M['usbc_R'] = [(box(be-2.51, be-2.51+9.17, uy-4.475, uy+4.475, PCB_T, PCB_T+3.46), METAL),
                            (box(be+3.5, be+6.5, uy-3.0, uy+3.0, PCB_B-0.5, PCB_T), METAL),                          # 16 pins, trimmed flush
                            (box(be+0.9, be+5.9, uy-4.8, uy-3.9, PCB_B-0.5, PCB_T) + box(be+0.9, be+5.9, uy+3.9, uy+4.8, PCB_B-0.5, PCB_T), METAL)]   # shell stakes 2.1 long
             tray -= box(wx-3.5, be+0.5, uy-4.9, uy+4.9, PCB_T-0.1, PCB_T+3.8)               # opening in the inner wall
-            if SPLIT == 'shell': tray -= box(be-2.81, be+0.5, uy-4.9, uy+4.9, -1, PCB_T+0.1)  # it rises into place with the board: hidden groove
+            if SPLIT == 'shell':      # it rises into place with the board through a notch in the wall; a filler on the floor plate closes it
+                tray -= box(main_out.bounds[0]-1, be+0.5, uy-4.9, uy+4.9, -1, PCB_T+0.1)
+                DOORS['R'].append(box(main_out.bounds[0], be-0.15, uy-4.75, uy+4.75, 0, PCB_T-0.15) + box(be-0.6, be+0.2, uy-4.75, uy+4.75, 0, PLATE))
+            PLUGS.append(('link_R', 'x', uy, main_out.bounds[0], PCB_T+1.73, -1))
             mx_, my_ = Wp(*MUTE_SPOT)
             M['mute_switch_R'] = [(box(mx_-3.0, mx_+3.0, my_-3.0, my_+3.0, PCB_T, PCB_T+3.5), BLACK), (cyl(mx_, my_, PCB_T+3.5, PCB_T+4.3, 1.75), '#8a8a8a'),
                                   (cyl(mx_-3.25, my_-2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_+3.25, my_-2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_-3.25, my_+2.25, PCB_B-1.5, PCB_T, 0.5)+cyl(mx_+3.25, my_+2.25, PCB_B-1.5, PCB_T, 0.5), METAL)]
@@ -582,6 +640,9 @@ def build():
             M[f'usbc_{side}'] = [(box(x0, x1, Y-7.1, Y+7.1, PCB_T+0.3, PCB_T+1.9), '#222'), (box(s0, s1, Y-4.5, Y+4.5, PCB_T+1.9+0.3, PCB_T+1.9+3.5), METAL)]
             link_cut = box(min(s0, s1)-(0 if side == 'L' else 6), max(s0, s1)+(6 if side == 'L' else 0), Y-4.9, Y+4.9, PCB_T+2.0, PCB_T+1.9+3.9)
             tray -= link_cut
+            if side == 'L' and SOCK_OUT:
+                tray -= box(wall-0.5, x1+0.3, Y-7.5, Y+7.5, PCB_T+0.1, PCB_T+2.2)      # pocket in the inner wall for the board end
+                PLUGS.append(('link_L', 'x', Y, main_out.bounds[2], PCB_T+1.9+0.3+1.75, +1))
         # ---- board ---------------------------------------------------------------------------
         pcb = prism(o, PCB_B, PCB_T) - cyl(sx, sy, PCB_B-1, PCB_T+1, 2.5)
         if LIGHTS:
@@ -591,7 +652,8 @@ def build():
             M[f'key_lights_{side}'] = kl_
         if notch_ctl is not None: pcb -= notch_ctl
         if side == 'R' and MUTE:
-            be_ = Compound(children=[pcb]).bounding_box().min.X
+            be_ = Compound(children=[pcb]).bounding_box().min.X - R_TAB
+            if R_TAB: pcb += box(be_, be_+R_TAB+0.01, MUTE_LINK_Y-4.0, MUTE_LINK_Y+4.0, PCB_B, PCB_T)      # small tab under the socket, 0.3 mm from the wall
             pcb -= box(be_+0.8, be_+6.6, MUTE_LINK_Y-4.9, MUTE_LINK_Y+4.9, PCB_B-1, PCB_T+1)   # link socket pins and stakes (drawn as one slot)
             mx_, my_ = Wp(*MUTE_SPOT)
             for ddx in (-3.25, 3.25):
@@ -664,14 +726,24 @@ def build():
         # ---- foot magnets (6 x 2 mm discs) in floor bosses, put in from inside: one per foot spot
         mags = []
         for i_, mp in enumerate(spots["mag"]):
-            mx_, my_ = Wp(*mp); tray += cyl(mx_, my_, FLOOR-0.1, 2.5, 4.2) - cyl(mx_, my_, 1.0, 2.6, 3.05)   # 0.4 recess + 0.6 skin under a 6 x 1.5 disc
-            mags.append((cyl(mx_, my_, 1.0, 2.5, 3.0), METAL))
-            tray -= cyl(mx_, my_, 1.0, 2.6, 3.05)
-            rw, rd = (14.4, 11.4) if i_ == 1 else (6.4, 14.4)      # flat 0.4 mm recess outside (hex thread's sizes); ramps not drawn
+            mx_, my_ = Wp(*mp); tray += cyl(mx_, my_, FLOOR-0.1, 2.6, 4.4) - cyl(mx_, my_, 1.0, 2.7, 3.28)   # 0.4 recess + 0.6 skin under a 6.35 x 1.59 disc (Radial Magnets 9146)
+            mags.append((cyl(mx_, my_, 1.0, 2.59, 3.175), METAL))
+            tray -= cyl(mx_, my_, 1.0, 2.7, 3.28)
+            rw, rd = (14.4, 12.6) if i_ == 1 else (7.5, 14.4)      # flat 0.4 mm recess outside (hex thread's sizes); ramps not drawn
             tray -= box(mx_-rw/2, mx_+rw/2, my_-rd/2, my_+rd/2, -0.1, 0.4)
             sg = 1 if side == 'R' else -1
             tray -= ramp_cut(mx_, my_, 0, 1, 14.4, 5.0, 11.5, 0.4) if i_ == 1 else ramp_cut(mx_, my_, sg, 0, 14.4, 2.5, 9.0, 0.4)
         M[f'foot_magnets_{side}'] = mags
+        # ---- desk foot (shape thread, 2027-01-01): one printed block per half, 14 long, two magnet faces square to each other
+        # (12.2 and 7.1 wide), the two desk faces opposite them sloped 5 deg; lying 6.6 tall (outer front, also where it is stored),
+        # standing 11.9 (inner back). Drawn lying in its outer front recess, 0.4 deep. Heights from the pose gaps, with 0.5 mm rubber inside them.
+        fx, fy = Wp(*spots['mag'][1]); z0_ = 0.35
+        fs = foot_solids(fx, fy, z0_)
+        M[f'desk_foot_{side}'] = [(fs['body'], '#3a3c3f')]
+        M[f'foot_discs_{side}'] = [(q, METAL) for q in fs['discs']]
+        M[f'foot_rubber_long_{side}'] = [(fs['rubber'][0], '#1b1b1b')]; M[f'foot_rubber_short_{side}'] = [(fs['rubber'][1], '#1b1b1b')]
+        sec = fs['sec']
+        FOOT_INFO[side] = fs['info']
         # serial label: the Vak sticker, a hexagon pointing back and front, 13.9 mm centre to point, corners R0.8, 0.3 mm deep
         lx, ly = Wp(*(LABEL_19 if PITCH == '19' else LABEL_18)[side])
         hexl = SPoly([(lx + 13.9*math.sin(math.radians(60*i)), ly + 13.9*math.cos(math.radians(60*i))) for i in range(6)]).buffer(-0.8, join_style=1).buffer(0.8, join_style=1)
@@ -735,6 +807,13 @@ def build():
                 M['haptic_motor'] = [(cyl(mx, my, PCB_T, PCB_T+2.7, 5.0), METAL)]
         M[f'cover_{side}'] = [(cover, COVER_C)]
         M[f'magsafe_{side}'] = [(cyl(*ring_c, 1.25, 2.7, 27.0) - cyl(*ring_c, 1.2, 2.8, 23.0), '#9aa0a4')]
+        for nm_, ax_, c_, face, zc, sg in PLUGS:      # USB-C plug in place: usual overmold 12.4 x 6.6 x 22 mm, starting 0.05 mm off the wall
+            if ax_ == 'y': pl = [(box(c_-6.2, c_+6.2, face+0.05, face+22, zc-3.3, zc+3.3), '#2b2b2b'), (Pos(c_, face+22+15, zc)*Rot(90, 0, 0)*Cylinder(2.0, 30), '#2b2b2b')]
+            else:
+                a_, b_ = sorted((face+sg*0.05, face+sg*22)); pl = [(box(a_, b_, c_-6.2, c_+6.2, zc-3.3, zc+3.3), '#2b2b2b'), (Pos(face+sg*37, c_, zc)*Rot(0, 90, 0)*Cylinder(2.0, 30), '#2b2b2b')]
+            M[f'plug_{nm_}'] = pl
+            PLUG_INFO[nm_] = dict(z=round(zc, 2), face=round(face, 2))
+        PLUGS.clear()
         if SPLIT == 'shell':
             split_shell(M, side, h, tray, cover, main_out, tray_in, tout, fold, half_space, TL, posts, ring_c, spots, Wp, sx, sy)
     if LIFT:      # stand everything up so the case underside is z = 0 again

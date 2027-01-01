@@ -523,5 +523,126 @@
     -0.9659
    ]
   }
+ },
+ {
+  "title": "Desk foot: magnets",
+  "bench": true,
+  "adds": [
+   "foot_discs_L",
+   "foot_discs_R",
+   "desk_foot_L",
+   "desk_foot_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dirs": {
+   "foot_discs_L": [
+    0,
+    0,
+    1
+   ],
+   "foot_discs_R": [
+    0,
+    0,
+    1
+   ]
+  },
+  "dist": 12,
+  "view": [
+   0.3,
+   -0.8,
+   -0.8
+  ],
+  "do": "The case magnets are already glued in. Let a 6.35 × 1.59 disc snap onto the outer front spot of the case and mark its outer face with a pen: that face goes into the foot. Lightly sand the pocket, put a drop of super glue (or 5-minute epoxy) in the wide face's pocket, press the disc in flush with the marked face down, and hold it 30 s. Do the same with the 5 × 1.5 disc in the narrow face, checking it against the inner back spot. One disc at a time, so they can't jump together.",
+  "check": "The foot snaps to both spots on both halves; no disc stands proud.",
+  "tools": "Super glue or 5-minute epoxy, fine sandpaper, pen"
+ },
+ {
+  "title": "Desk foot: rubber",
+  "bench": true,
+  "adds": [
+   "foot_rubber_long_L",
+   "foot_rubber_long_R",
+   "foot_rubber_short_L",
+   "foot_rubber_short_R"
+  ],
+  "dir": [
+   0,
+   0,
+   1
+  ],
+  "dist": 10,
+  "view": [
+   0.3,
+   -0.8,
+   -0.8
+  ],
+  "do": "Lay the printed cutting template on the 0.5 mm self-adhesive rubber sheet and cut along its two windows with a fresh knife: one 12.2 × 9.8 mm piece for the long desk face and one 12.2 × 4.2 mm piece for the short one, per foot. Wipe each pocket with alcohol, peel the backing and press the piece into its pocket. A 0.8 mm printed rim hides the cut edges; the rubber stands 0.15 mm proud so it grips.",
+  "check": "Both pieces sit inside their rims with no edge lifting. The foot stands level at both spots.",
+  "tools": "Cutting template (printed), craft knife, steel ruler, alcohol wipe",
+  "dirs": {
+   "foot_rubber_long_L": [
+    0,
+    -0.087,
+    1
+   ],
+   "foot_rubber_long_R": [
+    0,
+    -0.087,
+    1
+   ],
+   "foot_rubber_short_L": [
+    0,
+    -1,
+    -0.087
+   ],
+   "foot_rubber_short_R": [
+    0,
+    -1,
+    -0.087
+   ]
+  }
+ },
+ {
+  "title": "Plug in the cables",
+  "adds": [
+   "plug_host",
+   "plug_link_L",
+   "plug_link_R"
+  ],
+  "dir": [
+   0,
+   0,
+   0
+  ],
+  "dirs": {
+   "plug_host": [
+    0,
+    -1,
+    0
+   ],
+   "plug_link_L": [
+    -1,
+    0,
+    0
+   ],
+   "plug_link_R": [
+    1,
+    0,
+    0
+   ]
+  },
+  "dist": 7,
+  "view": [
+   0.3,
+   -0.8,
+   0.6
+  ],
+  "do": "Join the halves with a short USB-C cable between the two inner-wall sockets, and the computer cable into the left back socket. Any ordinary USB-C cable fits: the sockets sit 0.3 mm inside the walls, so the plug clicks fully home.",
+  "check": "Both plugs click in and the right half lights up from the left.",
+  "tools": "None"
  }
 ]

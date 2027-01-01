@@ -1,5 +1,5 @@
 {
- "rev": "Review model 5",
+ "rev": "Review model 6",
  "date": "31 December 2026",
  "groups": [
   "Case",
@@ -7,7 +7,8 @@
   "Keys",
   "Pointing sticks",
   "Screen, light and knob",
-  "Fixings"
+  "Fixings",
+  "Cables"
  ],
  "parts": {
   "tray_L": {
@@ -667,9 +668,9 @@
    "g": "Fixings",
    "pn": "HW003",
    "q": 2,
-   "what": "6 × 1.5 mm disc magnet in a floor pocket at each foot spot (outer front, inner back), on a 0.6 mm skin, under a 0.4 mm recess outside. The one desk foot snaps to either.",
-   "made": "Not picked yet",
-   "est": true,
+   "what": "6.35 × 1.59 mm N52 disc magnet glued into a floor pocket at each foot spot (outer front, inner back), on a 0.6 mm skin, under a recess outside. The desk foot snaps to either.",
+   "made": "Radial Magnets",
+   "est": false,
    "st": "proposed",
    "ex": [
     0,
@@ -678,8 +679,13 @@
    ],
    "stage": 1,
    "g_": 0.3,
-   "basis": "guessed",
-   "basisNote": "6 × 1.5 disc, not picked yet"
+   "basis": "maker page",
+   "basisNote": "DigiKey listing",
+   "maker": "Radial Magnets 9146 (N52, 1/4 × 1/16 in)",
+   "shop": "DigiKey.ca",
+   "dk": "469-9146-ND",
+   "price": "0.35",
+   "checked": "463 in stock (DigiKey, 2027-01-01); recheck when ordering resumes"
   },
   "thumb_switches_L": {
    "n": "Thumb switch, left",
@@ -799,9 +805,9 @@
    "g": "Fixings",
    "pn": "HW003",
    "q": 2,
-   "what": "6 × 1.5 mm disc magnet in a floor pocket at each foot spot (outer front, inner back), on a 0.6 mm skin, under a 0.4 mm recess outside. The one desk foot snaps to either.",
-   "made": "Not picked yet",
-   "est": true,
+   "what": "6.35 × 1.59 mm N52 disc magnet glued into a floor pocket at each foot spot (outer front, inner back), on a 0.6 mm skin, under a recess outside. The desk foot snaps to either.",
+   "made": "Radial Magnets",
+   "est": false,
    "st": "proposed",
    "ex": [
     0,
@@ -810,8 +816,13 @@
    ],
    "stage": 1,
    "g_": 0.3,
-   "basis": "guessed",
-   "basisNote": "6 × 1.5 disc, not picked yet"
+   "basis": "maker page",
+   "basisNote": "DigiKey listing",
+   "maker": "Radial Magnets 9146 (N52, 1/4 × 1/16 in)",
+   "shop": "DigiKey.ca",
+   "dk": "469-9146-ND",
+   "price": "0.35",
+   "checked": "463 in stock (DigiKey, 2027-01-01); recheck when ordering resumes"
   },
   "thumb_switches_R": {
    "n": "Thumb switch, right",
@@ -1567,6 +1578,227 @@
    "q": 4,
    "what": "Same light under each thumb key, on the thumb tab, 4.7 mm from the key centre on the side away from the typist (the thumb sockets are turned round).",
    "dk": "1528-4960-ND"
+  },
+  "desk_foot_L": {
+   "n": "Desk foot, left",
+   "g": "Case",
+   "pn": "MECH008",
+   "q": 1,
+   "what": "Printed block, 14 mm long. Its two magnet faces are 12.0 and 6.9 mm wide and square to each other, and the two desk faces opposite them slope 5°. Lying wide face up at the outer front spot it lifts that corner 6.6 mm; that is also where it is stored. Standing narrow face up at the inner back spot it lifts 11.9 mm. Magnet pockets 6.55 across × 1.7 deep and 5.2 × 1.6. Rubber pockets 1.39 deep with a printed rim (0.8 to 2.0 mm) that hides the cut edges.",
+   "mat": "Printed PETG",
+   "made": "Printed with the case",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -30
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Shape thread’s design; heights from the two pose gaps"
+  },
+  "foot_discs_L": {
+   "n": "Foot magnets, left",
+   "g": "Fixings",
+   "pn": "HW003",
+   "q": 2,
+   "what": "One 6.35 × 1.59 disc flush in the wide face and one 5 × 1.5 disc in the narrow face (the narrow walls are too thin for the larger one). Same pole facing out on both, attracting the case magnets.",
+   "maker": "Wide: Radial Magnets 9146. Narrow: a 5 × 1.5 mm N52 disc, not picked yet",
+   "made": "Radial Magnets",
+   "shop": "DigiKey.ca",
+   "dk": "469-9146-ND (wide face)",
+   "price": "0.35 (wide)",
+   "checked": "Wide face checked 2027-01-01; narrow 5 × 1.5 still to pick",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -38
+   ],
+   "stage": 1,
+   "est": true,
+   "basis": "maker page",
+   "basisNote": "Wide disc from DigiKey listing; narrow disc size from the shape thread"
+  },
+  "foot_rubber_long_L": {
+   "n": "Foot rubber, long, left",
+   "g": "Case",
+   "pn": "HW006",
+   "q": 1,
+   "what": "12.2 × 7.7 mm piece of 1/16 in (1.59 mm) self-adhesive black rubber, cut with the printed template, pressed into the pocket on the long desk face (used lying, at the outer front). Stands 0.2 mm proud of the rim so it grips.",
+   "maker": "Rubber-Cal 33-P007-062 (general purpose rubber, 70A, adhesive backed, 1/16 × 6 × 6 in, black)",
+   "made": "Rubber-Cal (USA)",
+   "shop": "zoro.com (US); Canadian source to confirm when ordering resumes",
+   "link": "https://www.zoro.com/rubber-cal-general-purpose-rubber-70a-smooth-finish-adhesive-backed-0062-t-x-6-w-x-6-l-black-33-p007-062/i/G4313435",
+   "price": "not read",
+   "checked": "Listing found 2027-01-01; price and shipping to Canada not read",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -42
+   ],
+   "stage": 1,
+   "basis": "maker page",
+   "basisNote": "Listing title only"
+  },
+  "foot_rubber_short_L": {
+   "n": "Foot rubber, short, left",
+   "g": "Case",
+   "pn": "HW006",
+   "q": 1,
+   "what": "12.2 × 3.3 mm piece of 1/16 in (1.59 mm) self-adhesive black rubber, cut with the printed template, pressed into the pocket on the short desk face (used standing, at the inner back). Stands 0.2 mm proud of the rim so it grips.",
+   "maker": "Rubber-Cal 33-P007-062 (general purpose rubber, 70A, adhesive backed, 1/16 × 6 × 6 in, black)",
+   "made": "Rubber-Cal (USA)",
+   "shop": "zoro.com (US); Canadian source to confirm when ordering resumes",
+   "link": "https://www.zoro.com/rubber-cal-general-purpose-rubber-70a-smooth-finish-adhesive-backed-0062-t-x-6-w-x-6-l-black-33-p007-062/i/G4313435",
+   "price": "not read",
+   "checked": "Listing found 2027-01-01; price and shipping to Canada not read",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -42
+   ],
+   "stage": 1,
+   "basis": "maker page",
+   "basisNote": "Listing title only"
+  },
+  "desk_foot_R": {
+   "n": "Desk foot, right",
+   "g": "Case",
+   "pn": "MECH008",
+   "q": 1,
+   "what": "Printed block, 14 mm long. Its two magnet faces are 12.0 and 6.9 mm wide and square to each other, and the two desk faces opposite them slope 5°. Lying wide face up at the outer front spot it lifts that corner 6.6 mm; that is also where it is stored. Standing narrow face up at the inner back spot it lifts 11.9 mm. Magnet pockets 6.55 across × 1.7 deep and 5.2 × 1.6. Rubber pockets 1.39 deep with a printed rim (0.8 to 2.0 mm) that hides the cut edges.",
+   "mat": "Printed PETG",
+   "made": "Printed with the case",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -30
+   ],
+   "stage": 3,
+   "basis": "ours",
+   "basisNote": "Shape thread’s design; heights from the two pose gaps"
+  },
+  "foot_discs_R": {
+   "n": "Foot magnets, right",
+   "g": "Fixings",
+   "pn": "HW003",
+   "q": 2,
+   "what": "One 6.35 × 1.59 disc flush in the wide face and one 5 × 1.5 disc in the narrow face (the narrow walls are too thin for the larger one). Same pole facing out on both, attracting the case magnets.",
+   "maker": "Wide: Radial Magnets 9146. Narrow: a 5 × 1.5 mm N52 disc, not picked yet",
+   "made": "Radial Magnets",
+   "shop": "DigiKey.ca",
+   "dk": "469-9146-ND (wide face)",
+   "price": "0.35 (wide)",
+   "checked": "Wide face checked 2027-01-01; narrow 5 × 1.5 still to pick",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -38
+   ],
+   "stage": 1,
+   "est": true,
+   "basis": "maker page",
+   "basisNote": "Wide disc from DigiKey listing; narrow disc size from the shape thread"
+  },
+  "foot_rubber_long_R": {
+   "n": "Foot rubber, long, right",
+   "g": "Case",
+   "pn": "HW006",
+   "q": 1,
+   "what": "12.2 × 7.7 mm piece of 1/16 in (1.59 mm) self-adhesive black rubber, cut with the printed template, pressed into the pocket on the long desk face (used lying, at the outer front). Stands 0.2 mm proud of the rim so it grips.",
+   "maker": "Rubber-Cal 33-P007-062 (general purpose rubber, 70A, adhesive backed, 1/16 × 6 × 6 in, black)",
+   "made": "Rubber-Cal (USA)",
+   "shop": "zoro.com (US); Canadian source to confirm when ordering resumes",
+   "link": "https://www.zoro.com/rubber-cal-general-purpose-rubber-70a-smooth-finish-adhesive-backed-0062-t-x-6-w-x-6-l-black-33-p007-062/i/G4313435",
+   "price": "not read",
+   "checked": "Listing found 2027-01-01; price and shipping to Canada not read",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -42
+   ],
+   "stage": 1,
+   "basis": "maker page",
+   "basisNote": "Listing title only"
+  },
+  "foot_rubber_short_R": {
+   "n": "Foot rubber, short, right",
+   "g": "Case",
+   "pn": "HW006",
+   "q": 1,
+   "what": "12.2 × 3.3 mm piece of 1/16 in (1.59 mm) self-adhesive black rubber, cut with the printed template, pressed into the pocket on the short desk face (used standing, at the inner back). Stands 0.2 mm proud of the rim so it grips.",
+   "maker": "Rubber-Cal 33-P007-062 (general purpose rubber, 70A, adhesive backed, 1/16 × 6 × 6 in, black)",
+   "made": "Rubber-Cal (USA)",
+   "shop": "zoro.com (US); Canadian source to confirm when ordering resumes",
+   "link": "https://www.zoro.com/rubber-cal-general-purpose-rubber-70a-smooth-finish-adhesive-backed-0062-t-x-6-w-x-6-l-black-33-p007-062/i/G4313435",
+   "price": "not read",
+   "checked": "Listing found 2027-01-01; price and shipping to Canada not read",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    -42
+   ],
+   "stage": 1,
+   "basis": "maker page",
+   "basisNote": "Listing title only"
+  },
+  "plug_host": {
+   "n": "Computer cable plug",
+   "g": "Cables",
+   "pn": "CBL001",
+   "q": 1,
+   "what": "The cable to the computer, in the left back wall. Drawn as an ordinary straight USB-C plug (12.4 × 6.6 × 22 mm body) fully home: the sockets sit 0.3 mm inside the wall. With straight plugs the halves sit at least about 45 mm apart. Any USB-C cable works; a right-angle plug would let them sit closer.",
+   "made": "Owner’s spare cables",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    0
+   ],
+   "stage": 1,
+   "basis": "guessed",
+   "basisNote": "Typical USB-C overmould size"
+  },
+  "plug_link_L": {
+   "n": "Link cable, left plug",
+   "g": "Cables",
+   "pn": "CBL001",
+   "q": 1,
+   "what": "Short USB-C cable between the halves, left inner wall. Drawn as an ordinary straight USB-C plug (12.4 × 6.6 × 22 mm body) fully home: the sockets sit 0.3 mm inside the wall. With straight plugs the halves sit at least about 45 mm apart. Any USB-C cable works; a right-angle plug would let them sit closer.",
+   "made": "Owner’s spare cables",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    0
+   ],
+   "stage": 1,
+   "basis": "guessed",
+   "basisNote": "Typical USB-C overmould size"
+  },
+  "plug_link_R": {
+   "n": "Link cable, right plug",
+   "g": "Cables",
+   "pn": "CBL001",
+   "q": 1,
+   "what": "Same cable, right inner wall. Drawn as an ordinary straight USB-C plug (12.4 × 6.6 × 22 mm body) fully home: the sockets sit 0.3 mm inside the wall. With straight plugs the halves sit at least about 45 mm apart. Any USB-C cable works; a right-angle plug would let them sit closer.",
+   "made": "Owner’s spare cables",
+   "st": "proposed",
+   "ex": [
+    0,
+    0,
+    0
+   ],
+   "stage": 1,
+   "basis": "guessed",
+   "basisNote": "Typical USB-C overmould size"
   }
  },
  "notModelled": [
@@ -1574,11 +1806,6 @@
    "HW001",
    "Wire and solder",
    "Lengths not chosen; the stick and USB-C wires show only as lines in the wiring view."
-  ],
-  [
-   "CBL001",
-   "USB-C cables (computer and between the halves)",
-   "Owner’s spares."
   ],
   [
    "ELEC003, 007, 011",
@@ -1591,9 +1818,14 @@
    "Four spares each on the order."
   ],
   [
-   "HW004",
-   "Desk foot",
-   "Hex thread’s 14 × 12 × 6.6 mm block with a magnet; drawn on its own page, not here."
+   "MECH009",
+   "Rubber cutting template",
+   "Printed 1.2 mm plate with two windows, 12.2 × 7.7 and 12.2 × 3.3 mm: lay it on the rubber and cut along the window edges so every piece comes out square. A bench tool, not part of the keyboard."
+  ],
+  [
+   "—",
+   "Carrying case",
+   "Planned, not part of this review: explored in its own thread."
   ]
  ],
  "wires": [
