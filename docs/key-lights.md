@@ -41,6 +41,8 @@ White, with tops of 0.8 to 1.0 mm where the shape allows. A test print over a re
 
 The light is off centre and the switch stem is in the middle, so a plain cap would glow from one edge, not evenly (light model of one cap, 2026-12-31: about 40 to 1 from the near to the far side; an estimate until a cap is printed). The chosen pattern is a short line over the light, or a hidden Shift character on the number keys and minus.
 
+- Level line on the main keys: 7.0 x 1.1 mm, rounded ends, centred 5.5 mm from the key centre towards the typist. R and I: 5.0 mm long, centred 1.5 mm to the right.
+- Thumb keys: 6.3 x 1.1 mm at 30 degrees, parallel to the upper inner edge, centred 4.3 mm from the key centre away from the typist and 0.9 mm towards the inner edge. About 0.35 mm clear of the nearest dip.
 - Print face down: about 0.5 mm of white skin, one thin light grey layer (about 0.2 mm) with the line or character left open and mirrored, then white. Two filament changes per plate.
 - Keep the grey about 1 mm in from the cap edge, and stop it before the F and J folds and the thumb dips, or it shows on the slope.
 - Four thumb caps have a dip close to the light (left: both lower keys; right: both lower keys). They need a second grey patch deeper down, under the dip.
